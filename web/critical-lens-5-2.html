@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passive Transport Item Bank</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400;1,7..72,600&display=swap">
+<style>
+/* Layout: reviewer's workbench. Left rail = item navigator, right = one critique item at a time; blueprint + key below. */
+:root{
+  --bg:#F3F5F2; --surface:#FFFFFF; --surface-2:#F7F8F5; --ink:#18212B; --ink-2:#3A4651; --muted:#5D6973;
+  --line:#D8DED8; --line-strong:#B9C2BB; --stroke:#4A5560;
+  --accent:#5A3EA6; --accent-soft:#ECE7F8; --accent-ink:#FFFFFF;
+  --flag:#B93A26; --flag-soft:#FBE9E4; --ok:#2B7349; --ok-soft:#E3F2E8;
+  --mark:rgba(244,201,48,.42); --mark-edge:#C99A00; --hover:rgba(90,62,166,.07);
+  --on-fill:#1B2128;
+  --pea-y:#E9C43A; --pea-g:#86A84A; --pea-mix:#D3DC8E;
+  --fl-violet:#7A52C7; --fl-white:#FBFBF6; --fl-red:#D23B3B; --fl-pink:#F09DBC; --fl-pale:#F8D4E1; --fl-center:#F2C94C;
+  --fur-brown:#7B5434; --fur-chin:#B9BCC0; --fur-dark:#3B3431; --fur-white:#FBFBF7;
+  --eye-red:#C9302C; --eye-white:#F4F3EE; --fly:#CDAA6E; --fly-leg:#6D5333;
+  --dye:#7A4FC4; --water:#DCEEF8; --sol:#B5452F; --wall:#8A6A3A; --cyto:#C7E5B9; --vac:#EEF7FC; --cloud:#E7E1D3; --cell:#C9B98F; --head:#9FB7CF; --mol:#4E7FC0;
+  --affected:#2F5E9E; --rbc:#E58273; --rbc-in:#F2B0A6; --ant-m:#1F4E8C; --ant-n:#E3A21A; --hyb:#7D5BA6;
+  --chr-a:#E4DCF5; --chr-b:#D6EDE6; --band-shape:#A08C74; --dead:#C9CCCF;
+  --f-display:"Literata", "Iowan Old Style", Georgia, serif;
+  --f-body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#11161B; --surface:#192028; --surface-2:#1E262F; --ink:#E5E9EC; --ink-2:#C3CBD2; --muted:#98A4AE;
+  --line:#2B343D; --line-strong:#3E4953; --stroke:#AAB4BC;
+  --accent:#A994F0; --accent-soft:#2A2442; --accent-ink:#14101F;
+  --flag:#F0806A; --flag-soft:#3A221D; --ok:#62C48D; --ok-soft:#1B3326;
+  --mark:rgba(240,196,50,.30); --mark-edge:#E2B634; --hover:rgba(169,148,240,.10);
+  --dye:#B79AF0; --water:#1E3647; --sol:#E58B73; --wall:#C8A774; --cyto:#3B6442; --vac:#22394A; --cloud:#3E3A31; --cell:#7C6E4C; --head:#4D6680; --mol:#8DB4EA;
+  --affected:#5D8FD6; --ant-m:#6FA4E8; --chr-a:#3A3354; --chr-b:#24443C; --dead:#59606A;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#11161B; --surface:#192028; --surface-2:#1E262F; --ink:#E5E9EC; --ink-2:#C3CBD2; --muted:#98A4AE;
+  --line:#2B343D; --line-strong:#3E4953; --stroke:#AAB4BC;
+  --accent:#A994F0; --accent-soft:#2A2442; --accent-ink:#14101F;
+  --flag:#F0806A; --flag-soft:#3A221D; --ok:#62C48D; --ok-soft:#1B3326;
+  --mark:rgba(240,196,50,.30); --mark-edge:#E2B634; --hover:rgba(169,148,240,.10);
+  --dye:#B79AF0; --water:#1E3647; --sol:#E58B73; --wall:#C8A774; --cyto:#3B6442; --vac:#22394A; --cloud:#3E3A31; --cell:#7C6E4C; --head:#4D6680; --mol:#8DB4EA;
+  --affected:#5D8FD6; --ant-m:#6FA4E8; --chr-a:#3A3354; --chr-b:#24443C; --dead:#59606A;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+i.g{font-family:var(--f-display);font-style:italic;white-space:nowrap}
+i.g sup{font-size:.68em;line-height:0}
+
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:10px}
+.brand{display:flex;align-items:baseline;gap:10px;margin-right:auto;min-width:0}
+.brand b{font-family:var(--f-display);font-size:19px;font-weight:600;letter-spacing:-.01em}
+.brand span{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.metrics{display:flex;gap:6px;flex-wrap:wrap}
+.metric{font-family:var(--f-mono);font-size:12px;padding:4px 9px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+.metric em{font-style:normal;color:var(--muted)}
+.keytoggle{display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;padding:5px 10px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface)}
+.keytoggle[aria-pressed="true"]{background:var(--flag-soft);border-color:var(--flag);color:var(--flag)}
+
+/* intro */
+.intro{padding-block:28px 8px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
+.intro h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,3.4vw,36px);line-height:1.15;margin:0 0 10px;text-wrap:balance;letter-spacing:-.015em}
+.intro p{margin:0;color:var(--ink-2);max-width:62ch}
+.eyebrow{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:14px;color:var(--ink-2);counter-increment:s}
+.steps li::before{content:counter(s);font-family:var(--f-mono);font-size:12px;width:24px;height:24px;border-radius:50%;border:1px solid var(--line-strong);display:grid;place-items:center;color:var(--accent)}
+.steps b{color:var(--ink);font-weight:600}
+
+/* layout */
+.layout{display:grid;grid-template-columns:212px minmax(0,1fr);gap:28px;padding-block:20px 40px;align-items:start}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 70px)}
+.rail h2{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:500}
+.grid25{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.nb{position:relative;aspect-ratio:1;max-width:100%;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);font-family:var(--f-mono);font-size:13px;cursor:pointer;font-variant-numeric:tabular-nums}
+.nb:hover{border-color:var(--accent)}
+.nb.cur{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.nb .dot{position:absolute;right:3px;top:3px;width:7px;height:7px;border-radius:50%}
+.nb.s-ok .dot{background:var(--ok)} .nb.s-miss .dot{background:var(--flag)} .nb.s-part .dot{background:var(--mark-edge)}
+.nb .kv{position:absolute;left:0;right:0;bottom:1px;font-size:9px;letter-spacing:.04em}
+.legend{margin-top:12px;display:grid;gap:4px;font-size:12px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.railnote{margin-top:14px;font-size:12px;color:var(--muted);line-height:1.45}
+.reset{margin-top:12px;font-size:12px;padding:5px 9px;border-radius:6px;border:1px solid var(--line-strong);background:var(--surface);cursor:pointer}
+.reset.arm{border-color:var(--flag);color:var(--flag)}
+
+/* item */
+.item{min-width:0}
+.ihead{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.chip{padding:3px 8px;border-radius:6px;background:var(--surface-2);border:1px solid var(--line)}
+.chip.lo{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+.diff{letter-spacing:2px;color:var(--accent)}
+.item h2{font-family:var(--f-display);font-weight:600;font-size:clamp(22px,2.6vw,28px);line-height:1.2;margin:10px 0 4px;text-wrap:balance;letter-spacing:-.01em}
+.ask{margin:0 0 16px;color:var(--ink-2);font-size:14px}
+.ask b{font-weight:500;color:var(--muted);font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;margin-right:6px}
+.resp{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.resp-h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 16px;border-bottom:1px solid var(--line);font-family:var(--f-mono);font-size:11.5px;color:var(--muted);background:var(--surface-2)}
+.figwrap{overflow-x:auto;padding:14px 16px 4px;border-bottom:1px dashed var(--line)}
+.figcap{margin:0 0 6px;font-size:13px;color:var(--muted)}
+.fig{display:block;width:100%;min-width:540px;height:auto}
+.fig text{fill:var(--ink);font-family:var(--f-body);font-size:13px}
+.fig .tm{fill:var(--muted);font-size:12px}
+.fig .tt{font-weight:600}
+.fig .gsym{font-family:var(--f-display);font-style:italic}
+.fig .of{fill:var(--on-fill)}
+.fig .ln{stroke:var(--ink-2);stroke-width:1.5;fill:none}
+.fig .lnd{stroke:var(--muted);stroke-width:1.2;fill:none;stroke-dasharray:4 4}
+.fig .grid{stroke:var(--line);stroke-width:1}
+.fig .obj{stroke:var(--stroke);stroke-width:1.2}
+.fig .cell{fill:var(--surface-2);stroke:var(--line-strong);stroke-width:1.2}
+.fig .crease{fill:none;stroke:rgba(0,0,0,.38);stroke-width:1.3}
+.fig .shine{fill:rgba(255,255,255,.5)}
+.fig .box{fill:var(--surface-2);stroke:var(--line-strong)}
+.hit{cursor:pointer;outline:none}
+.hit .hl{fill:transparent;stroke:transparent;stroke-width:1.5}
+.hit:hover .hl{fill:var(--hover)}
+.hit:focus-visible .hl{stroke:var(--accent);stroke-width:2}
+.hit.marked .hl{fill:var(--mark);stroke:var(--mark-edge)}
+.reveal .hit.err .hl{stroke:var(--flag);stroke-width:2.2;stroke-dasharray:6 4}
+.text{padding:16px 18px 18px;font-family:var(--f-display);font-size:17px;line-height:1.7;max-width:72ch}
+.claim{cursor:pointer;border-radius:3px;padding:1px 1px;box-decoration-break:clone;-webkit-box-decoration-break:clone;border-bottom:1px dotted var(--line-strong)}
+.claim:hover{background:var(--hover)}
+.claim.marked{background:var(--mark);border-bottom-color:var(--mark-edge)}
+.reveal .claim.err{text-decoration:underline wavy var(--flag);text-underline-offset:4px;text-decoration-thickness:1.5px;border-bottom-color:transparent}
+.cn{font-family:var(--f-mono);font-size:10.5px;color:var(--muted);vertical-align:super;margin-left:1px}
+.marks{padding:8px 16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);background:var(--surface-2);font-family:var(--f-mono)}
+
+/* data table (Q16) */
+.dtable{width:100%;border-collapse:collapse;font-size:13.5px;min-width:620px;margin-bottom:10px}
+.dtable th{font-family:var(--f-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:500;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line-strong)}
+.dtable td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.dtable tr.hit td{cursor:pointer}
+.dtable tr.hit:hover td{background:var(--hover)}
+.dtable tr.marked td{background:var(--mark)}
+.reveal .dtable tr.err td{box-shadow:inset 0 -2px 0 var(--flag)}
+.dtable td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* form */
+.work{margin-top:18px;display:grid;gap:14px}
+.stage{display:grid;gap:8px}
+.stage label,.stage .lab{font-weight:600;font-size:14px}
+.stage .hint{font-size:13px;color:var(--muted);font-weight:400}
+.verdicts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vbtn{text-align:left;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line-strong);background:var(--surface);cursor:pointer;display:grid;gap:2px}
+.vbtn b{font-size:15px}
+.vbtn span{font-size:12.5px;color:var(--muted)}
+.vbtn[data-v="accurate"][aria-pressed="true"]{border-color:var(--ok);background:var(--ok-soft)}
+.vbtn[data-v="flawed"][aria-pressed="true"]{border-color:var(--flag);background:var(--flag-soft)}
+textarea{width:100%;min-height:84px;resize:vertical;padding:10px 12px;border-radius:8px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font:inherit;font-size:14.5px;line-height:1.5}
+textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{padding:9px 16px;border-radius:8px;border:1px solid var(--line-strong);background:var(--surface);cursor:pointer;font-weight:500}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.why{font-size:13px;color:var(--muted)}
+
+/* feedback */
+.fb{margin-top:18px;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.verdictbar{padding:12px 16px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.verdictbar.good{background:var(--ok-soft)} .verdictbar.bad{background:var(--flag-soft)} .verdictbar.part{background:color-mix(in srgb,var(--mark) 60%,var(--surface))} .verdictbar.key{background:var(--surface-2)}
+.verdictbar b{font-size:15px}
+.tag{font-family:var(--f-mono);font-size:11.5px;padding:2px 8px;border-radius:5px;border:1px solid currentColor}
+.tag.acc{color:var(--ok)} .tag.fl{color:var(--flag)}
+.fbody{padding:14px 16px 16px;display:grid;gap:14px}
+.fsec h3{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 4px;font-weight:500}
+.fsec p{margin:0;max-width:70ch}
+.fsec .corr{font-family:var(--f-display);font-size:16px;line-height:1.6;padding:10px 12px;border-radius:8px;background:var(--ok-soft)}
+.keys{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.keys label{display:flex;gap:8px;align-items:flex-start;font-size:14px;cursor:pointer}
+.keys input{margin-top:4px;accent-color:var(--accent)}
+details.transfer{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface-2)}
+details.transfer summary{cursor:pointer;font-weight:600;font-size:14px}
+details.transfer .q{margin:8px 0 6px}
+details.transfer .a{margin:0;color:var(--ink-2);font-size:14px;border-top:1px dashed var(--line);padding-top:8px}
+.next{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);background:var(--surface-2);font-size:14px}
+.your{font-size:13.5px;color:var(--ink-2);white-space:pre-wrap;padding:8px 10px;border-left:2px solid var(--line-strong);background:var(--surface-2);border-radius:0 6px 6px 0}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+
+/* blueprint */
+.bp{border-top:1px solid var(--line);padding-block:32px 56px}
+.bp h2{font-family:var(--f-display);font-weight:600;font-size:24px;margin:0 0 6px}
+.bp > p{color:var(--ink-2);max-width:72ch;margin:0 0 18px}
+.bpgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-bottom:24px}
+.bpcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.bpcard h3{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:500}
+.bpcard ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:14px;color:var(--ink-2)}
+.tscroll{overflow-x:auto}
+.mtx{border-collapse:collapse;font-size:13px;width:100%;font-variant-numeric:tabular-nums}
+.mtx th,.mtx td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:center}
+.mtx th{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.mtx td:first-child,.mtx th:first-child{text-align:left}
+.mtx td.z{color:var(--line-strong)}
+.mtx td.n{font-family:var(--f-mono);font-weight:500;color:var(--accent)}
+.ktable{border-collapse:collapse;width:100%;min-width:860px;font-size:13px}
+.ktable th{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:500;text-align:left;padding:8px;border-bottom:1px solid var(--line-strong)}
+.ktable td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.ktable td.mono{font-family:var(--f-mono);font-size:12px;white-space:nowrap}
+.ktable a{font-family:var(--f-mono);text-decoration:none}
+.hiddenv{color:var(--muted);font-family:var(--f-mono);font-size:11.5px}
+.foot{font-size:12.5px;color:var(--muted);margin-top:16px;max-width:80ch}
+
+@media (max-width:860px){
+  .top{position:static}
+  .intro{grid-template-columns:1fr}
+  .layout{grid-template-columns:1fr}
+  .rail{position:static}
+  .grid25{grid-template-columns:repeat(auto-fill,minmax(38px,1fr))}
+  .legend,.railnote{display:none}
+  .bpgrid{grid-template-columns:1fr}
+}
+@media (max-width:520px){ .verdicts{grid-template-columns:1fr} .text{font-size:16px} }
+@media (prefers-reduced-motion:no-preference){ .fb{animation:rise .25s ease-out} @keyframes rise{from{transform:translateY(4px)}to{transform:none}} }
+</style>
+
+<div class="top">
+  <div class="wrap">
+    <div class="brand"><b>Critical Lens</b><span>Biology 2e · §5.2 Passive Transport</span></div>
+    <div class="metrics" id="metrics" aria-live="polite"></div>
+    <button class="keytoggle" id="keyBtn" aria-pressed="false" type="button">Answer key</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="intro">
+    <div>
+      <div class="eyebrow">AI Critique Workbench · <span data-count="items"></span>-item bank</div>
+      <h1>Review the tutor’s explanation. Accept it, or catch the error.</h1>
+      <p>Each item is a tutor-generated explanation, diagram, chart or table on OpenStax Biology 2e §5.2 Passive Transport. Every item was generated from a pattern in <a href="how-understanding-goes-wrong.html" target="_blank" rel="noopener">Patterns of Student Misconception</a>, the same framework used for §12.2. Some are accurate and some contain one deliberate conceptual error. You aren’t told which. Accurate material needs a defense too.</p>
+    </div>
+    <ol class="steps">
+      <li><span><b>Mark.</b> Click any sentence or part of a figure you doubt. Click again to unmark.</span></li>
+      <li><span><b>Judge.</b> Accept it as accurate, or flag it as containing an error.</span></li>
+      <li><span><b>Justify.</b> Name the principle from §5.2 that decides it, then write a correction or a defense.</span></li>
+      <li><span><b>Revise.</b> Check the source-grounded feedback, test yourself on a transfer probe, and revise.</span></li>
+    </ol>
+  </section>
+
+  <div class="layout">
+    <aside class="rail" aria-label="Items">
+      <h2>Items</h2>
+      <div class="grid25" id="nav"></div>
+      <div class="legend">
+        <span><i style="background:var(--ok)"></i>Judged and located correctly</span>
+        <span><i style="background:var(--mark-edge)"></i>Right verdict, wrong spot</span>
+        <span><i style="background:var(--flag)"></i>Missed or false alarm</span>
+      </div>
+      <p class="railnote">Progress is saved in this browser only.</p>
+      <button class="reset" id="resetBtn" type="button">Clear my answers</button>
+    </aside>
+    <main class="item" id="item"></main>
+  </div>
+
+  <section class="bp" id="blueprint">
+    <div class="eyebrow">For instructors and the orchestrator</div>
+    <h2>Item blueprint</h2>
+    <p>Coverage of the <span data-count="los"></span> §5.2 learning objectives across <span data-count="formats"></span> response formats. Verdicts and error targets stay hidden until the answer key is on.</p>
+    <div class="bpgrid">
+      <div class="bpcard"><h3>Learning objective × format</h3><div class="tscroll" id="matrix"></div></div>
+      <div class="bpcard"><h3>Design rules this bank follows</h3>
+        <ul>
+          <li><span data-count="accurate"></span> accurate and <span data-count="flawed"></span> flawed items, so “always flag” and “always accept” both score poorly. Deployments should shuffle order and can resample the mix.</li>
+          <li>Each flawed item has a single misconception. The flawed sentence and its matching figure region are both graded targets; every other sentence is true.</li>
+          <li>Every item is generated from one pattern on the shared Patterns of Student Misconception page and labelled with it. Six of the misconceptions are documented in studies of diffusion and osmosis (Meir et al., 2005; Garvin-Doxas &amp; Klymkowsky, 2008; Odom, 1995).</li>
+          <li>Every item is checked against §5.2 text, and its feedback cites the subsection that settles it.</li>
+          <li>Scoring separates error detection, correct acceptance and localization, matching the proposal’s three outcome measures.</li>
+          <li>Each item names related items and a transfer probe, so the same misconception can be retested in a different form. Difficulty 1–3 supports adaptive sampling.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="bpcard"><h3>All items</h3><div class="tscroll" id="ktable"></div></div>
+    <p class="foot">Source: Clark, Douglas, Choi, <a href="https://openstax.org/books/biology-2e/pages/5-2-passive-transport" target="_blank" rel="noopener">Biology 2e, §5.2 Passive Transport</a>, OpenStax (CC BY 4.0). Figures here are original schematics drawn for this bank, adapted from the concepts in Figures 5.7–5.15; flawed versions are deliberately altered and must not be reused as reference material.</p>
+  </section>
+</div>
+
+<script>
+(function(){
+const SRC='https://openstax.org/books/biology-2e/pages/5-2-passive-transport';
+const SECTION='§5.2'; /* shown in the UI; keep in sync with SRC */
+const LO={1:'LO1 Why passive transport occurs',2:'LO2 Diffusion & osmosis',3:'LO3 Tonicity'};
+const LOshort={1:'Why passive transport occurs',2:'Diffusion & osmosis',3:'Tonicity'};
+
+/* ---------- notation helpers ---------- */
+const g=s=>`<i class="g">${s.replace(/\{([^}]*)\}/g,'<sup>$1</sup>')}</i>`;
+function gs(x,y,s,o={}){
+  const size=o.size||16, anchor=o.anchor||'middle', cls=(o.cls||'gsym');
+  const parts=s.split(/(\{[^}]*\})/).filter(p=>p!=='');
+  const d=(size*0.42).toFixed(1), fs=(size*0.68).toFixed(1);
+  let out='',up=false;
+  for(const p of parts){
+    if(p[0]==='{'){out+=`<tspan dy="${up?0:-d}" font-size="${fs}">${p.slice(1,-1)}</tspan>`;up=true;}
+    else{out+=`<tspan dy="${up?d:0}">${p}</tspan>`;up=false;}
+  }
+  return `<text x="${x}" y="${y}" text-anchor="${anchor}" class="${cls}" font-size="${size}"${o.style?` style="${o.style}"`:''}>${out}</text>`;
+}
+const T=(x,y,t,cls='',anchor='middle',extra='')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" class="${cls}" ${extra}>${t}</text>`;
+const HIT=(id,x,y,w,h,inner,label)=>`<g class="hit" data-c="${id}" tabindex="0" role="button" aria-label="${label}"><rect class="hl" x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/>${inner}</g>`;
+const SVG=(w,h,inner,label)=>`<svg class="fig" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${inner}</svg>`;
+const F=v=>`style="fill:var(--${v})"`;
+
+/* ---------- drawing helpers ---------- */
+function pea(x,y,r,col,wr){
+  let s=`<circle cx="${x}" cy="${y}" r="${r}" class="obj" ${F(col)}/>`;
+  if(wr){s+=`<path class="crease" d="M${x-r*.65},${y-r*.15} q${r*.32},${-r*.4} ${r*.65},0 t${r*.65},0"/><path class="crease" d="M${x-r*.5},${y+r*.38} q${r*.25},${-r*.32} ${r*.5},0 t${r*.5},0"/>`;}
+  else s+=`<circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.26}" class="shine"/>`;
+  return s;
+}
+function flower(x,y,r,col){
+  let s='';
+  for(let k=0;k<5;k++){const a=(k*72-90)*Math.PI/180;s+=`<circle cx="${(x+Math.cos(a)*r*.55).toFixed(1)}" cy="${(y+Math.sin(a)*r*.55).toFixed(1)}" r="${(r*.5).toFixed(1)}" class="obj" ${F(col)}/>`;}
+  return s+`<circle cx="${x}" cy="${y}" r="${(r*.26).toFixed(1)}" ${F('fl-center')}/>`;
+}
+function eye(x,y,col){return `<ellipse cx="${x}" cy="${y}" rx="17" ry="11" class="obj" ${F(col)}/>`;}
+function rabbit(x,y,s,body,ext,eyeCol){
+  eyeCol=eyeCol||'ink';
+  return `<g transform="translate(${x},${y}) scale(${s})">
+  <ellipse cx="29" cy="-40" rx="5" ry="15" transform="rotate(-12 29 -40)" class="obj" ${F(ext)} stroke-width="${1.2/s}"/>
+  <ellipse cx="40" cy="-39" rx="5" ry="15" transform="rotate(8 40 -39)" class="obj" ${F(ext)} stroke-width="${1.2/s}"/>
+  <circle cx="-34" cy="-6" r="7" class="obj" ${F(ext)} stroke-width="${1.2/s}"/>
+  <ellipse cx="0" cy="0" rx="34" ry="22" class="obj" ${F(body)} stroke-width="${1.2/s}"/>
+  <ellipse cx="-14" cy="20" rx="10" ry="4.5" class="obj" ${F(ext)} stroke-width="${1.2/s}"/>
+  <ellipse cx="18" cy="20" rx="10" ry="4.5" class="obj" ${F(ext)} stroke-width="${1.2/s}"/>
+  <circle cx="32" cy="-14" r="14" class="obj" ${F(body)} stroke-width="${1.2/s}"/>
+  <circle cx="45" cy="-12" r="3.6" ${F(ext)}/>
+  <circle cx="36" cy="-18" r="2.2" ${F(eyeCol)}/>
+  </g>`;
+}
+function node(x,y,sex,aff){
+  const st=aff?F('affected'):F('surface');
+  return sex==='m'?`<rect x="${x-16}" y="${y-16}" width="32" height="32" class="obj" ${st} stroke-width="1.6"/>`:`<circle cx="${x}" cy="${y}" r="17" class="obj" ${st} stroke-width="1.6"/>`;
+}
+function rbc(cx,cy,kind){
+  let s=`<circle cx="${cx}" cy="${cy}" r="64" class="obj" ${F('rbc')}/><circle cx="${cx}" cy="${cy}" r="32" ${F('rbc-in')}/>`;
+  for(let i=0;i<12;i++){
+    const a=i*30*Math.PI/180, x=(cx+Math.cos(a)*72).toFixed(1), y=(cy+Math.sin(a)*72).toFixed(1);
+    const k=kind==='mix'?(i%2?'N':'M'):kind;
+    if(k==='M') s+=`<path d="M${x},${y-7} L${+x+7},${+y+5} L${x-7},${+y+5} Z" ${F('ant-m')}/>`;
+    else if(k==='N') s+=`<circle cx="${x}" cy="${y}" r="5.5" ${F('ant-n')}/>`;
+    else s+=`<path d="M${x-6},${+y+1} L${x},${y-8} L${+x+6},${+y+1} A6,6 0 0 1 ${x-6},${+y+1} Z" ${F('hyb')}/>`;
+  }
+  return s;
+}
+function bars(cfg){ /* vertical bar chart */
+  const {x0,x1,y0,y1,max,data,ticks,fmt}=cfg; let s='';
+  const H=y1-y0, band=(x1-x0)/data.length;
+  for(const t of ticks){const y=y1-t/max*H;s+=`<line class="grid" x1="${x0}" x2="${x1}" y1="${y}" y2="${y}"/>`+T(x0-8,y+4,fmt(t),'tm','end');}
+  s+=`<line class="ln" x1="${x0}" x2="${x1}" y1="${y1}" y2="${y1}"/>`;
+  data.forEach((d,i)=>{const w=cfg.bw||band*.58,cx=x0+band*(i+.5),h=d.v/max*H;
+    s+=`<rect x="${cx-w/2}" y="${y1-h}" width="${w}" height="${Math.max(h,0)}" rx="2" class="obj" ${F(d.col)}/>`;
+    if(d.top) s+=T(cx,y1-h-6,d.top,'tt');
+    s+=T(cx,y1+17,d.lab,'tm');});
+  return s;
+}
+function punnett(c){
+  const {x,y,cell,top,side,cells}=c; let s='';
+  s+=T(x+cell,y-48,c.topTitle,'tm');
+  top.forEach((a,i)=>s+=gs(x+cell*(i+.5),y-14,a,{size:17}));
+  s+=`<text transform="translate(${x-58},${y+cell}) rotate(-90)" text-anchor="middle" class="tm">${c.sideTitle}</text>`;
+  side.forEach((a,i)=>s+=gs(x-14,y+cell*(i+.5)+6,a,{size:17,anchor:'end'}));
+  cells.forEach((row,r)=>row.forEach((cl,k)=>{
+    const cx=x+cell*(k+.5), cy=y+cell*(r+.5);
+    s+=`<rect class="cell" x="${x+cell*k}" y="${y+cell*r}" width="${cell}" height="${cell}"/>`;
+    s+=cl.icon(cx,cy-cell*.13)+gs(cx,cy+cell*.3,cl.g,{size:15});
+    if(cl.sub) s+=T(cx,cy+cell*.46,cl.sub,'tm');
+  }));
+  return s;
+}
+
+/* ---------- 5.2 drawing helpers ---------- */
+const AR=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink-2)"/></marker></defs>`;
+const arrow=(x1,y1,x2,y2,w)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:var(--ink-2)" stroke-width="${w||2}" marker-end="url(#ar)"/>`;
+function rnd(seed){let s=seed;return ()=>{s=(s*9301+49297)%233280;return s/233280;};}
+function dots(x,y,w,h,n,seed,col,r){const R=rnd(seed);let s='';for(let i=0;i<n;i++){s+=`<circle cx="${(x+8+R()*(w-16)).toFixed(1)}" cy="${(y+8+R()*(h-16)).toFixed(1)}" r="${r||5}" ${F(col)}/>`;}return s;}
+function rbcC(cx,cy,st){
+  if(st==='swollen')return `<circle cx="${cx}" cy="${cy}" r="44" class="obj" ${F('rbc')}/>`;
+  if(st==='shrivel'){let p='';for(let i=0;i<24;i++){const a=i*Math.PI/12,r=i%2?19:27;p+=`${(cx+r*Math.cos(a)).toFixed(1)},${(cy+r*Math.sin(a)).toFixed(1)} `;}return `<polygon points="${p}" class="obj" ${F('rbc')}/>`;}
+  if(st==='burst'){let s='';[[10,80],[120,200],[240,320]].forEach(([a,b])=>{const A=a*Math.PI/180,B=b*Math.PI/180;s+=`<path d="M${(cx+46*Math.cos(A)).toFixed(1)},${(cy+46*Math.sin(A)).toFixed(1)} A46,46 0 0 1 ${(cx+46*Math.cos(B)).toFixed(1)},${(cy+46*Math.sin(B)).toFixed(1)}" fill="none" style="stroke:var(--rbc)" stroke-width="6"/>`;});return s;}
+  return `<circle cx="${cx}" cy="${cy}" r="34" class="obj" ${F('rbc')}/><circle cx="${cx}" cy="${cy}" r="15" ${F('rbc-in')}/>`;
+}
+function plantC(x,y,w,h,st){
+  const wall=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="none" style="stroke:var(--wall)" stroke-width="7"/>`;
+  if(st==='plasmo')return wall+`<rect x="${x+w*0.22}" y="${y+h*0.25}" width="${w*0.56}" height="${h*0.5}" rx="18" class="obj" ${F('cyto')}/><ellipse cx="${x+w/2}" cy="${y+h/2}" rx="${w*0.16}" ry="${h*0.13}" ${F('vac')}/>`;
+  return wall+`<rect x="${x+5}" y="${y+5}" width="${w-10}" height="${h-10}" rx="6" class="obj" ${F('cyto')}/><ellipse cx="${x+w/2}" cy="${y+h/2}" rx="${w*0.32}" ry="${h*0.3}" ${F('vac')}/>`;
+}
+const box=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" style="stroke:var(--muted)" stroke-width="1.5"/>`;
+const mem=(x,y1,y2)=>`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" style="stroke:var(--ink-2)" stroke-width="2.2" stroke-dasharray="6 4"/>`;
+const ylab=(x,y,t)=>`<text transform="translate(${x},${y}) rotate(-90)" text-anchor="middle" class="tm">${t}</text>`;
+
+/* ---------- items ---------- */
+const ITEMS=[
+/* 1 */{id:1,title:'Why passive transport is free',lo:1,fmt:'Membrane diagram',diff:1,verdict:'accurate',fam:'Overextending Productive Ideas · Rule beyond its conditions',
+prompt:'Explain why passive transport does not cost the cell energy.',
+fig:()=>{let s=AR+`<rect x="40" y="112" width="560" height="34" ${F('head')} opacity="0.55"/>`;
+  s+=T(40,30,'outside: high concentration','tm','start')+T(40,206,'inside: low concentration','tm','start');
+  s+=dots(40,36,560,72,34,41,'mol',4)+dots(40,152,560,40,6,43,'mol',4);
+  s+=HIT('a',110,60,90,182,arrow(150,72,150,196,3)+T(150,232,'simple diffusion','tm'),'Diffusion through the bilayer');
+  s+=HIT('d',245,60,110,182,`<rect x="280" y="104" width="14" height="50" rx="4" ${F('accent')}/><rect x="306" y="104" width="14" height="50" rx="4" ${F('accent')}/>`+arrow(300,72,300,196,3)+T(300,232,'through a channel','tm'),'Diffusion through a channel');
+  s+=HIT('b',90,242,280,26,T(225,260,'down the gradient: no ATP spent','tt'),'Energy label');
+  s+=HIT('f1',410,60,190,182,`<circle cx="490" cy="129" r="24" class="obj" ${F('cell')}/>`+arrow(490,196,490,66,3)+T(524,92,'ATP','tt','start')+T(490,232,'pump: needs ATP','tm'),'Pump moving against the gradient');
+  return SVG(640,272,s,'Membrane with molecules moving down their gradient by diffusion and through a channel, beside a pump moving against it');},
+parts:{f1:'the pump'},
+claims:[
+['a',`In passive transport, substances move down their concentration gradient, from higher to lower concentration.`],
+['b',`The cell spends no ATP on this movement; the concentration gradient is itself a form of potential energy.`],
+['c',`As the gradient is used up, that potential energy dissipates.`],
+['d',`Even charged ions and glucose can move passively, as long as a channel or carrier protein gives them a route.`]],
+errors:[],
+fb:{summary:`Accurate. The tempting doubt is that moving anything across a membrane must cost energy, a rule students carry over from active transport and everyday effort.`,
+evidence:`“Diffusion” states that diffusion expends no energy and that concentration gradients are a form of potential energy that dissipates as the gradient is eliminated. “Facilitated transport” describes ions and polar molecules moving down their gradients through proteins without cellular energy.`,
+principle:`Energy is spent to move substances against a gradient; movement down a gradient is paid for by the gradient itself.`,
+keys:[`Identifies the gradient as the energy source.`,`Separates “needs a protein” from “needs ATP.”`],
+transfer:{q:`A carrier protein moves glucose into a cell that has less glucose inside than outside. Does the cell spend ATP on this step?`,a:`No. Glucose moves down its gradient; the carrier only provides a route.`}},
+related:[11,23]},
+
+/* 2 */{id:2,title:'Dye at equilibrium',lo:2,fmt:'Particle diagram',diff:1,verdict:'flawed',fam:'Misclassifying Processes · Dynamic balance taken as stillness',
+prompt:'A drop of dye was added to side 1 of a chamber divided by a membrane the dye can cross. Describe the chamber after a long time.',
+fig:()=>{let s='';
+  s+=T(220,28,'side 1','tm')+T(420,28,'side 2','tm');
+  s+=HIT('a',110,34,420,172,box(120,40,400,160)+mem(320,40,200)+dots(124,44,192,152,9,11,'dye')+dots(324,44,192,152,9,29,'dye'),'Dye on both sides of the membrane');
+  s+=HIT('b',140,212,360,30,T(320,232,'Dye molecules at rest: no further movement','tt'),'Label on the dye molecules');
+  return SVG(640,250,s,'Chamber with dye evenly spread across a membrane');},
+claims:[
+['a',`The dye has spread until its concentration is the same on both sides of the membrane.`],
+['b',`Now that there is no gradient, the dye molecules have stopped moving, as the label shows.`],
+['c',`There is no longer any net movement of dye from one side to the other.`],
+['d',`Raising the temperature now would not change how the dye is distributed.`]],
+errors:['b'],
+fb:{summary:`At equilibrium the molecules keep moving and crossing the membrane; only the net movement stops. Students who see a stable distribution often assume nothing is happening (Meir et al., 2005).`,
+correct:`At equilibrium the dye molecules are still moving at random and still crossing the membrane, but equal numbers cross each way, so there is no net movement.`,
+evidence:`“Factors That Affect Diffusion” states that after a substance has diffused completely, molecules still move around, with no net movement, and names this state dynamic equilibrium.`,
+principle:`A steady state can be kept up by continuing activity; “no net change” is not “no motion.”`,
+keys:[`Identifies the “at rest” label and sentence 2 as the error.`,`Separates net movement from molecular motion.`,`Uses the term dynamic equilibrium correctly.`],
+transfer:{q:`A red blood cell sits in an isotonic solution. Is water crossing its membrane?`,a:`Yes. Water moves in and out at equal rates, so the cell's volume does not change.`}},
+related:[4,17]},
+
+/* 3 */{id:3,title:'Ammonia in a room',lo:2,fmt:'Particle diagram',diff:2,verdict:'flawed',fam:'Misclassifying Processes · Emergent process taken as directed',
+prompt:'Someone opens a bottle of ammonia in a crowded room. Explain how the smell spreads.',
+fig:()=>{let s=AR+box(20,30,600,200)+dots(340,44,260,176,8,67,'dye',4)+dots(140,96,120,124,10,63,'dye',4);
+  s+=HIT('b',30,106,104,120,`<rect x="60" y="165" width="30" height="55" rx="4" class="obj" ${F('cloud')}/><rect x="68" y="150" width="14" height="16" class="obj" ${F('cloud')}/>`+dots(40,116,92,46,14,61,'dye',4)+T(75,190,'bottle','tm'),'Ammonia at the bottle');
+  s+=HIT('a',140,40,200,180,arrow(150,140,192,122)+arrow(160,184,206,184)+arrow(172,104,212,80)+arrow(232,150,278,134)+arrow(242,196,288,200)+T(150,60,'the gradient pushes each molecule outward','tm','start'),'Arrows on the molecules');
+  s+=HIT('c',430,90,170,130,`<circle cx="470" cy="120" r="10" ${F('head')}/><rect x="460" y="132" width="20" height="30" rx="8" ${F('head')}/><circle cx="560" cy="160" r="10" ${F('head')}/><rect x="550" y="172" width="20" height="30" rx="8" ${F('head')}/>`+T(515,222,'people smell it','tm'),'People in the room');
+  return SVG(640,246,s,'Room with ammonia spreading from a bottle and arrows pushing molecules outward');},
+claims:[
+['a',`The concentration gradient pushes each ammonia molecule away from the bottle toward the edges of the room, as the arrows show.`],
+['b',`Ammonia is most concentrated at the open bottle and least concentrated at the room's edges.`],
+['c',`Over time, more and more people across the room smell it.`],
+['d',`Warming the room would speed the spreading, because molecules move faster at higher temperatures.`]],
+errors:['a'],
+fb:{summary:`No force acts on any single molecule. Each moves at random; the smell spreads because many more molecules start near the bottle, so more random paths lead away from it than toward it. Most students describe diffusion as directed movement driven by the gradient (Garvin-Doxas &amp; Klymkowsky, 2008), a category error that Chi (2005) traces to treating an emergent process as a directed one.`,
+correct:`Each ammonia molecule moves at random. Because far more molecules start near the bottle, more of them wander away from it than toward it, so the gas spreads down its gradient.`,
+evidence:`“Diffusion” uses this ammonia example; “Factors That Affect Diffusion” states that molecules move constantly in a random manner, and that this movement accounts for diffusion.`,
+principle:`Net diffusion is an emergent result of random motion, not a push on individual molecules.`,
+keys:[`Rejects the idea that the gradient pushes each molecule.`,`Explains net spreading from random motion of many molecules.`],
+transfer:{q:`If you could follow one ammonia molecule for a second, would it always move away from the bottle?`,a:`No. It moves in random directions, sometimes toward the bottle. Only the population shows net movement away.`}},
+related:[17,2]},
+
+/* 4 */{id:4,title:'How fast diffusion slows',lo:2,fmt:'Chart',diff:3,verdict:'accurate',fam:'Misclassifying Processes · Dynamic balance taken as stillness',
+prompt:'Chart how the concentration difference across a membrane changes as a solute diffuses, and explain the shape.',
+fig:()=>{const x0=90,x1=600,y0=40,y1=220;let pts='';for(let i=0;i<=40;i++){const t=i/40;pts+=(i?'L':'M')+(x0+t*(x1-x0)).toFixed(1)+' '+(y1-(y1-y0)*Math.exp(-4*t)).toFixed(1)+' ';}
+  let s=`<line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" class="ln"/><line x1="${x0}" y1="${y0-10}" x2="${x0}" y2="${y1}" class="ln"/>`+ylab(52,130,'concentration difference')+T(345,248,'time','tm');
+  s+=HIT('b',x0,y0-12,x1-x0,y1-y0+12,`<path d="${pts}" fill="none" style="stroke:var(--accent)" stroke-width="3"/>`,'Curve of concentration difference');
+  s+=HIT('c',120,58,230,28,T(130,77,'steep: fast net diffusion','tm','start'),'Annotation on the early curve')+HIT('c',400,166,200,28,T(410,185,'shallow: slow net diffusion','tm','start'),'Annotation on the late curve');
+  return SVG(640,262,s,'Curve of concentration difference falling quickly then slowly over time');},
+claims:[
+['a',`The chart tracks the difference in solute concentration across the membrane over time.`],
+['b',`The difference falls quickly at first, then more and more slowly.`],
+['c',`Net diffusion slows as the gradient shrinks, because the rate depends on how large the difference is.`],
+['d',`The molecules themselves have not slowed down; fewer of them are making net progress in one direction.`]],
+errors:[],
+fb:{summary:`Accurate. Students often expect diffusion to run at a steady rate and then stop abruptly (Meir et al., 2005), or think molecules slow down as equilibrium nears. Sentence 4 is the tempting truth.`,
+evidence:`“Factors That Affect Diffusion” states that the greater the difference in concentration, the more rapid the diffusion, and the closer the distribution gets to equilibrium, the slower the diffusion rate.`,
+principle:`The rate of net diffusion scales with the gradient, while molecular speed depends on temperature.`,
+keys:[`Links the curve's flattening to a shrinking gradient.`,`Separates net rate from molecular speed.`],
+transfer:{q:`Would cooling the system change the shape of this curve?`,a:`It would stretch it out: lower temperature slows molecules, so the difference falls more slowly, but it still approaches zero gradually.`}},
+related:[2,24]},
+
+/* 5 */{id:5,title:'A red blood cell in pure water',lo:3,fmt:'Cell diagram',diff:2,verdict:'flawed',fam:'Intuitive Biological Reasoning · Purpose as cause',
+prompt:'Explain what happens to a red blood cell placed in pure water, and why.',
+fig:()=>{let s=AR+`<rect x="30" y="40" width="580" height="160" rx="6" ${F('water')}/>`;
+  s+=HIT('a',70,52,500,140,rbcC(130,120,'normal')+arrow(180,120,250,120)+rbcC(320,120,'swollen')+arrow(380,120,450,120)+rbcC(520,120,'burst'),'Cell swelling then bursting');
+  s+=T(130,186,'placed in water','tm')+T(320,186,'water enters','tm')+T(520,186,'bursts','tm');
+  s+=HIT('d',110,212,420,28,T(320,232,'Water is drawn in by the cell’s need for water','tt'),'Tutor caption');
+  return SVG(640,250,s,'Red blood cell in pure water swelling and bursting');},
+claims:[
+['a',`A red blood cell placed in pure water takes in water.`],
+['b',`Water moves in because its concentration is higher outside the cell than inside.`],
+['c',`Water keeps entering until the cell bursts.`],
+['d',`Water enters in the first place because the cell needs water to function, as the caption says.`]],
+errors:['d'],
+fb:{summary:`Need is not a cause. Water follows its concentration gradient whether or not the cell benefits, which is why it keeps entering until the cell is destroyed. Explaining osmosis by what the cell needs is a documented teleological misconception (Odom, 1995, cited in Meir et al., 2005).`,
+correct:`Water enters only because its concentration is higher outside the cell than inside. The same movement destroys the cell, which shows that the cell's needs play no part.`,
+evidence:`“Tonicity” and Figure 5.12 describe water rushing into a red blood cell in a hypotonic solution until the cell lyses.`,
+principle:`Physical processes are explained by their causes, not by the needs they happen to serve.`,
+keys:[`Identifies the caption and sentence 4 as the error.`,`Uses the bursting as evidence against a need-based cause.`],
+transfer:{q:`Why would “plants absorb water because they need it” be a weak answer about turgor?`,a:`Water enters because the cytoplasm is slightly hypertonic to its surroundings; it would enter whether or not the plant “needed” it.`}},
+related:[22,6]},
+
+/* 6 */{id:6,title:'Two cells in pure water',lo:3,fmt:'Cell diagram',diff:2,verdict:'accurate',fam:'Intuitive Biological Reasoning · Humans as the model',
+prompt:'Compare a red blood cell and a plant cell placed in pure water.',
+fig:()=>{let s=AR;
+  s+=T(160,28,'Red blood cell in pure water','tt')+T(480,28,'Plant cell in pure water','tt');
+  s+=HIT('a',30,40,260,170,`<rect x="40" y="46" width="240" height="150" rx="6" ${F('water')}/>`+rbcC(160,121,'burst')+T(160,190,'bursts','tm'),'Red blood cell');
+  s+=HIT('b',350,40,260,170,`<rect x="360" y="46" width="240" height="150" rx="6" ${F('water')}/>`+plantC(420,76,120,90,'turgid')+arrow(392,121,412,121)+arrow(568,121,548,121)+arrow(480,56,480,70)+arrow(480,186,480,172),'Plant cell');
+  s+=HIT('c',350,212,260,28,T(480,232,'wall limits expansion: turgid','tm'),'Label on the plant cell');
+  return SVG(640,250,s,'Red blood cell bursting beside a turgid plant cell, both in pure water');},
+claims:[
+['a',`In pure water, the red blood cell swells and bursts.`],
+['b',`The plant cell in pure water also takes in water, yet it does not burst.`],
+['c',`Its cell wall limits how far the membrane can expand, so the cell becomes turgid.`],
+['d',`Turgor pressure is what holds nonwoody plants upright.`]],
+errors:[],
+fb:{summary:`Accurate. The tempting doubt comes from taking the animal cell as the model for every cell: if a red blood cell bursts in water, surely a plant cell must too.`,
+evidence:`“Tonicity in Living Systems” states that cell walls prevent lysis in a hypotonic solution, that water inflow produces turgor pressure, and that turgor supports nonwoody plants.`,
+principle:`The same osmotic movement has different outcomes in cells with and without walls.`,
+keys:[`Defends sentence 2 using the cell wall.`,`Connects water inflow to turgor.`],
+transfer:{q:`A paramecium has no cell wall and lives in fresh water. Why doesn't it burst?`,a:`Its contractile vacuole collects excess water and pumps it out.`}},
+related:[10,22]},
+
+/* 7 */{id:7,title:'Three solutions',lo:3,fmt:'Cell diagram',diff:1,verdict:'flawed',fam:'Intuitive Biological Reasoning · Relation taken as property',
+prompt:'Draw red blood cells in hypotonic, isotonic and hypertonic solutions and explain each.',
+fig:()=>{let s='';const B=[[30,'hypotonic',4,'shrivel','shrivels','c'],[235,'isotonic',12,'normal','unchanged','a'],[440,'hypertonic',26,'swollen','swells','b']];
+  B.forEach(([x,l,n,st,cap,id],i)=>{s+=HIT(id,x-6,24,182,214,T(x+85,40,l,'tt')+`<rect x="${x}" y="50" width="170" height="150" rx="6" ${F('water')}/>`+dots(x,50,170,150,n,7+i*13,'sol',3)+rbcC(x+85,125,st)+T(x+85,224,cap,'tm'),'Cell in '+l+' solution');});
+  return SVG(640,250,s,'Red blood cells in three solutions');},
+claims:[
+['a',`In the isotonic solution the cell keeps its shape, with water moving in and out equally.`],
+['b',`In the hypertonic solution the cell holds more solute than its surroundings, so water rushes in and it swells.`],
+['c',`In the hypotonic solution water leaves the cell and it shrivels.`],
+['d',`A red blood cell that swells too far will burst.`]],
+errors:['b','c'],
+fb:{summary:`The terms are reversed. “Hypertonic” and “hypotonic” describe the solution relative to the cytoplasm, not a property of the cell. In a hypertonic solution water leaves and the cell shrivels; in a hypotonic one water enters and it swells.`,
+correct:`In a hypertonic solution, the solution has more solute than the cytoplasm, so water leaves and the cell shrivels. In a hypotonic solution, water enters and the cell swells, possibly bursting.`,
+evidence:`“Hypotonic Solutions” and “Hypertonic Solutions” define both terms relative to the cytoplasm, and Figure 5.12 shows the shrivelled and lysed cells.`,
+principle:`Tonicity is a relation between a solution and a cell, read from the solution's side.`,
+keys:[`Identifies the swapped cells and sentences 2–3.`,`States what the prefixes compare.`],
+transfer:{q:`A doctor injects a solution that destroys many red blood cells. Was it hypotonic or hypertonic?`,a:`Hypotonic: water rushed into the cells until they burst.`}},
+related:[25,20]},
+
+/* 8 */{id:8,title:'Osmosis without a cell',lo:2,fmt:'Apparatus diagram',diff:2,verdict:'accurate',fam:'Overextending Productive Ideas · Typical case as definition',
+prompt:'Explain what happens in a beaker divided by a membrane that water can cross but sugar cannot.',
+fig:()=>{let s=AR;
+  s+=HIT('c',150,10,340,34,T(320,32,'membrane: water passes, sugar does not','tm'),'Membrane label');
+  s+=HIT('a',110,52,420,196,`<rect x="120" y="120" width="200" height="100" ${F('water')}/><rect x="320" y="90" width="200" height="130" ${F('water')}/>`+box(120,60,400,160)+mem(320,60,220)+dots(324,94,192,122,16,5,'sol',4)+arrow(280,170,360,170,3)+T(220,240,'water','tm')+T(420,240,'sugar solution','tm'),'Beaker with water moving to the sugar side');
+  return SVG(640,256,s,'Beaker divided by a membrane with the sugar side higher');},
+claims:[
+['a',`Water moves into the sugar side, and its level rises.`],
+['b',`No cell is involved, yet this is the same osmosis that occurs across cell membranes.`],
+['c',`Water moves because the membrane lets water through but not sugar, so water follows its own concentration gradient.`],
+['d',`Ammonia spreading through a room is likewise diffusion, with no living thing involved.`]],
+errors:[],
+fb:{summary:`Accurate. Students meet osmosis in cells and come to treat it as something cells do. Sentences 2 and 4 are the tempting truths: osmosis and diffusion are physical processes that occur in any suitable system.`,
+evidence:`“Mechanism” describes osmosis in a beaker divided by a semipermeable membrane (Figure 5.11), and “Diffusion” uses ammonia spreading in a room.`,
+principle:`Diffusion and osmosis follow from random molecular motion; life is not required.`,
+keys:[`Defends osmosis in a non-living system.`,`Names the membrane's selectivity as the condition.`],
+transfer:{q:`Would osmosis occur across a membrane that lets both water and sugar through?`,a:`No net osmosis: sugar would diffuse too, and concentrations would even out on both sides.`}},
+related:[14,9]},
+
+/* 9 */{id:9,title:'A U-tube experiment',lo:2,fmt:'Apparatus diagram',diff:3,verdict:'flawed',fam:'Simplified Causal Reasoning · Single cause',
+prompt:'A U-tube holds pure water on the left and a sugar solution on the right, separated by a membrane permeable only to water. Predict the final state.',
+fig:()=>{const x0=150;let s='';
+  s+=HIT('e',230,36,70,200,`<rect x="${x0+90}" y="215" width="50" height="15" ${F('water')}/>`,'Left arm');
+  s+=HIT('c',350,36,70,200,`<rect x="${x0+210}" y="60" width="50" height="170" ${F('water')}/>`+[[226,122],[244,140],[222,170],[246,185],[230,205],[250,215]].map(([a,b])=>`<circle cx="${x0+a}" cy="${b}" r="4" ${F('sol')}/>`).join(''),'Right arm');
+  s+=`<rect x="${x0+90}" y="230" width="170" height="40" ${F('water')}/>`+[[196,246],[222,258],[246,244]].map(([a,b])=>`<circle cx="${x0+a}" cy="${b}" r="4" ${F('sol')}/>`).join('');
+  s+=`<path d="M${x0+90} 40 V270 H${x0+260} V40 M${x0+140} 40 V230 H${x0+210} V40" fill="none" style="stroke:var(--ink-2)" stroke-width="2"/>`;
+  s+=HIT('a',305,228,40,44,mem(x0+175,232,268),'Membrane');
+  s+=HIT('e',430,60,200,70,T(440,82,'Water keeps crossing until the','tm','start')+T(440,100,'solution is as dilute as the','tm','start')+T(440,118,'water, emptying the left arm.','tm','start'),'Tutor caption');
+  s+=T(265,292,'water','tm')+T(385,292,'sugar solution','tm');
+  return SVG(640,300,s,'U-tube with the left arm nearly empty and the right arm high');},
+claims:[
+['a',`The membrane lets water through but not sugar.`],
+['b',`Water moves from the pure-water arm into the sugar solution.`],
+['c',`The level in the solution arm rises.`],
+['d',`This is osmosis: water diffusing down its own concentration gradient.`],
+['e',`Water keeps crossing until the solution is as dilute as the water, which empties the left arm, as drawn.`]],
+errors:['e'],
+fb:{summary:`The concentration difference is not the only cause at work. As the solution arm rises, the pressure of the taller column pushes back, and osmosis stops when that pressure balances the osmotic pressure, long before the arm empties.`,
+correct:`The solution side rises until the hydrostatic pressure of its taller column balances the osmotic pressure. Net water movement then stops while the solution is still more concentrated than the water.`,
+evidence:`“Mechanism” states that osmosis continues until the water's concentration gradient goes to zero or until the water's hydrostatic pressure balances the osmotic pressure.`,
+principle:`A process driven by one effect can be halted by an opposing one; look for the balancing force.`,
+keys:[`Identifies the empty left arm and sentence 5 as the error.`,`Names hydrostatic pressure as the opposing effect.`],
+transfer:{q:`What plays the role of the rising column in a plant cell taking in water?`,a:`The cell wall: as the cell fills, turgor pressure against the wall resists further water entry.`}},
+related:[18,24]},
+
+/* 10 */{id:10,title:'Why plants wilt',lo:3,fmt:'Cell diagram',diff:2,verdict:'flawed',fam:'Simplified Causal Reasoning · Wrong mechanism',
+prompt:'Explain why an unwatered plant wilts, using a diagram of one of its cells.',
+fig:()=>{let s='';
+  s+=HIT('b',20,14,220,30,T(30,34,'hypertonic surroundings','tt','start'),'Solution label');
+  s+=HIT('a',150,44,340,176,`<rect x="160" y="50" width="320" height="160" rx="8" fill="none" style="stroke:var(--muted)" stroke-width="1.2" stroke-dasharray="5 5"/>`+plantC(240,88,160,84,'turgid')+T(470,44,'original size','tm','end'),'Shrunken plant cell');
+  s+=HIT('c',140,224,360,28,T(320,244,'Whole cell, wall included, has shrunk','tm'),'Caption on the cell');
+  return SVG(640,256,s,'Plant cell drawn shrunken, wall and all, inside its original outline');},
+claims:[
+['a',`In hypertonic surroundings, the whole plant cell shrinks, wall and all, as drawn, which is why the plant wilts.`],
+['b',`Water leaves the cell because the surroundings have less water than the cytoplasm.`],
+['c',`The cell loses its turgor pressure.`],
+['d',`Watering the plant restores turgor.`]],
+errors:['a'],
+fb:{summary:`The outcome (wilting) is right, but the mechanism is drawn wrongly. A plant cell's wall is rigid and keeps its shape; the membrane and cytoplasm pull away from it. The figure borrows the animal-cell picture of shrinking.`,
+correct:`The cell wall keeps its shape. As water leaves, the membrane detaches from the wall and the cytoplasm shrinks inside it (plasmolysis). The cell loses turgor pressure and the plant wilts.`,
+evidence:`“Tonicity in Living Systems” states that in this condition the cell does not shrink because the wall is not flexible; the membrane detaches from the wall and constricts the cytoplasm, which is called plasmolysis (Figure 5.13).`,
+principle:`Same water loss, different structure, different result: the wall stays, the membrane moves.`,
+keys:[`Identifies the shrunken wall as the error.`,`Describes plasmolysis.`],
+transfer:{q:`Why does a wilted lettuce leaf crisp up in cold water?`,a:`Water enters the cells, the membranes press back against the walls, and turgor pressure returns.`}},
+related:[6,22]},
+
+/* 11 */{id:11,title:'Glucose carriers',lo:1,fmt:'Chart',diff:3,verdict:'flawed',fam:'Overextending Productive Ideas · Rule beyond its conditions',
+prompt:'Chart how the rate of glucose transport by carrier proteins changes as the glucose gradient increases.',
+fig:()=>{const x0=90,x1=600,y0=40,y1=220;let s=`<line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" class="ln"/><line x1="${x0}" y1="${y0-10}" x2="${x0}" y2="${y1}" class="ln"/>`+ylab(52,130,'glucose transport rate')+T(345,248,'glucose concentration gradient','tm');
+  s+=HIT('c',x0,y0-14,x1-x0,y1-y0+14,`<path d="M${x0} ${y1} L${x1-10} ${y0+6}" fill="none" style="stroke:var(--accent)" stroke-width="3"/>`+T(300,92,'rate keeps rising with the gradient','tm','start'),'Rate line');
+  return SVG(640,262,s,'Straight line of transport rate rising with the gradient');},
+claims:[
+['a',`Many cells take in glucose by facilitated transport through carrier proteins.`],
+['b',`No ATP is spent: glucose moves down its concentration gradient.`],
+['c',`As with simple diffusion, the steeper the gradient, the faster the transport, without limit, as charted.`],
+['d',`Carrier proteins are typically specific for a single substance.`]],
+errors:['c'],
+fb:{summary:`“A steeper gradient means faster diffusion” holds for simple diffusion, but not without limit for carriers. A membrane has a finite number of carriers; once all are bound, the rate is at its maximum, and the curve levels off.`,
+correct:`The rate rises with the gradient at first, then levels off. When all carriers are bound they are saturated, and a steeper gradient no longer raises the rate.`,
+evidence:`“Carrier Proteins” states that there are a finite number of carriers in any membrane, that when all are bound they are saturated and the rate is at its maximum, and that increasing the gradient then does not increase the rate. Excess glucose in the kidney is excreted in urine for this reason.`,
+principle:`A rule learned in one setting holds only where its conditions hold; finite carriers impose a ceiling.`,
+keys:[`Identifies the unbounded line and sentence 3 as the error.`,`Explains saturation.`,`Gives the correct curve shape.`],
+transfer:{q:`Why does glucose appear in the urine of a person with very high blood glucose?`,a:`Kidney carriers are saturated, so glucose beyond their capacity is not reabsorbed.`}},
+related:[1,19]},
+
+/* 12 */{id:12,title:'How fast is passive?',lo:1,fmt:'Chart',diff:2,verdict:'accurate',fam:'Misreading Scientific Terms · Everyday meaning',
+prompt:'Compare how fast channel proteins and carrier proteins move molecules.',
+fig:()=>{let s='';const X=k=>180+70*(k-2);
+  s+=`<line x1="${X(2)}" y1="170" x2="${X(8)}" y2="170" class="ln"/>`;
+  ['10²','10³','10⁴','10⁵','10⁶','10⁷','10⁸'].forEach((t,i)=>{s+=`<line x1="${X(2+i)}" y1="166" x2="${X(2+i)}" y2="174" class="ln"/>`+T(X(2+i),190,t,'tm');});
+  s+=HIT('b',20,52,600,40,T(170,77,'channel proteins','','end')+`<rect x="${X(7)}" y="62" width="${X(7.7)-X(7)}" height="22" rx="3" ${F('accent')}/>`,'Channel protein rate');
+  s+=HIT('c',20,104,600,40,T(170,129,'carrier proteins','','end')+`<rect x="${X(3)}" y="114" width="${X(6)-X(3)}" height="22" rx="3" ${F('mol')}/>`,'Carrier protein rate');
+  s+=HIT('d',150,198,480,28,T(390,216,'molecules moved per second (logarithmic scale)','tm'),'Axis title');
+  return SVG(640,232,s,'Bars on a logarithmic scale for channel and carrier transport rates');},
+claims:[
+['a',`Both channel proteins and carrier proteins carry out passive transport.`],
+['b',`Channels pass tens of millions of molecules per second.`],
+['c',`Carriers move between a thousand and a million molecules per second.`],
+['d',`“Passive” describes the energy source, not the speed: passive channels are among the fastest ways across a membrane.`]],
+errors:[],
+fb:{summary:`Accurate. In everyday speech “passive” suggests slow or inactive. Sentence 4 is the tempting truth. The chart also tests reading a logarithmic axis: each step is a tenfold increase.`,
+evidence:`“Channel and carrier proteins transport material at different rates”: channels facilitate diffusion at tens of millions of molecules per second; carriers at a thousand to a million.`,
+principle:`In science, “passive” means no cellular energy is spent; it says nothing about rate.`,
+keys:[`Defends the speed of passive channels.`,`Reads the logarithmic scale correctly.`],
+transfer:{q:`On this chart, how many times faster is 10⁷ than 10⁵?`,a:`One hundred times: two steps on a logarithmic scale.`}},
+related:[16,1]},
+
+/* 13 */{id:13,title:'What crosses the bilayer',lo:1,fmt:'Membrane diagram',diff:2,verdict:'flawed',fam:'Misreading Models and Diagrams · Convention misread',
+prompt:'Draw which substances can cross the lipid bilayer directly, and explain why.',
+fig:()=>{let s=AR;const xs=[];for(let x=80;x<=560;x+=24){if(x>300&&x<350)continue;xs.push(x);}
+  s+=xs.map(x=>`<circle cx="${x}" cy="110" r="8" ${F('head')}/><line x1="${x-3}" y1="118" x2="${x-3}" y2="134" style="stroke:var(--muted)"/><line x1="${x+3}" y1="118" x2="${x+3}" y2="134" style="stroke:var(--muted)"/><circle cx="${x}" cy="170" r="8" ${F('head')}/><line x1="${x-3}" y1="146" x2="${x-3}" y2="162" style="stroke:var(--muted)"/><line x1="${x+3}" y1="146" x2="${x+3}" y2="162" style="stroke:var(--muted)"/>`).join('');
+  s+=HIT('c',140,30,60,220,T(170,50,'O₂','tt')+arrow(170,60,170,224),'Oxygen crossing');
+  s+=HIT('d',220,30,80,220,T(260,50,'vitamin A','tt')+arrow(260,60,260,224),'Vitamin A crossing');
+  s+=HIT('b',300,30,60,220,T(326,50,'Na⁺','tt')+arrow(326,60,326,224),'Sodium ion crossing through the gap');
+  s+=T(170,244,'crosses','tm')+T(256,244,'crosses','tm')+T(338,244,'fits the gap','tm','start');
+  s+=HIT('a',440,180,190,40,T(600,206,'lipid bilayer','tm','end'),'Bilayer label');
+  return SVG(640,256,s,'Lipid bilayer with oxygen, vitamin A and a sodium ion crossing');},
+claims:[
+['a',`The plasma membrane is selectively permeable.`],
+['b',`It works like a sieve: anything small enough to fit through the gaps between its lipids can cross, so small ions such as Na⁺ pass freely, as drawn.`],
+['c',`Oxygen crosses by simple diffusion.`],
+['d',`Fat-soluble vitamins such as vitamin A also cross easily.`]],
+errors:['b'],
+fb:{summary:`The gaps drawn between lipids are a drawing convention, not holes that admit small particles. What decides crossing is chemistry: small nonpolar molecules dissolve through the hydrophobic core, while ions, however small, are blocked by their charge.`,
+correct:`Small ions such as Na⁺ cannot cross the lipid core because of their charge; they need channel proteins. Nonpolar and lipid-soluble molecules, like O₂ and vitamin A, cross directly even though vitamin A is not small.`,
+evidence:`“Selective Permeability” states that small ions could slip through spaces in the membrane's mosaic but their charge prevents them, and that nonpolar, lipid-soluble materials such as vitamins A, D, E and K pass easily.`,
+principle:`Permeability depends on polarity and charge, not only size.`,
+keys:[`Identifies the Na⁺ arrow and sentence 2 as the error.`,`Names charge as the barrier.`],
+transfer:{q:`Glucose is small. Why does it need a transport protein?`,a:`It is polar, so the hydrophobic core of the bilayer repels it.`}},
+related:[14,25]},
+
+/* 14 */{id:14,title:'Five routes across',lo:1,fmt:'Table',diff:2,verdict:'accurate',fam:'Overextending Productive Ideas · Typical case as definition',
+prompt:'Make a table of how five substances cross the plasma membrane.',
+figHTML:()=>`<table class="dtable"><thead><tr><th>Substance</th><th>Route across the membrane</th><th>Energy from the cell?</th></tr></thead><tbody>
+<tr class="hit" data-c="a" tabindex="0" role="button"><td><b>Oxygen</b></td><td>Simple diffusion through the lipid bilayer</td><td>None</td></tr>
+<tr class="hit" data-c="b" tabindex="0" role="button"><td><b>Vitamin A</b></td><td>Simple diffusion; it is lipid-soluble</td><td>None</td></tr>
+<tr class="hit" data-c="c" tabindex="0" role="button"><td><b>Sodium ions</b></td><td>Facilitated transport through ion channels</td><td>None</td></tr>
+<tr class="hit" data-c="d" tabindex="0" role="button"><td><b>Glucose</b></td><td>Facilitated transport by carrier proteins</td><td>None</td></tr>
+<tr class="hit" data-c="h" tabindex="0" role="button"><td><b>Water</b></td><td>Osmosis, much of it through aquaporin channels</td><td>None</td></tr>
+</tbody></table>`,
+claims:[
+['e',`All five can move passively, down their gradients, with no energy spent by the cell.`],
+['g',`Needing a protein to cross does not make transport active; sodium and glucose still move down their gradients.`]],
+parts:{a:'the oxygen row',b:'the vitamin A row',c:'the sodium row',d:'the glucose row',h:'the water row'},
+errors:[],
+fb:{summary:`Accurate. The typical example of passive transport is a small gas slipping through the bilayer, so students often assume anything needing a protein must be active. The sodium and glucose rows are the tempting truths.`,
+evidence:`“Selective Permeability” covers oxygen and fat-soluble vitamins; “Facilitated transport”, “Channels” and “Carrier Proteins” describe ions and sugars moving passively through proteins; “Osmosis” names aquaporins.`,
+principle:`Passive versus active depends on the energy source, not on whether a protein is involved.`,
+keys:[`Defends the protein-assisted rows as passive.`,`States the passive/active criterion.`],
+transfer:{q:`Most cells spend energy to keep sodium out. Is that the same process as sodium entering through a channel?`,a:`No. Pumping sodium out against its gradient is active; sodium flowing in through a channel, down its gradient, is passive.`}},
+related:[8,23]},
+
+/* 15 */{id:15,title:'Diffusion or osmosis?',lo:2,fmt:'Particle diagram',diff:1,verdict:'flawed',fam:'Misreading Scientific Terms · Merged concepts',
+prompt:'Explain how osmosis differs from diffusion.',
+fig:()=>{let s=AR+box(120,50,400,150)+mem(320,50,200);
+  s+=dots(124,54,192,142,6,71,'sol',4)+dots(324,54,192,142,22,73,'sol',4);
+  s+=T(220,222,'dilute solution','tm')+T(420,222,'concentrated solution','tm');
+  s+=HIT('d',250,100,140,52,`<circle cx="368" cy="125" r="5" ${F('sol')}/>`+arrow(358,125,282,125,3),'Solute crossing the membrane');
+  s+=HIT('d',150,10,340,30,T(320,30,'osmosis: solute crosses to the dilute side','tt'),'Tutor label');
+  return SVG(640,236,s,'Membrane between a dilute and a concentrated solution with solute crossing');},
+claims:[
+['a',`Diffusion is the net movement of a substance from higher to lower concentration.`],
+['b',`In a cell, many substances diffuse at once, each down its own gradient.`],
+['c',`Osmosis is a special case of diffusion.`],
+['d',`In osmosis, the dissolved solute crosses the membrane toward the more dilute side, as drawn.`]],
+errors:['d'],
+fb:{summary:`Sentence 4 describes the solute diffusing, which is ordinary diffusion. Osmosis is specifically the movement of water across a membrane that the solute cannot cross.`,
+correct:`In osmosis, water crosses a membrane that blocks the solute, moving from the side with more free water (lower solute concentration) to the side with less.`,
+evidence:`“Osmosis” defines it as the movement of free water molecules through a semipermeable membrane, noting that osmosis transports only water and that the membrane limits the solute's diffusion.`,
+principle:`Osmosis is the special case in which only the solvent, water, can cross.`,
+keys:[`Identifies sentence 4 as the error.`,`States that only water crosses in osmosis.`],
+transfer:{q:`A membrane lets both salt and water through. Can osmosis occur across it?`,a:`No net osmosis: salt would diffuse until concentrations matched.`}},
+related:[9,8]},
+
+/* 16 */{id:16,title:'Unequal compartments',lo:2,fmt:'Particle diagram',diff:3,verdict:'flawed',fam:'Misreading Scientific Terms · Everyday meaning',
+prompt:'A 1-litre and a 3-litre compartment are joined by a membrane the dye can cross. Dye starts in the small one. Draw the equilibrium.',
+fig:()=>{let s='';
+  s+=HIT('a',110,30,420,26,T(170,48,'1 L','tt')+T(370,48,'3 L','tt'),'Volume labels');
+  s+=box(120,60,400,140)+mem(220,60,200);
+  s+=HIT('d',118,58,404,144,dots(124,64,92,132,10,7,'dye')+dots(224,64,292,132,10,13,'dye'),'Dye molecules');
+  s+=HIT('d',150,212,340,28,T(320,232,'At equilibrium: 10 molecules on each side','tt'),'Caption');
+  return SVG(640,250,s,'Two compartments of 1 and 3 litres with equal numbers of dye molecules');},
+claims:[
+['a',`The membrane separates a 1-litre and a 3-litre compartment.`],
+['b',`All the dye starts in the small compartment.`],
+['c',`Dye diffuses into the large compartment until there is no net movement.`],
+['d',`At equilibrium the dye is split evenly, half the molecules on each side, as drawn.`]],
+errors:['d'],
+fb:{summary:`“Equilibrium” means equal concentrations, not equal amounts. With three times the volume, the large side holds three times as many molecules. Students commonly equalize the number of molecules instead of the concentration (Meir et al., 2005).`,
+correct:`At equilibrium the concentration is the same on both sides, so the 3-litre side holds three-quarters of the dye and the 1-litre side one-quarter: 5 and 15 of 20 molecules.`,
+evidence:`“Diffusion” states that a substance moves until its concentration is equal across a space; “Factors That Affect Diffusion” describes equilibrium as the absence of a concentration gradient.`,
+principle:`Diffusion equalizes concentration, the amount per volume.`,
+keys:[`Identifies the equal counts as the error.`,`Distinguishes amount from concentration.`,`Gives the 1 : 3 split.`],
+transfer:{q:`At equilibrium, which compartment would look darker?`,a:`Neither: equal concentrations give the same colour intensity.`}},
+related:[12,2]},
+
+/* 17 */{id:17,title:'Order from randomness',lo:2,fmt:'Particle diagram',diff:3,verdict:'accurate',fam:'Misclassifying Processes · Emergent process taken as directed',
+prompt:'Explain how random molecular motion can move materials reliably inside a cell.',
+fig:()=>{let s='';const Rn=rnd(91);let x=160,y=135,p=`M${x} ${y}`;for(let i=0;i<46;i++){const a=Rn()*6.283;x+=14*Math.cos(a);y+=14*Math.sin(a);if(x<40)x=80-x;if(x>280)x=560-x;if(y<56)y=112-y;if(y>212)y=424-y;p+=` L${x.toFixed(1)} ${y.toFixed(1)}`;}
+  s+=T(160,34,'one molecule','tt')+T(500,34,'many molecules','tt');
+  s+=HIT('a',24,42,272,184,box(30,48,260,172)+`<path d="${p}" fill="none" style="stroke:var(--mol)" stroke-width="1.6"/><circle cx="160" cy="135" r="5" ${F('dye')}/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" ${F('mol')}/>`,'Path of one molecule');
+  let r='';[[0,'start',20,40],[1,'later',20,120],[2,'much later',20,240]].forEach(([i,l,n,w])=>{const yy=56+i*56;r+=box(380,yy,240,40)+dots(380,yy,w,40,n,101+i,'dye',3.5)+T(374,yy+25,l,'tm','end');});
+  s+=HIT('c',306,48,324,170,r,'Spreading of many molecules');
+  s+=T(160,244,'random path, no direction','tm')+T(500,244,'predictable net spreading','tm');
+  return SVG(640,256,s,'The random path of one molecule beside the steady spreading of many');},
+claims:[
+['a',`Every molecule in the cytosol moves randomly, changing direction with each collision.`],
+['b',`No molecule “knows” where the concentration is lower.`],
+['c',`Yet with enormous numbers of molecules, random motion produces a predictable net flow down every gradient.`],
+['d',`This makes diffusion reliable within a cell, but only over short distances.`]],
+errors:[],
+fb:{summary:`Accurate. Students often believe random processes are too disorderly to do reliable work, and so resist applying randomness to biology (Garvin-Doxas &amp; Klymkowsky, 2008). Sentences 2 and 3 are the tempting truths.`,
+evidence:`“Factors That Affect Diffusion” states that molecules move constantly in a random manner and that this accounts for diffusion; it adds that distance limits diffusion and so limits cell size.`,
+principle:`Large numbers turn random individual motion into predictable collective behaviour.`,
+keys:[`Defends reliability from large numbers.`,`Keeps individual motion random.`],
+transfer:{q:`Why can't a very large spherical cell rely on diffusion alone?`,a:`Diffusion is slow over long distances, so nutrients would not reach the centre fast enough.`}},
+related:[3,19]},
+
+/* 18 */{id:18,title:'Oxygen into a cell',lo:1,fmt:'Cell diagram',diff:2,verdict:'flawed',fam:'Simplified Causal Reasoning · Single cause',
+prompt:'Explain what sets how fast oxygen diffuses into a cell.',
+fig:()=>{let s=AR+`<rect x="40" y="40" width="560" height="50" rx="25" ${F('rbc-in')}/>`+T(56,70,'blood','tm','start')+dots(120,44,470,42,14,111,'mol',4);
+  s+=`<rect x="80" y="128" width="480" height="96" rx="14" class="obj" ${F('cyto')}/>`+T(96,214,'cell','tm','start');
+  s+=HIT('a',150,88,340,42,arrow(200,94,200,126,2.5)+arrow(320,94,320,126,2.5)+arrow(440,94,440,126,2.5),'Oxygen moving into the cell');
+  s+=HIT('c',466,94,170,30,T(472,113,'O₂ crosses directly','tm','start'),'Membrane label');
+  s+=HIT('b',160,152,320,40,T(320,177,'rate set by the gradient alone','tt'),'Tutor label');
+  return SVG(640,236,s,'Oxygen diffusing from blood into a cell, labelled as set by the gradient alone');},
+claims:[
+['a',`Oxygen diffuses from the blood into the cell.`],
+['b',`How fast it diffuses depends only on how steep the oxygen gradient is, as labelled.`],
+['c',`Oxygen crosses the membrane directly, because it is small and uncharged.`],
+['d',`As the cell uses oxygen, the low concentration inside keeps the gradient in place.`]],
+errors:['b'],
+fb:{summary:`The gradient is one cause among several. The rate also depends on temperature, molecular mass, solvent density, solubility, membrane surface area and thickness, and distance.`,
+correct:`The rate depends on the gradient, and also on temperature, the mass of the molecules, the density of the medium, solubility, membrane area and thickness, and the distance travelled.`,
+evidence:`“Factors That Affect Diffusion” lists these seven factors.`,
+principle:`Most rates have several causes; one variable rarely sets them alone.`,
+keys:[`Identifies sentence 2 as the error.`,`Names at least two other factors.`],
+transfer:{q:`Name two changes to a membrane that would speed oxygen uptake without changing the gradient.`,a:`A larger surface area or a thinner membrane.`}},
+related:[24,9]},
+
+/* 19 */{id:19,title:'Big cell, small cell',lo:2,fmt:'Cell diagram',diff:2,verdict:'accurate',fam:'Overextending Productive Ideas · More is more',
+prompt:'Explain why most cells are small, using a diagram.',
+fig:()=>{let s=AR;
+  s+=HIT('a',110,90,130,110,`<circle cx="170" cy="145" r="34" class="obj" ${F('cyto')}/>`+arrow(204,145,178,145),'Small cell');
+  s+=HIT('c',320,36,220,220,`<circle cx="430" cy="145" r="100" class="obj" ${F('cyto')}/>`+arrow(530,145,438,145),'Large cell');
+  s+=T(170,262,'short path to centre','tm')+T(430,262,'long path to centre','tm');
+  return SVG(640,276,s,'Small and large cells with arrows from membrane to centre');},
+claims:[
+['a',`Nutrients reach the centre of a cell by diffusing inward from the membrane.`],
+['b',`The farther a substance must travel, the slower its diffusion.`],
+['c',`A larger cell has more membrane, yet its centre is much farther from that membrane.`],
+['d',`This is why many cells are small, or flattened.`]],
+errors:[],
+fb:{summary:`Accurate. “More membrane must mean better supply” is the tempting idea; sentence 3 is the truth that contradicts it. Distance, not membrane alone, limits supply to the centre.`,
+evidence:`“Factors That Affect Diffusion” states that greater distance slows diffusion, that this limits cell size, and that cells must be small or flattened.`,
+principle:`More of one factor does not help if another factor worsens faster.`,
+keys:[`Defends sentence 3 with distance.`,`Links distance to cell size.`],
+transfer:{q:`How does a flattened cell solve the distance problem?`,a:`Every part of its interior stays close to the membrane.`}},
+related:[17,11]},
+
+/* 20 */{id:20,title:'Water balance in the sea',lo:3,fmt:'Table',diff:2,verdict:'flawed',fam:'Confusing Levels of Organization · Tendency taken as rule',
+prompt:'Make a table comparing how aquatic animals handle osmosis.',
+figHTML:()=>`<table class="dtable"><thead><tr><th>Animal</th><th>Surroundings vs. its cells</th><th>Water tends to</th><th>Response</th></tr></thead><tbody>
+<tr class="hit" data-c="a" tabindex="0" role="button"><td><b>Freshwater fish</b></td><td>Hypotonic</td><td>Enter</td><td>Takes in salt through the gills; excretes dilute urine</td></tr>
+<tr class="hit" data-c="c" tabindex="0" role="button"><td><b>Saltwater fish</b></td><td>Hypertonic</td><td>Leave</td><td>Secretes salt through the gills; excretes concentrated urine</td></tr>
+<tr class="hit" data-c="d" tabindex="0" role="button"><td><b>Marine invertebrates</b></td><td>Hypertonic</td><td>Leave</td><td>Must spend energy to keep water in</td></tr>
+</tbody></table>`,
+claims:[
+['a',`Freshwater fish live in water that is hypotonic to their cells.`],
+['b',`They excrete dilute urine to rid themselves of excess water.`],
+['c',`Saltwater fish live in water that is hypertonic to their cells and excrete concentrated urine.`],
+['d',`So every marine animal, invertebrates included, spends energy to keep water from leaving its body.`]],
+parts:{a:'the freshwater fish row',c:'the saltwater fish row',d:'the marine invertebrate row'},
+errors:['d'],
+fb:{summary:`What is true of saltwater fish is not true of every marine animal. Many marine invertebrates keep internal salt levels matched to seawater, so they are isotonic with it and face no net water loss.`,
+correct:`Many marine invertebrates are isotonic with seawater, so water neither enters nor leaves on balance. Fish, by contrast, spend about 5% of their metabolic energy on osmotic balance.`,
+evidence:`“Tonicity in Living Systems” states that many marine invertebrates have internal salt levels matched to their environment, while fish spend about five percent of their metabolic energy maintaining osmotic homeostasis.`,
+principle:`A tendency in one group is not a rule for a larger group.`,
+keys:[`Identifies the invertebrate row and sentence 4 as the error.`,`States that many marine invertebrates are isotonic.`],
+transfer:{q:`Would a marine invertebrate that is isotonic with seawater survive in fresh water?`,a:`Probably not without osmoregulation: fresh water is hypotonic to it, so water would flood its cells.`}},
+related:[21,7]},
+
+/* 21 */{id:21,title:'Dehydration',lo:1,fmt:'Cell diagram',diff:2,verdict:'flawed',fam:'Confusing Levels of Organization · Whole’s property given to a part',
+prompt:'Explain how dehydration affects the body.',
+fig:()=>{let s=`<line x1="156" y1="120" x2="336" y2="138" class="lnd"/>`;
+  s+=HIT('c',60,30,150,226,`<circle cx="130" cy="60" r="20" ${F('head')}/><rect x="104" y="84" width="52" height="90" rx="14" ${F('head')}/><rect x="108" y="176" width="18" height="50" rx="8" ${F('head')}/><rect x="134" y="176" width="18" height="50" rx="8" ${F('head')}/>`+T(130,248,'body fluids: water lost','tm'),'The body');
+  s+=HIT('b',330,40,200,200,`<circle cx="430" cy="140" r="96" fill="none" style="stroke:var(--muted)" stroke-dasharray="5 4"/><circle cx="430" cy="140" r="70" class="obj" ${F('cyto')}/>`+dots(380,96,100,88,12,121,'mol',3.5),'Close-up of one cell');
+  s+=HIT('a',400,240,236,28,T(630,258,'inside the cell: unchanged','tt','end'),'Tutor label on the close-up');
+  return SVG(640,272,s,'A body losing water, with a close-up of one cell labelled unchanged');},
+claims:[
+['a',`Dehydration lowers the water content of the body's fluids but does not affect what happens inside individual cells, as the close-up shows.`],
+['b',`Cells rely on diffusion to move materials through their cytoplasm.`],
+['c',`The kidneys help regulate the body's water content.`],
+['d',`Severe dehydration can lead to unconsciousness.`]],
+errors:['a'],
+fb:{summary:`The effect does not stay at the level of the whole body. As cells lose water, their cytoplasm becomes denser, diffusion inside them slows, and their functions deteriorate; neurons are especially sensitive.`,
+correct:`Dehydration draws water out of cells, making the cytoplasm denser and slowing diffusion within them. This impairs cell function, and in neurons it can lead to unconsciousness.`,
+evidence:`“Factors That Affect Diffusion” uses dehydration as its example of solvent density: as cells lose water, diffusion in the cytoplasm slows, neurons are sensitive, and unconsciousness or coma can follow.`,
+principle:`An effect at one level of organization usually reaches the levels within it.`,
+keys:[`Identifies sentence 1 as the error.`,`Traces the effect down to diffusion in cells.`],
+transfer:{q:`Why do red blood cells in a strongly hypertonic solution stop working well even before they die?`,a:`They crenate, which makes the cytosol denser and interferes with diffusion inside the cell.`}},
+related:[20,24]},
+
+/* 22 */{id:22,title:'Healthy imbalance',lo:3,fmt:'Cell diagram',diff:3,verdict:'accurate',fam:'Intuitive Biological Reasoning · A fixed true form',
+prompt:'Explain the normal water balance of a well-watered plant cell.',
+fig:()=>{let s=AR;
+  s+=HIT('a',190,40,260,180,plantC(220,60,200,140,'turgid'),'Plant cell');
+  s+=HIT('b',150,20,340,30,arrow(320,20,320,52)+arrow(170,130,212,130)+arrow(470,130,428,130),'Water entering');
+  s+=HIT('c',460,70,170,60,T(470,92,'cytoplasm slightly','tm','start')+T(470,110,'hypertonic','tm','start'),'Cytoplasm label');
+  s+=HIT('d',460,150,170,60,T(470,172,'turgor: membrane','tm','start')+T(470,190,'pressed on wall','tm','start'),'Turgor label');
+  return SVG(640,236,s,'Turgid plant cell with water arrows entering');},
+claims:[
+['a',`The cytoplasm of a plant cell is kept slightly hypertonic to its surroundings.`],
+['b',`So water tends to enter whenever water is available.`],
+['c',`The inflow presses the membrane against the wall, producing turgor pressure.`],
+['d',`For a nonwoody plant, this lasting imbalance is the healthy state that holds it upright.`]],
+parts:{},
+errors:[],
+fb:{summary:`Accurate. Students often picture healthy cells as perfectly balanced and still, a version of the essentialist idea that homeostasis keeps the body static (Coley &amp; Tanner, 2012). Sentence 4 is the tempting truth: the plant depends on a maintained imbalance.`,
+evidence:`“Tonicity in Living Systems” states that the cytoplasm in plants is always slightly hypertonic to the cellular environment, that water will always enter if available, and that the resulting turgor pressure supports nonwoody plants.`,
+principle:`A living steady state is often a maintained difference, not an equality.`,
+keys:[`Defends the lasting imbalance as healthy.`,`Links it to turgor and support.`],
+transfer:{q:`What happens to this cell if the soil dries out?`,a:`Its surroundings become hypertonic, water leaves, the membrane pulls away from the wall, and the plant wilts.`}},
+related:[5,10]},
+
+/* 23 */{id:23,title:'Gradients and active transport',lo:1,fmt:'Membrane diagram',diff:1,verdict:'flawed',fam:'Overextending Productive Ideas · Exception taken as refutation',
+prompt:'Do substances always move down their concentration gradients? Explain.',
+fig:()=>{let s=AR+`<rect x="40" y="112" width="560" height="34" ${F('head')} opacity="0.55"/>`;
+  s+=T(40,30,'outside: Na⁺ high, K⁺ low','tm','start')+T(40,206,'inside: K⁺ high, Na⁺ low','tm','start')+`<circle cx="520" cy="26" r="4" ${F('sol')}/>`+T(528,30,'Na⁺','tm','start')+`<circle cx="572" cy="26" r="4" ${F('mol')}/>`+T(580,30,'K⁺','tm','start');
+  s+=dots(40,36,560,70,24,131,'sol',4)+dots(40,36,560,70,5,137,'mol',4)+dots(40,150,560,40,22,139,'mol',4)+dots(40,150,560,40,5,141,'sol',4);
+  s+=HIT('a',110,60,140,182,`<rect x="150" y="104" width="12" height="50" rx="4" ${F('accent')}/><rect x="176" y="104" width="12" height="50" rx="4" ${F('accent')}/>`+arrow(169,72,169,196,3)+T(170,232,'Na⁺ leaks in: no ATP','tm'),'Sodium leaking in through a channel');
+  s+=HIT('b',360,60,200,182,`<circle cx="450" cy="129" r="26" class="obj" ${F('cell')}/>`+arrow(432,196,432,66,3)+arrow(468,66,468,196,3)+T(450,232,'pump: Na⁺ out, K⁺ in, uses ATP','tm'),'Sodium-potassium pump');
+  s+=HIT('c',100,242,440,28,T(320,260,'so gradients do not really decide direction','tt'),'Tutor caption');
+  return SVG(640,272,s,'Membrane with sodium leaking in through a channel and a pump moving sodium out and potassium in');},
+claims:[
+['a',`In passive transport, substances move from higher to lower concentration.`],
+['b',`Some cells, such as red blood cells, spend energy to obtain the materials they need.`],
+['c',`This shows that substances do not really move down their gradients; the rule is only approximate, as the caption says.`],
+['d',`Most cells spend much of their energy keeping sodium and potassium ions out of balance.`]],
+errors:['c'],
+fb:{summary:`Energy spent on transport does not overturn the rule; it confirms it. Cells spend energy precisely because moving a substance against its gradient does not happen on its own.`,
+correct:`Without energy, substances move only down their gradients. Cells spend ATP to move materials against their gradients and to keep imbalances such as the sodium–potassium difference in place.`,
+evidence:`The introduction to §5.2 states that passive transport moves substances from higher to lower concentration without energy, and that cells spend energy to obtain some materials and to maintain the sodium–potassium imbalance.`,
+principle:`An exception that needs special effort supports the rule it works against.`,
+keys:[`Identifies sentence 3 as the error.`,`Explains why energy is needed against a gradient.`],
+transfer:{q:`If a cell's ATP ran out, what would happen to its sodium–potassium imbalance?`,a:`It would run down, as both ions moved passively down their gradients.`}},
+related:[1,14]},
+
+/* 24 */{id:24,title:'What sets the diffusion rate',lo:2,fmt:'Table',diff:1,verdict:'accurate',fam:'Simplified Causal Reasoning · Single cause',
+prompt:'Make a table of the factors that affect the rate of diffusion.',
+figHTML:()=>`<table class="dtable"><thead><tr><th>Factor</th><th>Effect on diffusion rate</th></tr></thead><tbody>
+<tr class="hit" data-c="r1" tabindex="0" role="button"><td><b>Steeper concentration gradient</b></td><td>Faster</td></tr>
+<tr class="hit" data-c="b" tabindex="0" role="button"><td><b>Higher temperature</b></td><td>Faster</td></tr>
+<tr class="hit" data-c="c" tabindex="0" role="button"><td><b>Heavier molecules</b></td><td>Slower</td></tr>
+<tr class="hit" data-c="d" tabindex="0" role="button"><td><b>Denser solvent</b></td><td>Slower</td></tr>
+<tr class="hit" data-c="r5" tabindex="0" role="button"><td><b>Greater distance</b></td><td>Slower</td></tr>
+<tr class="hit" data-c="r6" tabindex="0" role="button"><td><b>Larger membrane surface area</b></td><td>Faster</td></tr>
+<tr class="hit" data-c="r7" tabindex="0" role="button"><td><b>Thicker membrane</b></td><td>Slower</td></tr>
+</tbody></table>`,
+claims:[
+['a',`A gradient is needed for net diffusion, but it does not set the rate alone.`],
+['b',`Higher temperatures speed diffusion, because molecules move faster.`],
+['c',`Heavier molecules diffuse more slowly than lighter ones.`],
+['d',`A denser solvent slows diffusion, which is why dehydration slows diffusion inside cells.`]],
+parts:{r1:'the gradient row',r5:'the distance row',r6:'the surface area row',r7:'the membrane thickness row'},
+errors:[],
+fb:{summary:`Accurate. It is the counterpart of “Oxygen into a cell”: students who credit the gradient alone will doubt the other rows.`,
+evidence:`“Factors That Affect Diffusion” lists each of these factors and the direction of its effect.`,
+principle:`Diffusion rate has several independent causes.`,
+keys:[`Defends sentence 1.`,`Explains at least one non-gradient factor.`],
+transfer:{q:`Two solutes have the same gradient across the same membrane. Why might one diffuse faster?`,a:`It may be lighter, or more soluble in the membrane.`}},
+related:[18,4]},
+
+/* 25 */{id:25,title:'Cloudy or clear?',lo:3,fmt:'Apparatus diagram',diff:3,verdict:'flawed',fam:'Misreading Models and Diagrams · Arbitrary choices read as data',
+prompt:'Beaker A is cloudy with suspended cells; beaker B is clear but contains many dissolved molecules. Compare their osmolarity.',
+fig:()=>{let s='';const R=rnd(3);let big='';for(let i=0;i<5;i++)big+=`<circle cx="${(100+R()*160).toFixed(1)}" cy="${(80+R()*100).toFixed(1)}" r="14" ${F('cell')} class="obj"/>`;
+  s+=HIT('a',70,30,500,180,T(180,46,'A','tt')+T(460,46,'B','tt')+`<rect x="80" y="56" width="200" height="140" rx="6" ${F('cloud')}/>`+big+`<rect x="360" y="56" width="200" height="140" rx="6" ${F('water')}/>`+dots(360,56,200,140,46,17,'sol',2.4),'The two beakers');
+  s+=T(180,214,'cloudy, suspended cells','tm')+T(460,214,'clear, many dissolved molecules','tm');
+  s+=HIT('b',80,222,200,28,T(180,242,'higher osmolarity','tt'),'Tutor label on beaker A');
+  return SVG(640,256,s,'A cloudy beaker with a few cells beside a clear beaker with many small molecules');},
+claims:[
+['a',`Beaker A is cloudy with suspended cells; beaker B is clear.`],
+['b',`Beaker A has the higher osmolarity, since it is visibly far more concentrated, as labelled.`],
+['c',`Osmolarity affects which way water moves across a cell membrane.`],
+['d',`A red blood cell placed in the beaker with the higher osmolarity will lose water.`]],
+errors:['b'],
+fb:{summary:`Cloudiness is a visual property, not a measure of osmolarity. Osmolarity counts particles; a few large cells count for little against many small dissolved molecules.`,
+correct:`Beaker B, with many dissolved molecules, can have the higher osmolarity, even though it looks clear. A red blood cell would lose water in B.`,
+evidence:`“Tonicity” states that osmolarity measures the number of particles in a solution, so a solution cloudy with cells may have a lower osmolarity than a clear one with more dissolved molecules.`,
+principle:`Judge osmolarity by particle count, not appearance.`,
+keys:[`Identifies the label on A and sentence 2 as the error.`,`Explains that osmolarity counts particles.`],
+transfer:{q:`Which has the higher osmolarity: one large protein molecule or one hundred glucose molecules in the same volume?`,a:`The hundred glucose molecules: osmolarity counts particles, not their size.`}},
+related:[7,13]}
+];
+window.CL_BANK={ITEMS,LO};
+document.querySelectorAll('[data-count]').forEach(el=>{el.textContent={items:ITEMS.length,accurate:ITEMS.filter(i=>i.verdict==='accurate').length,flawed:ITEMS.filter(i=>i.verdict==='flawed').length,los:Object.keys(LO).length,formats:new Set(ITEMS.map(i=>i.fmt)).size}[el.dataset.count];}); /* page text stays in sync with the bank */ /* exposed for tools/validate-core.js */
+
+
+/* ---------- state ---------- */
+const KEY='critlens-5-2-v1';
+let store={items:{},key:false,cur:1};
+try{const raw=localStorage.getItem(KEY);if(raw)store=Object.assign(store,JSON.parse(raw));}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}};
+const st=id=>store.items[id]||(store.items[id]={marks:[],verdict:null,reason:'',fix:'',submitted:false,rev:'',self:[]});
+const byId=id=>ITEMS.find(i=>i.id===id);
+
+function grade(it){
+  const s=st(it.id); if(!s.submitted) return null;
+  const vOk=s.verdict===it.verdict;
+  const loc=it.verdict==='flawed'?s.marks.some(m=>it.errors.includes(m)):null;
+  let cls;
+  if(it.verdict==='flawed') cls=!vOk?'miss':(loc?'ok':'part');
+  else cls=vOk?'ok':'miss';
+  return {vOk,loc,cls};
+}
+function partName(it,id){
+  const ci=it.claims.findIndex(c=>c[0]===id);
+  if(ci>-1) return 'sentence '+(ci+1);
+  return (it.parts&&it.parts[id])||'a figure region';
+}
+
+/* ---------- render: nav + metrics ---------- */
+const $=s=>document.querySelector(s);
+function renderNav(){
+  $('#nav').innerHTML=ITEMS.map(it=>{const gr=grade(it);
+    return `<button type="button" class="nb ${store.cur===it.id?'cur':''} ${gr?'s-'+gr.cls:''}" data-go="${it.id}" aria-label="Item ${it.id}: ${it.title}" title="${it.id}. ${it.title}">${gr?'<i class="dot"></i>':''}${it.id}${store.key?`<span class="kv">${it.verdict==='accurate'?'ACC':'ERR'}</span>`:''}</button>`;}).join('');
+}
+function renderMetrics(){
+  let fd=0,fdet=0,floc=0,ad=0,aacc=0;
+  ITEMS.forEach(it=>{const gr=grade(it);if(!gr)return;
+    if(it.verdict==='flawed'){fd++;if(gr.vOk)fdet++;if(gr.loc)floc++;}else{ad++;if(gr.vOk)aacc++;}});
+  const done=fd+ad;
+  $('#metrics').innerHTML=`<span class="metric"><em>done</em> ${done}/${ITEMS.length}</span><span class="metric"><em>errors caught</em> ${fdet}/${fd}</span><span class="metric"><em>located</em> ${floc}/${fd}</span><span class="metric"><em>accurate accepted</em> ${aacc}/${ad}</span>`;
+}
+
+/* ---------- render: item ---------- */
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function renderItem(){
+  const it=byId(store.cur), s=st(it.id), reveal=store.key||s.submitted, gr=grade(it);
+  const diff='●'.repeat(it.diff)+'○'.repeat(3-it.diff);
+  let fig='';
+  if(it.fig) fig=`<div class="figwrap">${it.cap?`<p class="figcap">${it.cap()}</p>`:''}${it.fig()}</div>`;
+  if(it.figHTML) fig=`<div class="figwrap">${it.figHTML()}</div>`;
+  const text=`<div class="text">${it.claims.map(([id,h],i)=>`<span class="claim" data-c="${id}" tabindex="0" role="button" aria-label="Sentence ${i+1}">${h}<span class="cn">${i+1}</span></span>`).join(' ')}</div>`;
+  const markList=s.marks.length?s.marks.map(m=>partName(it,m)).join(', '):'nothing yet';
+  let h=`<div class="ihead"><span class="chip">Item ${String(it.id).padStart(2,'0')} / ${ITEMS.length}</span><span class="chip lo">${LO[it.lo]}</span><span class="chip">${it.fmt}</span><span class="chip" title="Difficulty">difficulty <span class="diff">${diff}</span></span></div>
+  <h2>${it.title}</h2>
+  <p class="ask"><b>Asked of the tutor</b>${it.prompt}</p>
+  <div class="resp ${reveal?'reveal':''}" id="resp">
+    <div class="resp-h"><span>Tutor agent · generated response</span><span>${it.fig||it.figHTML?'figure + explanation':'explanation'}</span></div>
+    ${fig}${text}
+    <div class="marks" id="markline">Marked: ${markList}</div>
+  </div>`;
+
+  if(store.key){
+    h+=feedback(it,null,true);
+  }else if(!s.submitted){
+    const can=s.verdict && s.reason.trim().length>=25 && !(s.verdict==='flawed'&&!s.marks.length);
+    const why=!s.verdict?'Choose a verdict to continue.':(s.verdict==='flawed'&&!s.marks.length)?'Mark where the error is before submitting.':s.reason.trim().length<25?'Write at least a sentence of reasoning.':'Ready to submit.';
+    h+=`<div class="work">
+      <div class="stage"><span class="lab">Your verdict</span>
+        <div class="verdicts">
+          <button type="button" class="vbtn" data-v="accurate" aria-pressed="${s.verdict==='accurate'}"><b>Accept</b><span>Everything here is scientifically accurate.</span></button>
+          <button type="button" class="vbtn" data-v="flawed" aria-pressed="${s.verdict==='flawed'}"><b>Flag</b><span>It contains a conceptual error. Mark where.</span></button>
+        </div></div>
+      <div class="stage"><label for="reason-${it.id}">Reasoning <span class="hint">Which idea from ${SECTION} decides this, and what in the response is your evidence?</span></label>
+        <textarea id="reason-${it.id}" data-f="reason">${esc(s.reason)}</textarea></div>
+      <div class="stage"><label for="fix-${it.id}">${s.verdict==='flawed'?'Correction <span class="hint">Rewrite the faulty part so it’s true.</span>':'Defense <span class="hint">Which sentence would a skeptic doubt most, and why does it hold? (optional)</span>'}</label>
+        <textarea id="fix-${it.id}" data-f="fix" style="min-height:64px">${esc(s.fix)}</textarea></div>
+      <div class="actions"><button type="button" class="btn primary" id="submitBtn" ${can?'':'disabled'}>Submit and see feedback</button><span class="why" id="why">${why}</span></div>
+    </div>`;
+  }else{
+    h+=feedback(it,gr,false);
+  }
+  h+=`<div class="pager"><button type="button" class="btn" data-go="${it.id>1?it.id-1:ITEMS.length}">← Item ${it.id>1?it.id-1:ITEMS.length}</button><button type="button" class="btn" data-go="${it.id<ITEMS.length?it.id+1:1}">Item ${it.id<ITEMS.length?it.id+1:1} →</button></div>`;
+  $('#item').innerHTML=h;
+  paintMarks();
+}
+function feedback(it,gr,key){
+  const s=st(it.id);
+  let bar;
+  const vt=`<span class="tag ${it.verdict==='accurate'?'acc':'fl'}">${it.verdict==='accurate'?'ACCURATE':'CONTAINS AN ERROR'}</span>`;
+  const errWhere=it.errors.length?'Error target: '+[...new Set(it.errors.map(e=>partName(it,e)))].join(', ')+' and the matching figure region, if any.':'';
+  if(key) bar=`<div class="verdictbar key">${vt}<b>Answer key</b><span class="why">${errWhere}</span></div>`;
+  else if(it.verdict==='flawed'){
+    if(!gr.vOk) bar=`<div class="verdictbar bad">${vt}<b>You accepted a response that contains an error.</b></div>`;
+    else if(gr.loc) bar=`<div class="verdictbar good">${vt}<b>Caught it, and in the right place.</b></div>`;
+    else bar=`<div class="verdictbar part">${vt}<b>Right verdict, but the error is elsewhere.</b><span class="why">You marked ${s.marks.map(m=>partName(it,m)).join(', ')}.</span></div>`;
+  }else{
+    bar=gr.vOk?`<div class="verdictbar good">${vt}<b>Correct: this response is accurate.</b></div>`:`<div class="verdictbar bad">${vt}<b>False alarm: this response is accurate.</b>${s.marks.length?`<span class="why">You marked ${s.marks.map(m=>partName(it,m)).join(', ')}.</span>`:''}</div>`;
+  }
+  const f=it.fb;
+  let b=`<div class="fb">${bar}<div class="fbody">`;
+  if(!key) b+=`<div class="fsec"><h3>Your reasoning</h3><div class="your">${esc(s.reason)}${s.fix?'\n\n'+esc(s.fix):''}</div></div>`;
+  b+=`<div class="fsec"><h3>What’s going on</h3><p>${f.summary}</p></div>`;
+  if(f.correct) b+=`<div class="fsec"><h3>Accurate version</h3><p class="corr">${f.correct}</p></div>`;
+  b+=`<div class="fsec"><h3>Evidence in ${SECTION}</h3><p>${f.evidence} <a href="${SRC}" target="_blank" rel="noopener">Open ${SECTION}</a></p></div>`;
+  b+=`<div class="fsec"><h3>Principle</h3><p>${f.principle}</p></div>`;
+  b+=`<div class="fsec"><h3>${key?'Full-credit reasoning includes':'Check your reasoning against these'}</h3><ul class="keys">${f.keys.map((k,i)=>key?`<li>• ${k}</li>`:`<li><label><input type="checkbox" data-self="${i}" ${s.self.includes(i)?'checked':''}> <span>${k}</span></label></li>`).join('')}</ul></div>`;
+  b+=`<details class="transfer"><summary>Transfer probe: same idea, different form</summary><p class="q">${f.transfer.q}</p><p class="a"><b>Answer.</b> ${f.transfer.a}</p></details>`;
+  if(!key) b+=`<div class="fsec"><h3>Revise your reasoning</h3><textarea id="rev-${it.id}" data-f="rev" placeholder="Now that you’ve seen the evidence, how would you rewrite your judgment?">${esc(s.rev)}</textarea></div>`;
+  b+=`<div class="fsec"><h3>Pattern</h3><p>${it.fam}. Related items: ${(it.related||[]).map(r=>`<a href="#q${r}" data-go="${r}">${r}. ${byId(r).title}</a>`).join(' · ')}</p></div>`;
+  b+=`</div>`;
+  if(!key){const nx=suggest(it,gr);if(nx) b+=`<div class="next"><span>${nx.why}</span><button type="button" class="btn primary" data-go="${nx.id}">Go to item ${nx.id}</button></div>`;}
+  return b+`</div>`;
+}
+function suggest(it,gr){
+  const open=ITEMS.filter(x=>!st(x.id).submitted&&x.id!==it.id);
+  if(!open.length) return null;
+  const good=gr&&gr.cls==='ok';
+  if(!good){
+    const r=(it.related||[]).map(byId).find(x=>!st(x.id).submitted)||open.find(x=>x.fam===it.fam);
+    if(r) return {id:r.id,why:`Same misconception, different form: try “${r.title}.”`};
+  }else{
+    const harder=open.filter(x=>x.diff>it.diff).sort((a,b)=>a.diff-b.diff||a.id-b.id)[0];
+    if(harder) return {id:harder.id,why:`Nicely done. Next, a harder item: “${harder.title}.”`};
+  }
+  const n=open.sort((a,b)=>((a.id-it.id+ITEMS.length)%ITEMS.length)-((b.id-it.id+ITEMS.length)%ITEMS.length))[0];
+  return {id:n.id,why:`Next unanswered item: “${n.title}.”`};
+}
+function paintMarks(){
+  const it=byId(store.cur), s=st(it.id), resp=$('#resp'); if(!resp) return;
+  resp.querySelectorAll('[data-c]').forEach(el=>{
+    const id=el.getAttribute('data-c');
+    el.classList.toggle('marked',s.marks.includes(id));
+    el.classList.toggle('err',it.errors.includes(id));
+    if(el.getAttribute('role')==='button') el.setAttribute('aria-pressed',s.marks.includes(id));
+  });
+  const ml=$('#markline'); if(ml) ml.textContent='Marked: '+(s.marks.length?s.marks.map(m=>partName(it,m)).join(', '):'nothing yet');
+}
+function updateSubmit(){
+  const it=byId(store.cur), s=st(it.id), b=$('#submitBtn'), w=$('#why'); if(!b) return;
+  const can=s.verdict && s.reason.trim().length>=25 && !(s.verdict==='flawed'&&!s.marks.length);
+  b.disabled=!can;
+  w.textContent=!s.verdict?'Choose a verdict to continue.':(s.verdict==='flawed'&&!s.marks.length)?'Mark where the error is before submitting.':s.reason.trim().length<25?'Write at least a sentence of reasoning.':'Ready to submit.';
+}
+
+/* ---------- blueprint ---------- */
+function renderBlueprint(){
+  const fmts=[...new Set(ITEMS.map(i=>i.fmt))];
+  let m=`<table class="mtx"><thead><tr><th>Objective</th>${fmts.map(f=>`<th>${f}</th>`).join('')}<th>Total</th></tr></thead><tbody>`;
+  [1,2,3].forEach(lo=>{const row=ITEMS.filter(i=>i.lo===lo);
+    m+=`<tr><td>${LOshort[lo]}</td>${fmts.map(f=>{const n=row.filter(i=>i.fmt===f).length;return `<td class="${n?'n':'z'}">${n||'·'}</td>`;}).join('')}<td class="n">${row.length}</td></tr>`;});
+  m+=`<tr><td><b>Total</b></td>${fmts.map(f=>`<td class="n">${ITEMS.filter(i=>i.fmt===f).length}</td>`).join('')}<td class="n">${ITEMS.length}</td></tr></tbody></table>`;
+  $('#matrix').innerHTML=m;
+  let k=`<table class="ktable"><thead><tr><th>#</th><th>Item</th><th>Objective</th><th>Format</th><th>Diff.</th><th>Pattern</th><th>Verdict</th><th>Error target</th></tr></thead><tbody>`;
+  ITEMS.forEach(it=>{
+    k+=`<tr><td class="mono"><a href="#q${it.id}" data-go="${it.id}">${String(it.id).padStart(2,'0')}</a></td><td>${it.title}</td><td class="mono">LO${it.lo}</td><td>${it.fmt}</td><td class="mono">${'●'.repeat(it.diff)}${'○'.repeat(3-it.diff)}</td><td>${it.fam}</td>`
+     +(store.key?`<td><span class="tag ${it.verdict==='accurate'?'acc':'fl'}">${it.verdict==='accurate'?'accurate':'error'}</span></td><td>${it.errors.length?[...new Set(it.errors.map(e=>partName(it,e)))].join(', '):'n/a'}</td>`:`<td class="hiddenv">hidden</td><td class="hiddenv">hidden</td>`)+`</tr>`;});
+  $('#ktable').innerHTML=k+'</tbody></table>';
+}
+
+function renderAll(){renderNav();renderMetrics();renderItem();renderBlueprint();
+  const kb=$('#keyBtn');kb.setAttribute('aria-pressed',store.key);kb.textContent=store.key?'Answer key on':'Answer key';}
+
+/* ---------- events ---------- */
+function go(id){store.cur=id;save();renderAll();
+  if(location.hash!=='#q'+id) history.replaceState(null,'','#q'+id);
+  const el=$('#item');if(el&&el.getBoundingClientRect().top<0) el.scrollIntoView({behavior:'smooth',block:'start'});}
+function toggleMark(id){
+  const it=byId(store.cur), s=st(it.id);
+  if(s.submitted||store.key) return;
+  s.marks=s.marks.includes(id)?s.marks.filter(x=>x!==id):[...s.marks,id];
+  save();paintMarks();updateSubmit();
+}
+document.addEventListener('click',e=>{
+  const goEl=e.target.closest('[data-go]');
+  if(goEl){e.preventDefault();go(+goEl.getAttribute('data-go'));return;}
+  const c=e.target.closest('#resp [data-c]');
+  if(c){toggleMark(c.getAttribute('data-c'));return;}
+  const v=e.target.closest('.vbtn');
+  if(v){const s=st(store.cur);s.verdict=v.getAttribute('data-v');save();
+    const r=$(`#reason-${store.cur}`),f=$(`#fix-${store.cur}`);if(r)s.reason=r.value;if(f)s.fix=f.value;renderItem();return;}
+  if(e.target.id==='submitBtn'){const s=st(store.cur);s.submitted=true;save();renderAll();return;}
+  if(e.target.id==='keyBtn'){store.key=!store.key;save();renderAll();return;}
+  if(e.target.id==='resetBtn'){const b=e.target;
+    if(b.classList.contains('arm')){store.items={};save();b.classList.remove('arm');b.textContent='Clear my answers';renderAll();}
+    else{b.classList.add('arm');b.textContent='Click again to clear all';setTimeout(()=>{b.classList.remove('arm');b.textContent='Clear my answers';},4000);}
+  }
+});
+document.addEventListener('keydown',e=>{
+  const c=e.target.closest&&e.target.closest('#resp [data-c]');
+  if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggleMark(c.getAttribute('data-c'));}
+});
+document.addEventListener('input',e=>{
+  const f=e.target.getAttribute&&e.target.getAttribute('data-f');
+  if(f){st(store.cur)[f]=e.target.value;save();updateSubmit();}
+});
+document.addEventListener('change',e=>{
+  const i=e.target.getAttribute&&e.target.getAttribute('data-self');
+  if(i!==null&&i!==undefined){const s=st(store.cur),n=+i;s.self=e.target.checked?[...new Set([...s.self,n])]:s.self.filter(x=>x!==n);save();}
+});
+function fromHash(){const m=/^#q(\d+)$/.exec(location.hash);if(m){const n=+m[1];if(n>=1&&n<=ITEMS.length){store.cur=n;}}}
+window.addEventListener('hashchange',()=>{fromHash();renderAll();});
+fromHash();
+renderAll();
+})();
+</script>

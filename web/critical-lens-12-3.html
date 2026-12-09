@@ -1,0 +1,1223 @@
+<title>Critical Lens Item Bank · §12.3 Laws of Inheritance</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400;1,7..72,600&display=swap">
+<style>
+/* Layout: reviewer's workbench. Left rail = item navigator, right = one critique item at a time; blueprint + key below. */
+:root{
+  --bg:#F3F5F2; --surface:#FFFFFF; --surface-2:#F7F8F5; --ink:#18212B; --ink-2:#3A4651; --muted:#5D6973;
+  --line:#D8DED8; --line-strong:#B9C2BB; --stroke:#4A5560;
+  --accent:#5A3EA6; --accent-soft:#ECE7F8; --accent-ink:#FFFFFF;
+  --flag:#B93A26; --flag-soft:#FBE9E4; --ok:#2B7349; --ok-soft:#E3F2E8;
+  --mark:rgba(244,201,48,.42); --mark-edge:#C99A00; --hover:rgba(90,62,166,.07);
+  --on-fill:#1B2128;
+  --pea-y:#E9C43A; --pea-g:#86A84A; --pea-mix:#D3DC8E;
+  --fl-violet:#7A52C7; --fl-white:#FBFBF6; --fl-red:#D23B3B; --fl-pink:#F09DBC; --fl-pale:#F8D4E1; --fl-center:#F2C94C;
+  --fur-brown:#7B5434; --fur-chin:#B9BCC0; --fur-dark:#3B3431; --fur-white:#FBFBF7;
+  --eye-red:#C9302C; --eye-white:#F4F3EE; --fly:#CDAA6E; --fly-leg:#6D5333;
+  --affected:#2F5E9E; --rbc:#E58273; --rbc-in:#F2B0A6; --ant-m:#1F4E8C; --ant-n:#E3A21A; --hyb:#7D5BA6;
+  --chr-a:#E4DCF5; --chr-b:#D6EDE6; --band-shape:#A08C74; --dead:#C9CCCF;
+  --m-agouti:#9C7A4E; --m-black:#2E2A2A; --m-white:#FAFAF6; --sq-white:#F6F3E4; --sq-yellow:#EBC638; --sq-green:#5E8C3A;
+  --f-display:"Literata", "Iowan Old Style", Georgia, serif;
+  --f-body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#11161B; --surface:#192028; --surface-2:#1E262F; --ink:#E5E9EC; --ink-2:#C3CBD2; --muted:#98A4AE;
+  --line:#2B343D; --line-strong:#3E4953; --stroke:#AAB4BC;
+  --accent:#A994F0; --accent-soft:#2A2442; --accent-ink:#14101F;
+  --flag:#F0806A; --flag-soft:#3A221D; --ok:#62C48D; --ok-soft:#1B3326;
+  --mark:rgba(240,196,50,.30); --mark-edge:#E2B634; --hover:rgba(169,148,240,.10);
+  --affected:#5D8FD6; --ant-m:#6FA4E8; --chr-a:#3A3354; --chr-b:#24443C; --dead:#59606A;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#11161B; --surface:#192028; --surface-2:#1E262F; --ink:#E5E9EC; --ink-2:#C3CBD2; --muted:#98A4AE;
+  --line:#2B343D; --line-strong:#3E4953; --stroke:#AAB4BC;
+  --accent:#A994F0; --accent-soft:#2A2442; --accent-ink:#14101F;
+  --flag:#F0806A; --flag-soft:#3A221D; --ok:#62C48D; --ok-soft:#1B3326;
+  --mark:rgba(240,196,50,.30); --mark-edge:#E2B634; --hover:rgba(169,148,240,.10);
+  --affected:#5D8FD6; --ant-m:#6FA4E8; --chr-a:#3A3354; --chr-b:#24443C; --dead:#59606A;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+i.g{font-family:var(--f-display);font-style:italic;white-space:nowrap}
+i.g sup{font-size:.68em;line-height:0}
+
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:10px}
+.brand{display:flex;align-items:baseline;gap:10px;margin-right:auto;min-width:0}
+.brand b{font-family:var(--f-display);font-size:19px;font-weight:600;letter-spacing:-.01em}
+.brand span{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.metrics{display:flex;gap:6px;flex-wrap:wrap}
+.metric{font-family:var(--f-mono);font-size:12px;padding:4px 9px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+.metric em{font-style:normal;color:var(--muted)}
+.keytoggle{display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;padding:5px 10px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface)}
+.keytoggle[aria-pressed="true"]{background:var(--flag-soft);border-color:var(--flag);color:var(--flag)}
+
+/* intro */
+.intro{padding-block:28px 8px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
+.intro h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,3.4vw,36px);line-height:1.15;margin:0 0 10px;text-wrap:balance;letter-spacing:-.015em}
+.intro p{margin:0;color:var(--ink-2);max-width:62ch}
+.eyebrow{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:14px;color:var(--ink-2);counter-increment:s}
+.steps li::before{content:counter(s);font-family:var(--f-mono);font-size:12px;width:24px;height:24px;border-radius:50%;border:1px solid var(--line-strong);display:grid;place-items:center;color:var(--accent)}
+.steps b{color:var(--ink);font-weight:600}
+
+/* layout */
+.layout{display:grid;grid-template-columns:212px minmax(0,1fr);gap:28px;padding-block:20px 40px;align-items:start}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 70px)}
+.rail h2{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:500}
+.grid25{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.nb{position:relative;aspect-ratio:1;max-width:100%;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);font-family:var(--f-mono);font-size:13px;cursor:pointer;font-variant-numeric:tabular-nums}
+.nb:hover{border-color:var(--accent)}
+.nb.cur{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.nb .dot{position:absolute;right:3px;top:3px;width:7px;height:7px;border-radius:50%}
+.nb.s-ok .dot{background:var(--ok)} .nb.s-miss .dot{background:var(--flag)} .nb.s-part .dot{background:var(--mark-edge)}
+.nb .kv{position:absolute;left:0;right:0;bottom:1px;font-size:9px;letter-spacing:.04em}
+.legend{margin-top:12px;display:grid;gap:4px;font-size:12px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.railnote{margin-top:14px;font-size:12px;color:var(--muted);line-height:1.45}
+.reset{margin-top:12px;font-size:12px;padding:5px 9px;border-radius:6px;border:1px solid var(--line-strong);background:var(--surface);cursor:pointer}
+.reset.arm{border-color:var(--flag);color:var(--flag)}
+
+/* item */
+.item{min-width:0}
+.ihead{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.chip{padding:3px 8px;border-radius:6px;background:var(--surface-2);border:1px solid var(--line)}
+.chip.lo{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+.diff{letter-spacing:2px;color:var(--accent)}
+.item h2{font-family:var(--f-display);font-weight:600;font-size:clamp(22px,2.6vw,28px);line-height:1.2;margin:10px 0 4px;text-wrap:balance;letter-spacing:-.01em}
+.ask{margin:0 0 16px;color:var(--ink-2);font-size:14px}
+.ask b{font-weight:500;color:var(--muted);font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;margin-right:6px}
+.resp{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.resp-h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 16px;border-bottom:1px solid var(--line);font-family:var(--f-mono);font-size:11.5px;color:var(--muted);background:var(--surface-2)}
+.figwrap{overflow-x:auto;padding:14px 16px 4px;border-bottom:1px dashed var(--line)}
+.figcap{margin:0 0 6px;font-size:13px;color:var(--muted)}
+.fig{display:block;width:100%;min-width:540px;height:auto}
+.fig text{fill:var(--ink);font-family:var(--f-body);font-size:13px}
+.fig .tm{fill:var(--muted);font-size:12px}
+.fig .tt{font-weight:600}
+.fig .gsym{font-family:var(--f-display);font-style:italic}
+.fig .of{fill:var(--on-fill)}
+.fig .ln{stroke:var(--ink-2);stroke-width:1.5;fill:none}
+.fig .lnd{stroke:var(--muted);stroke-width:1.2;fill:none;stroke-dasharray:4 4}
+.fig .grid{stroke:var(--line);stroke-width:1}
+.fig .obj{stroke:var(--stroke);stroke-width:1.2}
+.fig .cell{fill:var(--surface-2);stroke:var(--line-strong);stroke-width:1.2}
+.fig .crease{fill:none;stroke:rgba(0,0,0,.38);stroke-width:1.3}
+.fig .shine{fill:rgba(255,255,255,.5)}
+.fig .box{fill:var(--surface-2);stroke:var(--line-strong)}
+.hit{cursor:pointer;outline:none}
+.hit .hl{fill:transparent;stroke:transparent;stroke-width:1.5}
+.hit:hover .hl{fill:var(--hover)}
+.hit:focus-visible .hl{stroke:var(--accent);stroke-width:2}
+.hit.marked .hl{fill:var(--mark);stroke:var(--mark-edge)}
+.reveal .hit.err .hl{stroke:var(--flag);stroke-width:2.2;stroke-dasharray:6 4}
+.text{padding:16px 18px 18px;font-family:var(--f-display);font-size:17px;line-height:1.7;max-width:72ch}
+.claim{cursor:pointer;border-radius:3px;padding:1px 1px;box-decoration-break:clone;-webkit-box-decoration-break:clone;border-bottom:1px dotted var(--line-strong)}
+.claim:hover{background:var(--hover)}
+.claim.marked{background:var(--mark);border-bottom-color:var(--mark-edge)}
+.reveal .claim.err{text-decoration:underline wavy var(--flag);text-underline-offset:4px;text-decoration-thickness:1.5px;border-bottom-color:transparent}
+.cn{font-family:var(--f-mono);font-size:10.5px;color:var(--muted);vertical-align:super;margin-left:1px}
+.marks{padding:8px 16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);background:var(--surface-2);font-family:var(--f-mono)}
+
+/* data table (Q16) */
+.dtable{width:100%;border-collapse:collapse;font-size:13.5px;min-width:620px;margin-bottom:10px}
+.dtable th{font-family:var(--f-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:500;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line-strong)}
+.dtable td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.dtable tr.hit td{cursor:pointer}
+.dtable tr.hit:hover td{background:var(--hover)}
+.dtable tr.marked td{background:var(--mark)}
+.reveal .dtable tr.err td{box-shadow:inset 0 -2px 0 var(--flag)}
+.dtable td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* form */
+.work{margin-top:18px;display:grid;gap:14px}
+.stage{display:grid;gap:8px}
+.stage label,.stage .lab{font-weight:600;font-size:14px}
+.stage .hint{font-size:13px;color:var(--muted);font-weight:400}
+.verdicts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vbtn{text-align:left;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line-strong);background:var(--surface);cursor:pointer;display:grid;gap:2px}
+.vbtn b{font-size:15px}
+.vbtn span{font-size:12.5px;color:var(--muted)}
+.vbtn[data-v="accurate"][aria-pressed="true"]{border-color:var(--ok);background:var(--ok-soft)}
+.vbtn[data-v="flawed"][aria-pressed="true"]{border-color:var(--flag);background:var(--flag-soft)}
+textarea{width:100%;min-height:84px;resize:vertical;padding:10px 12px;border-radius:8px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font:inherit;font-size:14.5px;line-height:1.5}
+textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{padding:9px 16px;border-radius:8px;border:1px solid var(--line-strong);background:var(--surface);cursor:pointer;font-weight:500}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.why{font-size:13px;color:var(--muted)}
+
+/* feedback */
+.fb{margin-top:18px;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.verdictbar{padding:12px 16px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.verdictbar.good{background:var(--ok-soft)} .verdictbar.bad{background:var(--flag-soft)} .verdictbar.part{background:color-mix(in srgb,var(--mark) 60%,var(--surface))} .verdictbar.key{background:var(--surface-2)}
+.verdictbar b{font-size:15px}
+.tag{font-family:var(--f-mono);font-size:11.5px;padding:2px 8px;border-radius:5px;border:1px solid currentColor}
+.tag.acc{color:var(--ok)} .tag.fl{color:var(--flag)}
+.fbody{padding:14px 16px 16px;display:grid;gap:14px}
+.fsec h3{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 4px;font-weight:500}
+.fsec p{margin:0;max-width:70ch}
+.fsec .corr{font-family:var(--f-display);font-size:16px;line-height:1.6;padding:10px 12px;border-radius:8px;background:var(--ok-soft)}
+.keys{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.keys label{display:flex;gap:8px;align-items:flex-start;font-size:14px;cursor:pointer}
+.keys input{margin-top:4px;accent-color:var(--accent)}
+details.transfer{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface-2)}
+details.transfer summary{cursor:pointer;font-weight:600;font-size:14px}
+details.transfer .q{margin:8px 0 6px}
+details.transfer .a{margin:0;color:var(--ink-2);font-size:14px;border-top:1px dashed var(--line);padding-top:8px}
+.next{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);background:var(--surface-2);font-size:14px}
+.your{font-size:13.5px;color:var(--ink-2);white-space:pre-wrap;padding:8px 10px;border-left:2px solid var(--line-strong);background:var(--surface-2);border-radius:0 6px 6px 0}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+
+/* blueprint */
+.bp{border-top:1px solid var(--line);padding-block:32px 56px}
+.bp h2{font-family:var(--f-display);font-weight:600;font-size:24px;margin:0 0 6px}
+.bp > p{color:var(--ink-2);max-width:72ch;margin:0 0 18px}
+.bpgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-bottom:24px}
+.bpcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.bpcard h3{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:500}
+.bpcard ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:14px;color:var(--ink-2)}
+.tscroll{overflow-x:auto}
+.mtx{border-collapse:collapse;font-size:13px;width:100%;font-variant-numeric:tabular-nums}
+.mtx th,.mtx td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:center}
+.mtx th{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.mtx td:first-child,.mtx th:first-child{text-align:left}
+.mtx td.z{color:var(--line-strong)}
+.mtx td.n{font-family:var(--f-mono);font-weight:500;color:var(--accent)}
+.ktable{border-collapse:collapse;width:100%;min-width:860px;font-size:13px}
+.ktable th{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:500;text-align:left;padding:8px;border-bottom:1px solid var(--line-strong)}
+.ktable td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.ktable td.mono{font-family:var(--f-mono);font-size:12px;white-space:nowrap}
+.ktable a{font-family:var(--f-mono);text-decoration:none}
+.hiddenv{color:var(--muted);font-family:var(--f-mono);font-size:11.5px}
+.foot{font-size:12.5px;color:var(--muted);margin-top:16px;max-width:80ch}
+
+@media (max-width:860px){
+  .top{position:static}
+  .intro{grid-template-columns:1fr}
+  .layout{grid-template-columns:1fr}
+  .rail{position:static}
+  .grid25{grid-template-columns:repeat(auto-fill,minmax(38px,1fr))}
+  .legend,.railnote{display:none}
+  .bpgrid{grid-template-columns:1fr}
+}
+@media (max-width:520px){ .verdicts{grid-template-columns:1fr} .text{font-size:16px} }
+@media (prefers-reduced-motion:no-preference){ .fb{animation:rise .25s ease-out} @keyframes rise{from{transform:translateY(4px)}to{transform:none}} }
+</style>
+
+<div class="top">
+  <div class="wrap">
+    <div class="brand"><b>Critical Lens</b><span>Biology 2e · §12.3 Laws of Inheritance</span></div>
+    <div class="metrics" id="metrics" aria-live="polite"></div>
+    <button class="keytoggle" id="keyBtn" aria-pressed="false" type="button">Answer key</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="intro">
+    <div>
+      <div class="eyebrow">AI Critique Workbench · <span data-count="items"></span>-item bank</div>
+      <h1>Review the tutor’s explanation. Accept it, or catch the error.</h1>
+      <p>Each item is a tutor-generated explanation, diagram, chart, table, forked-line diagram or Punnett square on OpenStax Biology 2e §12.3 Laws of Inheritance. Items were generated from the <a href="laws-of-inheritance-misconceptions.html">Laws of Inheritance misconception map</a>, built on the same <a href="how-understanding-goes-wrong.html">patterns of student misconception</a> used for §12.2. Some are accurate and some contain one deliberate conceptual error. You aren’t told which. Accurate material needs a defense too.</p>
+    </div>
+    <ol class="steps">
+      <li><span><b>Mark.</b> Click any sentence or part of a figure you doubt. Click again to unmark.</span></li>
+      <li><span><b>Judge.</b> Accept it as accurate, or flag it as containing an error.</span></li>
+      <li><span><b>Justify.</b> Name the principle from §12.3 that decides it, then write a correction or a defense.</span></li>
+      <li><span><b>Revise.</b> Check the source-grounded feedback, test yourself on a transfer probe, and revise.</span></li>
+    </ol>
+  </section>
+
+  <div class="layout">
+    <aside class="rail" aria-label="Items">
+      <h2>Items</h2>
+      <div class="grid25" id="nav"></div>
+      <div class="legend">
+        <span><i style="background:var(--ok)"></i>Judged and located correctly</span>
+        <span><i style="background:var(--mark-edge)"></i>Right verdict, wrong spot</span>
+        <span><i style="background:var(--flag)"></i>Missed or false alarm</span>
+      </div>
+      <p class="railnote">Progress is saved in this browser only.</p>
+      <button class="reset" id="resetBtn" type="button">Clear my answers</button>
+    </aside>
+    <main class="item" id="item"></main>
+  </div>
+
+  <section class="bp" id="blueprint">
+    <div class="eyebrow">For instructors and the orchestrator</div>
+    <h2>Item blueprint</h2>
+    <p>Coverage of the <span data-count="los"></span> §12.3 learning objectives across <span data-count="formats"></span> response formats. Verdicts and error targets stay hidden until the answer key is on.</p>
+    <div class="bpgrid">
+      <div class="bpcard"><h3>Learning objective × format</h3><div class="tscroll" id="matrix"></div></div>
+      <div class="bpcard"><h3>Design rules this bank follows</h3>
+        <ul>
+          <li><span data-count="accurate"></span> accurate and <span data-count="flawed"></span> flawed items, so “always flag” and “always accept” both score poorly. Deployments should shuffle order and can resample the mix.</li>
+          <li>Each flawed item has a single misconception. The flawed sentence and its matching figure region are both graded targets; every other sentence is true.</li>
+          <li>Errors are plausible: each matches a documented student misconception (dominance read as transmission strength, homologs confused with sister chromatids, parental chromosome sets kept together, recombination read backwards, epistasis taken as dominance or as linkage).</li>
+          <li>Every item is checked against §12.3 text, and its feedback cites the subsection that settles it.</li>
+          <li>Scoring separates error detection, correct acceptance and localization, matching the proposal’s three outcome measures.</li>
+          <li>Each item names related items and a transfer probe, so the same misconception can be retested in a different form. Difficulty 1–3 supports adaptive sampling.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="bpcard"><h3>All items</h3><div class="tscroll" id="ktable"></div></div>
+    <p class="foot">Source: Clark, Douglas, Choi, <a href="https://openstax.org/books/biology-2e/pages/12-3-laws-of-inheritance" target="_blank" rel="noopener">Biology 2e, §12.3 Laws of Inheritance</a>, OpenStax (CC BY 4.0). Figures here are original schematics drawn for this bank, adapted from the concepts in Figures 12.15–12.20; flawed versions are deliberately altered and must not be reused as reference material.</p>
+  </section>
+</div>
+
+<script>
+(function(){
+const SRC='https://openstax.org/books/biology-2e/pages/12-3-laws-of-inheritance';
+const SECTION='§12.3'; /* shown in the UI; keep in sync with SRC */
+const LO={1:'LO1 Segregation & dominance',2:'LO2 Independent assortment & multihybrid crosses',3:'LO3 Linkage & recombination',4:'LO4 Epistasis'};
+const LOshort={1:'Segregation & dominance',2:'Independent assortment',3:'Linkage & recombination',4:'Epistasis'};
+
+/* ---------- notation helpers ---------- */
+const g=s=>`<i class="g">${s.replace(/\{([^}]*)\}/g,'<sup>$1</sup>')}</i>`;
+function gs(x,y,s,o={}){
+  const size=o.size||16, anchor=o.anchor||'middle', cls=(o.cls||'gsym');
+  const parts=s.split(/(\{[^}]*\})/).filter(p=>p!=='');
+  const d=(size*0.42).toFixed(1), fs=(size*0.68).toFixed(1);
+  let out='',up=false;
+  for(const p of parts){
+    if(p[0]==='{'){out+=`<tspan dy="${up?0:-d}" font-size="${fs}">${p.slice(1,-1)}</tspan>`;up=true;}
+    else{out+=`<tspan dy="${up?d:0}">${p}</tspan>`;up=false;}
+  }
+  return `<text x="${x}" y="${y}" text-anchor="${anchor}" class="${cls}" font-size="${size}"${o.style?` style="${o.style}"`:''}>${out}</text>`;
+}
+const T=(x,y,t,cls='',anchor='middle',extra='')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" class="${cls}" ${extra}>${t}</text>`;
+const HIT=(id,x,y,w,h,inner,label)=>`<g class="hit" data-c="${id}" tabindex="0" role="button" aria-label="${label}"><rect class="hl" x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/>${inner}</g>`;
+const SVG=(w,h,inner,label)=>`<svg class="fig" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${inner}</svg>`;
+const F=v=>`style="fill:var(--${v})"`;
+
+/* ---------- drawing helpers ---------- */
+function pea(x,y,r,col,wr){
+  let s=`<circle cx="${x}" cy="${y}" r="${r}" class="obj" ${F(col)}/>`;
+  if(wr){s+=`<path class="crease" d="M${x-r*.65},${y-r*.15} q${r*.32},${-r*.4} ${r*.65},0 t${r*.65},0"/><path class="crease" d="M${x-r*.5},${y+r*.38} q${r*.25},${-r*.32} ${r*.5},0 t${r*.5},0"/>`;}
+  else s+=`<circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.26}" class="shine"/>`;
+  return s;
+}
+function flower(x,y,r,col){
+  let s='';
+  for(let k=0;k<5;k++){const a=(k*72-90)*Math.PI/180;s+=`<circle cx="${(x+Math.cos(a)*r*.55).toFixed(1)}" cy="${(y+Math.sin(a)*r*.55).toFixed(1)}" r="${(r*.5).toFixed(1)}" class="obj" ${F(col)}/>`;}
+  return s+`<circle cx="${x}" cy="${y}" r="${(r*.26).toFixed(1)}" ${F('fl-center')}/>`;
+}
+function eye(x,y,col){return `<ellipse cx="${x}" cy="${y}" rx="17" ry="11" class="obj" ${F(col)}/>`;}
+function rabbit(x,y,s,body,ext,eyeCol){
+  eyeCol=eyeCol||'ink';
+  return `<g transform="translate(${x},${y}) scale(${s})">
+  <ellipse cx="29" cy="-40" rx="5" ry="15" transform="rotate(-12 29 -40)" class="obj" ${F(ext)} stroke-width="${1.2/s}"/>
+  <ellipse cx="40" cy="-39" rx="5" ry="15" transform="rotate(8 40 -39)" class="obj" ${F(ext)} stroke-width="${1.2/s}"/>
+  <circle cx="-34" cy="-6" r="7" class="obj" ${F(ext)} stroke-width="${1.2/s}"/>
+  <ellipse cx="0" cy="0" rx="34" ry="22" class="obj" ${F(body)} stroke-width="${1.2/s}"/>
+  <ellipse cx="-14" cy="20" rx="10" ry="4.5" class="obj" ${F(ext)} stroke-width="${1.2/s}"/>
+  <ellipse cx="18" cy="20" rx="10" ry="4.5" class="obj" ${F(ext)} stroke-width="${1.2/s}"/>
+  <circle cx="32" cy="-14" r="14" class="obj" ${F(body)} stroke-width="${1.2/s}"/>
+  <circle cx="45" cy="-12" r="3.6" ${F(ext)}/>
+  <circle cx="36" cy="-18" r="2.2" ${F(eyeCol)}/>
+  </g>`;
+}
+function node(x,y,sex,aff){
+  const st=aff?F('affected'):F('surface');
+  return sex==='m'?`<rect x="${x-16}" y="${y-16}" width="32" height="32" class="obj" ${st} stroke-width="1.6"/>`:`<circle cx="${x}" cy="${y}" r="17" class="obj" ${st} stroke-width="1.6"/>`;
+}
+function rbc(cx,cy,kind){
+  let s=`<circle cx="${cx}" cy="${cy}" r="64" class="obj" ${F('rbc')}/><circle cx="${cx}" cy="${cy}" r="32" ${F('rbc-in')}/>`;
+  for(let i=0;i<12;i++){
+    const a=i*30*Math.PI/180, x=(cx+Math.cos(a)*72).toFixed(1), y=(cy+Math.sin(a)*72).toFixed(1);
+    const k=kind==='mix'?(i%2?'N':'M'):kind;
+    if(k==='M') s+=`<path d="M${x},${y-7} L${+x+7},${+y+5} L${x-7},${+y+5} Z" ${F('ant-m')}/>`;
+    else if(k==='N') s+=`<circle cx="${x}" cy="${y}" r="5.5" ${F('ant-n')}/>`;
+    else s+=`<path d="M${x-6},${+y+1} L${x},${y-8} L${+x+6},${+y+1} A6,6 0 0 1 ${x-6},${+y+1} Z" ${F('hyb')}/>`;
+  }
+  return s;
+}
+function bars(cfg){ /* vertical bar chart */
+  const {x0,x1,y0,y1,max,data,ticks,fmt}=cfg; let s='';
+  const H=y1-y0, band=(x1-x0)/data.length;
+  for(const t of ticks){const y=y1-t/max*H;s+=`<line class="grid" x1="${x0}" x2="${x1}" y1="${y}" y2="${y}"/>`+T(x0-8,y+4,fmt(t),'tm','end');}
+  s+=`<line class="ln" x1="${x0}" x2="${x1}" y1="${y1}" y2="${y1}"/>`;
+  data.forEach((d,i)=>{const w=cfg.bw||band*.58,cx=x0+band*(i+.5),h=d.v/max*H;
+    s+=`<rect x="${cx-w/2}" y="${y1-h}" width="${w}" height="${Math.max(h,0)}" rx="2" class="obj" ${F(d.col)}/>`;
+    if(d.top) s+=T(cx,y1-h-6,d.top,'tt');
+    s+=T(cx,y1+17,d.lab,'tm');});
+  return s;
+}
+function punnett(c){
+  const {x,y,cell,top,side,cells}=c; let s='';
+  s+=T(x+cell,y-48,c.topTitle,'tm');
+  top.forEach((a,i)=>s+=gs(x+cell*(i+.5),y-14,a,{size:17}));
+  s+=`<text transform="translate(${x-58},${y+cell}) rotate(-90)" text-anchor="middle" class="tm">${c.sideTitle}</text>`;
+  side.forEach((a,i)=>s+=gs(x-14,y+cell*(i+.5)+6,a,{size:17,anchor:'end'}));
+  cells.forEach((row,r)=>row.forEach((cl,k)=>{
+    const cx=x+cell*(k+.5), cy=y+cell*(r+.5);
+    s+=`<rect class="cell" x="${x+cell*k}" y="${y+cell*r}" width="${cell}" height="${cell}"/>`;
+    s+=cl.icon(cx,cy-cell*.13)+gs(cx,cy+cell*.3,cl.g,{size:15});
+    if(cl.sub) s+=T(cx,cy+cell*.46,cl.sub,'tm');
+  }));
+  return s;
+}
+
+/* ---------- 12.3 drawing helpers ---------- */
+/* generic n×n Punnett square; cells[r][k] = {g, icon(x,y)} */
+function sq(c){
+  const {x,y,cell,top,side,cells}=c, n=top.length, fs=c.fs||15; let s='';
+  s+=T(x+cell*n/2,y-40,c.topTitle,'tm');
+  top.forEach((a,i)=>s+=gs(x+cell*(i+.5),y-12,a,{size:c.ls||16}));
+  s+=`<text transform="translate(${x-62},${y+cell*n/2}) rotate(-90)" text-anchor="middle" class="tm">${c.sideTitle}</text>`;
+  side.forEach((a,i)=>s+=gs(x-12,y+cell*(i+.5)+5,a,{size:c.ls||16,anchor:'end'}));
+  cells.forEach((row,r)=>row.forEach((cl,k)=>{
+    const cx=x+cell*(k+.5), cy=y+cell*(r+.5);
+    s+=`<rect class="cell" x="${x+cell*k}" y="${y+cell*r}" width="${cell}" height="${cell}"/>`;
+    if(cl.icon){s+=cl.icon(cx,cy-cell*.14)+gs(cx,cy+cell*.33,cl.g,{size:fs});}
+    else s+=gs(cx,cy+5,cl.g,{size:fs});
+  }));
+  return s;
+}
+/* combine two dihybrid gametes ('YR' + 'yr') into a genotype with dominant allele first */
+function combo(a,b){let o='';for(let i=0;i<a.length;i++){const p=[a[i],b[i]].sort((u,v)=>(u===u.toUpperCase()?0:1)-(v===v.toUpperCase()?0:1));o+=p.join('');}return o;}
+/* one chromatid (rounded bar) */
+const chromatid=(x,y,w,h,fill)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w/2}" class="obj" ${F(fill)}/>`;
+/* replicated chromosome: two sister chromatids joined at a centromere */
+function dup(cx,y,h,fill){return chromatid(cx-12,y,11,h,fill)+chromatid(cx+1,y,11,h,fill)+`<circle cx="${cx}" cy="${y+h*.45}" r="4" ${F('stroke')}/>`;}
+/* allele band across a replicated chromosome */
+const band2=(cx,y)=>`<rect x="${cx-12}" y="${y-3}" width="24" height="6" ${F('stroke')}/>`;
+const band1=(x,y,w)=>`<rect x="${x}" y="${y-2.5}" width="${w}" height="5" ${F('stroke')}/>`;
+function mouse(x,y,s,col){
+  const eyeC=col==='m-white'?'fl-red':(col==='m-black'?'eye-white':'ink');
+  return `<g transform="translate(${x},${y}) scale(${s})">
+  <path d="M-28,5 C-46,10 -52,-4 -64,0" fill="none" stroke-width="${2/s}" style="stroke:var(--stroke)"/>
+  <ellipse cx="0" cy="0" rx="30" ry="17" class="obj" ${F(col)} stroke-width="${1.2/s}"/>
+  <circle cx="21" cy="-21" r="7" class="obj" ${F(col)} stroke-width="${1.2/s}"/>
+  <circle cx="28" cy="-8" r="12" class="obj" ${F(col)} stroke-width="${1.2/s}"/>
+  <circle cx="32" cy="-11" r="2.2" ${F(eyeC)}/></g>`;
+}
+const mouseCol=gt=>!/C/.test(gt)?'m-white':(/A/.test(gt)?'m-agouti':'m-black');
+/* forked-line diagram for three genes, each split [p,q] (numerators over 4) */
+function forked(genes,opt={}){
+  const X=[40,150,290,430,560], Y0=62, DY=34; let s='';
+  genes.forEach((gn,i)=>s+=T(X[i+1]+28,30,gn.name,'tm'));
+  s+=T(X[4]+40,30,'Probability','tm');
+  const leafY=i=>Y0+i*DY;
+  const nodeY=(lvl,idx)=>{const span=8>>lvl;let a=0;for(let j=0;j<span;j++)a+=leafY(idx*span+j);return a/span;};
+  s+=T(X[0],nodeY(0,0)+4,'F2','tt');
+  const paths=[];
+  for(let lvl=1;lvl<=3;lvl++){
+    const n=1<<lvl, gn=genes[lvl-1];
+    for(let idx=0;idx<n;idx++){
+      const isDom=idx%2===0, py=nodeY(lvl-1,idx>>1), cy=nodeY(lvl,idx);
+      const px=lvl===1?X[0]+16:X[lvl-1]+96;
+      s+=`<line class="ln" x1="${px}" y1="${py}" x2="${X[lvl]-4}" y2="${cy-4}"/>`;
+      s+=T(X[lvl],cy,`${isDom?gn.p[0]:gn.p[1]}/4 ${isDom?gn.dom:gn.rec}`,'','start');
+    }
+  }
+  for(let i=0;i<8;i++){
+    const bits=[(i>>2)&1,(i>>1)&1,i&1];
+    const num=bits.reduce((m,b,k)=>m*genes[k].p[b],1);
+    s+=`<line class="lnd" x1="${X[3]+96}" y1="${leafY(i)-4}" x2="${X[4]-6}" y2="${leafY(i)-4}"/>`;
+    s+=T(X[4],leafY(i),`${num}/64`,'tt','start');
+  }
+  return s;
+}
+
+/* ---------- items ---------- */
+const ITEMS=[
+/* 1 */{id:1,title:'Why the recessive trait came back',lo:1,fmt:'Text',diff:1,verdict:'accurate',fam:'Persistent Intuitive Theories · Prior theory merged with instruction (blending)',
+prompt:'Why did Mendel’s F2 results count as evidence against blending inheritance?',
+claims:[
+['a',`In Mendel’s time, many people thought the traits of two parents blended in their offspring, so the original parental traits would be diluted and lost.`],
+['b',`When Mendel crossed true-breeding plants that differed in one trait, the F1 hybrids showed only one of the two parental traits.`],
+['c',`When the F1 plants self-fertilized, the hidden trait reappeared unchanged in some of the F2 offspring.`],
+['d',`A trait that vanishes for a generation and then returns intact was not diluted; it was carried as a discrete unit and passed on unaltered.`],
+['e',`Mendel therefore proposed that each plant carries a pair of these unit factors, which separate when gametes form and come together again at fertilization.`]],
+errors:[],
+fb:{summary:`Every sentence holds. The argument moves correctly from an observation (the recessive trait returns unchanged in the F2) to an inference (hereditary factors are discrete units, not fluids that mix).`,
+evidence:`“Pairs of Unit Factors, or Genes” describes Mendel’s proposal of paired, discrete factors that are transmitted intact, and says the reappearance of recessive traits in the F2 argued against the blending view held at the time. “Alleles Can Be Dominant or Recessive” adds that the recessive factor remains latent but is still transmitted.`,
+principle:`Alleles are discrete particles that keep their identity across generations, even while hidden.`,
+keys:[`Uses the reappearance of the recessive trait as the key observation.`,`Explains why blending predicts the trait could not return unchanged.`,`Connects the observation to paired factors that separate and recombine.`],
+transfer:{q:`True-breeding black and white guinea pigs produce only black offspring, but crossing two of those offspring gives some white pups. What would blending inheritance have predicted for that second generation?`,a:`Blending predicts uniform gray (or uniformly intermediate) offspring that could never produce pure white again. The return of white shows the white allele was carried unchanged.`}},
+related:[2,24]},
+
+/* 2 */{id:2,title:'What a Yy plant passes on',lo:1,fmt:'Text',diff:2,verdict:'flawed',fam:'Misreading Scientific Terms · Everyday meaning (“dominant” read as stronger)',
+prompt:'If the yellow allele is dominant, how does a Yy pea plant pass its alleles to its gametes?',
+claims:[
+['a',`In a ${g('Yy')} pea plant, only the dominant ${g('Y')} allele shows in the phenotype, so its seeds are yellow.`],
+['b',`Because the dominant allele is the one being expressed, it is also favored when gametes form, so more than half of the plant’s pollen grains carry ${g('Y')}.`],
+['c',`The ${g('y')} allele is still present in the plant’s cells; sitting beside ${g('Y')} does not change it.`],
+['d',`Green seeds appear only when two ${g('y')}-carrying gametes meet, which is why green turns up in about a quarter of the offspring of a ${g('Yy')} × ${g('Yy')} self-cross.`]],
+errors:['b'],
+fb:{summary:`Sentence 2 reads “dominant” as “stronger at being inherited.” Dominance describes which allele sets the heterozygote’s phenotype; it has no effect on which allele a gamete receives. The two alleles segregate equally.`,
+correct:`The two alleles segregate equally into gametes, so half of a Yy plant’s pollen grains carry Y and half carry y, whichever allele is dominant.`,
+evidence:`“Equal Segregation of Alleles” states that paired alleles separate equally into gametes, so offspring are equally likely to inherit either allele. “Alleles Can Be Dominant or Recessive” notes that the recessive allele stays latent but is still transmitted. Sentence 4’s one-quarter figure depends on 1/2 × 1/2.`,
+principle:`Dominance acts on the phenotype; segregation into gametes is equal (1/2 and 1/2).`,
+keys:[`Identifies the claim that Y is favored during gamete formation as the error.`,`States the law of equal segregation.`,`Notes that sentence 4’s 1/4 only works if each parent gives y with probability 1/2.`],
+transfer:{q:`Huntington’s disease is caused by a dominant allele. What fraction of an Hh parent’s sperm or eggs carry H?`,a:`One half. Being dominant does not make an allele more likely to enter a gamete.`}},
+related:[4,1]},
+
+/* 3 */{id:3,title:'Where Y and y part ways',lo:1,fmt:'Diagram',diff:2,verdict:'flawed',fam:'Misreading Scientific Terms · Merged concepts (homologs vs sister chromatids)',
+prompt:'Draw meiosis in a Yy pea plant and explain when the Y and y alleles separate.',
+fig:()=>{
+  let s='';
+  const pair=(cx,cy,h)=>dup(cx-18,cy-h/2,h,'chr-a')+band2(cx-18,cy-h*.1)+dup(cx+18,cy-h/2,h,'chr-b')+band2(cx+18,cy-h*.1);
+  s+=HIT('a',22,62,140,176,`<circle cx="92" cy="150" r="64" class="cell"/>`+pair(92,150,74)+gs(60,145,'Y',{anchor:'end',size:15})+gs(124,145,'y',{anchor:'start',size:15})+T(92,230,'Yy cell before meiosis','tm'),'Starting cell with the Y and y homologs');
+  s+=HIT('f1',160,118,120,64,`<line class="ln" x1="170" y1="150" x2="262" y2="150"/><path d="M262,145 L272,150 L262,155 Z" ${F('ink-2')}/>`+T(218,138,'Meiosis I','tt')+T(218,172,'homologs separate','tm'),'Meiosis I arrow');
+  s+=`<circle cx="330" cy="80" r="44" class="cell"/>`+dup(330,50,60,'chr-a')+band2(330,74)+gs(352,80,'Y',{anchor:'start',size:15});
+  s+=`<circle cx="330" cy="220" r="44" class="cell"/>`+dup(330,190,60,'chr-b')+band2(330,214)+gs(352,220,'y',{anchor:'start',size:15});
+  s+=HIT('f2',384,118,132,64,`<line class="ln" x1="390" y1="80" x2="490" y2="60"/><line class="ln" x1="390" y1="80" x2="490" y2="110"/><line class="ln" x1="390" y1="220" x2="490" y2="190"/><line class="ln" x1="390" y1="220" x2="490" y2="240"/>`+T(440,140,'Meiosis II','tt')+T(440,162,'sister chromatids','tm')+T(440,178,'separate','tm'),'Meiosis II arrows');
+  let gm='';
+  [[50,'chr-a','Y'],[115,'chr-a','Y'],[185,'chr-b','y'],[250,'chr-b','y']].forEach(([y,c,a])=>{gm+=`<circle cx="530" cy="${y}" r="27" class="cell"/>`+chromatid(525,y-20,11,40,c)+band1(525,y-4,11)+gs(546,y+1,a,{anchor:'start',size:15});});
+  s+=HIT('d',498,20,120,262,gm+T(560,292,'gametes','tm'),'Four gametes');
+  return SVG(640,300,s,'Meiosis in a Yy cell: homologs separate in meiosis I, sister chromatids in meiosis II, giving two Y and two y gametes');},
+claims:[
+['a',`The plant is ${g('Yy')}: one chromosome of a homologous pair carries ${g('Y')} and its partner carries ${g('y')} at the same locus.`],
+['b',`Before meiosis the DNA is copied, so each homolog consists of two identical sister chromatids, both ${g('Y')} or both ${g('y')}.`],
+['c',`The ${g('Y')} and ${g('y')} alleles are separated from each other in meiosis II, when the sister chromatids are pulled apart, so segregation is an event of the second meiotic division.`],
+['d',`Each gamete ends up with a single seed-color allele, and half of the gametes carry ${g('Y')} while half carry ${g('y')}.`]],
+parts:{f1:'the meiosis I arrow',f2:'the meiosis II arrows'},
+errors:['c'],
+fb:{summary:`Sentence 3 confuses homologs with sister chromatids. Sentence 2 already says the sister chromatids are identical (both Y or both y), so pulling them apart cannot separate Y from y. Y and y sit on different homologs, which part in meiosis I, as the figure shows.`,
+correct:`Y and y separate in meiosis I, when the homologous chromosomes move to opposite poles. Meiosis II separates identical sister chromatids, so it divides Y from Y and y from y.`,
+evidence:`“Equal Segregation of Alleles” gives the physical basis of the law of segregation as the separation of homologous chromosomes, carrying different versions of each gene, in the first division of meiosis.`,
+principle:`Alleles of one gene sit on homologous chromosomes; segregation happens when homologs separate in meiosis I.`,
+keys:[`Identifies sentence 3 as the error.`,`Uses sentence 2: sister chromatids carry the same allele.`,`Places segregation at meiosis I (homologs separate).`],
+transfer:{q:`A cell from an Aa animal fails to separate one pair of homologs in meiosis I but completes meiosis II normally. Can any resulting gamete contain both A and a?`,a:`Yes. If the homologs fail to part in meiosis I, one cell receives both the A and the a homolog, and its meiosis II products each get an A chromatid and an a chromatid.`}},
+related:[8,15]},
+
+/* 4 */{id:4,title:'A yellow plant’s pollen',lo:1,fmt:'Chart',diff:1,verdict:'accurate',fam:'Misreading Scientific Terms · Everyday meaning (accurate counterpart)',
+prompt:'Chart the expected share of Y and y gametes from a heterozygous Yy plant and explain it.',
+fig:()=>{
+  let s='';
+  s+=HIT('a',60,24,330,250,bars({x0:110,x1:370,y0:40,y1:240,max:1,ticks:[0,.25,.5,.75,1],fmt:t=>Math.round(t*100)+'%',
+    data:[{v:.5,col:'pea-y',lab:'gametes with Y',top:'50%'},{v:.5,col:'pea-g',lab:'gametes with y',top:'50%'}]}),'Bar chart of gamete shares');
+  s+=T(240,22,'Expected share of gametes from one Yy plant','tm');
+  s+=pea(450,90,22,'pea-y')+T(450,134,'Yy plant: yellow seeds','tm');
+  s+=HIT('c',400,160,230,72,`<rect x="406" y="166" width="218" height="60" rx="6" class="box"/>`+T(416,188,'Allele passed to an offspring:','tm','start')+T(416,212,'Y or y, each with probability 1/2','tt','start'),'Transmission box');
+  return SVG(640,290,s,'Bar chart: half of a Yy plant’s gametes carry Y and half carry y');},
+claims:[
+['a',`In a ${g('Yy')} plant the two alleles separate into different gametes, so half of its gametes carry ${g('Y')} and half carry ${g('y')}.`],
+['b',`Dominance affects only the heterozygote’s phenotype; it does not change which allele a gamete receives.`],
+['c',`So a ${g('Yy')} plant passes on the green allele as often as the yellow one, even though its own seeds are yellow.`],
+['d',`Equal segregation is why each box in a Punnett square for ${g('Yy')} × ${g('Yy')} is treated as equally likely.`]],
+errors:[],
+fb:{summary:`Accurate. Students who read “dominant” as “stronger” expect the yellow plant to pass on Y more often; it does not.`,
+evidence:`“Equal Segregation of Alleles” states that paired alleles segregate equally into gametes and that this is what lets Punnett squares predict offspring. “Alleles Can Be Dominant or Recessive” says the recessive allele is latent in the heterozygote but transmitted to offspring in the same way as the dominant allele.`,
+principle:`Equal segregation: each allele of a heterozygote enters half of the gametes.`,
+keys:[`Defends the 50 : 50 split using the law of segregation.`,`Separates expression (phenotype) from transmission (gametes).`,`Links equal gamete shares to equally likely Punnett boxes.`],
+transfer:{q:`An albino alligator’s parents both had normal coloring. What does that tell you about the albino allele in each parent?`,a:`Each parent was a heterozygous carrier: the albino allele was hidden in them but entered half of their gametes, and the albino offspring received one copy from each.`}},
+related:[2,6]},
+
+/* 5 */{id:5,title:'How far the law of dominance reaches',lo:1,fmt:'Text',diff:3,verdict:'flawed',fam:'Overextending Productive Ideas · Rule beyond its conditions',
+prompt:'State Mendel’s law of dominance and explain what it predicts about heterozygotes.',
+claims:[
+['a',`Because dominance is one of Mendel’s laws of heredity, it describes how the two alleles of any gene interact: a heterozygote’s phenotype matches one of the two homozygotes.`],
+['b',`The law of dominance says that in a heterozygote one allele, the dominant one, sets the phenotype, while the recessive allele stays latent.`],
+['c',`A recessive trait therefore appears only in individuals carrying two copies of the recessive allele, as with albinism in the alligator.`],
+['d',`The recessive allele is not destroyed in a heterozygote; it is passed to offspring like any other allele.`]],
+errors:['a'],
+fb:{summary:`Sentence 1 turns a pattern Mendel observed in his seven pea traits into a rule for every gene. The section itself says the dominant–recessive relationship does not always hold.`,
+correct:`Dominance describes many genes, including Mendel’s pea traits, but not all. For some genes the heterozygote looks different from both homozygotes, so the law of dominance applies only where one allele fully masks the other.`,
+evidence:`“Alleles Can Be Dominant or Recessive” notes that the law of dominance is not universal and that other inheritance patterns exist. The section introduction says some patterns do not give the 3 : 1 F2 ratio. (§12.2 “Alternatives to Dominance and Recessiveness” gives incomplete dominance and codominance as examples.)`,
+principle:`Mendel’s “laws” describe the cases he studied; dominance is a property of particular allele pairs, not of heredity.`,
+keys:[`Identifies the extension to “any gene” as the error.`,`Cites the section’s statement that dominance does not always hold.`,`Gives or describes a pattern where the heterozygote differs from both homozygotes.`],
+transfer:{q:`Red and white snapdragons produce pink F1 flowers. Does this disprove the law of segregation?`,a:`No. It is a case where dominance does not hold (incomplete dominance). Crossing the pink plants gives back red, pink and white in a 1 : 2 : 1 ratio, so the alleles still segregate unchanged.`}},
+related:[22,1]},
+
+/* 6 */{id:6,title:'The full dihybrid square',lo:2,fmt:'Punnett square',diff:2,verdict:'accurate',fam:'Merged concepts (accurate counterpart): one allele of each gene per gamete',
+prompt:'Draw the Punnett square for the F1 self-cross YyRr × YyRr and give the phenotypic ratio.',
+fig:()=>{
+  const gam=['YR','Yr','yR','yr'];
+  const cells=gam.map(a=>gam.map(b=>{const gt=combo(a,b);return {g:gt,icon:(x,y)=>pea(x,y,12,/Y/.test(gt)?'pea-y':'pea-g',!/R/.test(gt))};}));
+  let s='';
+  s+=HIT('a',84,20,330,52,'','Gamete labels on the axes');
+  s+=sq({x:150,y:76,cell:62,topTitle:'Pollen from YyRr',sideTitle:'Eggs from YyRr',top:gam,side:gam,cells,fs:12.5,ls:15});
+  s+=HIT('c',428,84,204,170,`<rect x="434" y="90" width="192" height="158" rx="6" class="box"/>`+T(446,112,'Phenotypes (of 16)','tm','start')
+    +pea(456,138,9,'pea-y')+T(474,143,'9 yellow, round','','start')+pea(456,170,9,'pea-y',1)+T(474,175,'3 yellow, wrinkled','','start')
+    +pea(456,202,9,'pea-g')+T(474,207,'3 green, round','','start')+pea(456,234,9,'pea-g',1)+T(474,239,'1 green, wrinkled','','start'),'Phenotype tally');
+  return SVG(640,336,s,'Four by four Punnett square for YyRr by YyRr with a 9:3:3:1 tally');},
+claims:[
+['a',`Each ${g('YyRr')} parent makes four kinds of gametes, ${g('YR')}, ${g('Yr')}, ${g('yR')} and ${g('yr')}, in equal proportions, because the two genes sort into gametes independently.`],
+['b',`Pairing four kinds of egg with four kinds of pollen gives a 4 × 4 square of 16 equally likely combinations.`],
+['c',`Nine boxes have at least one ${g('Y')} and one ${g('R')} (yellow, round), three are yellow and wrinkled, three are green and round, and one is green and wrinkled: 9 : 3 : 3 : 1.`],
+['d',`Looked at one gene at a time, 12 of the 16 boxes are yellow and 12 are round, so each trait still shows its own 3 : 1 ratio.`]],
+errors:[],
+fb:{summary:`Accurate throughout, and every box is correct. The 9 : 3 : 3 : 1 is two independent 3 : 1 ratios multiplied together.`,
+evidence:`“Independent Assortment” and Figure 12.16 describe the YyRr F1, its four equally likely gametes, the 4 × 4 grid of 16 combinations and the 9 : 3 : 3 : 1 phenotypic ratio, and show that each trait alone gives 3 : 1 (3/4 × 3/4 = 9/16, and so on).`,
+principle:`Independent assortment: each gamete gets one allele of each gene, and the combinations are equally likely.`,
+keys:[`Explains why there are four gamete types, each 1/4.`,`Counts the phenotype classes correctly from the 16 boxes.`,`Relates 9 : 3 : 3 : 1 to two 3 : 1 ratios (product rule).`],
+transfer:{q:`In the same YyRr × YyRr cross, what fraction of the offspring are true-breeding for both traits (homozygous at both genes)?`,a:`4/16 = 1/4: YYRR, YYrr, yyRR and yyrr each occupy one box (1/2 homozygous for color × 1/2 homozygous for shape).`}},
+related:[7,12,10]},
+
+/* 7 */{id:7,title:'Setting up the dihybrid square',lo:2,fmt:'Punnett square',diff:1,verdict:'flawed',fam:'Misreading Models and Diagrams · Convention misread (gamete axis lists genes, not alleles)',
+prompt:'Set up the Punnett square for the F1 self-cross YyRr × YyRr.',
+fig:()=>{
+  const gam=['Yy','Rr'];
+  const cells=gam.map(a=>gam.map(b=>({g:a+b})));
+  let s='';
+  s+=HIT('b',84,22,250,54,'','Gamete labels across the top')+HIT('b',62,80,82,220,'','Gamete labels down the side');
+  s+=sq({x:150,y:84,cell:100,topTitle:'Pollen from YyRr',sideTitle:'Eggs from YyRr',top:gam,side:gam,cells,fs:17});
+  s+=HIT('c',384,120,240,120,`<rect x="390" y="126" width="228" height="108" rx="6" class="box"/>`+T(402,150,'Tutor’s plan','tm','start')+T(402,176,'2 gamete types per parent','','start')+T(402,200,'→ 2 × 2 = 4 boxes','','start')+T(402,224,'each box = one fertilization','tm','start'),'Tutor’s plan box');
+  return SVG(640,310,s,'A two by two square whose axes list Yy and Rr as gametes');},
+claims:[
+['a',`Both parents are ${g('YyRr')} dihybrids, heterozygous for seed color and for seed shape.`],
+['b',`Each parent makes two kinds of gametes: one carrying its seed-color alleles (${g('Yy')}) and one carrying its seed-shape alleles (${g('Rr')}), so a 2 × 2 square covers every combination.`],
+['c',`Each box represents one fertilization, combining one gamete from each parent.`],
+['d',`Once the axes are right, the square can be read for both genotypes and phenotypes.`]],
+parts:{},
+errors:['b'],
+fb:{summary:`Sentence 2 and the axis labels put both alleles of one gene into a gamete and leave the other gene out. Segregation gives each gamete one allele of every gene, so each gamete carries one seed-color and one seed-shape allele.`,
+correct:`Each YyRr parent makes four kinds of gamete, YR, Yr, yR and yr, in equal proportions. The square is 4 × 4 with 16 boxes, giving 9 : 3 : 3 : 1.`,
+evidence:`“Equal Segregation of Alleles” says the two alleles of a gene separate into different gametes. “Independent Assortment” and Figure 12.16 list the four equally likely gametes of the YyRr F1 and use a 4 × 4 grid of 16 combinations.`,
+principle:`A gamete is haploid: one allele of each gene, never two alleles of the same gene.`,
+keys:[`Identifies the axis labels and sentence 2 as the error.`,`States that a gamete carries one allele of each gene.`,`Lists the four correct gametes and the 4 × 4 square.`],
+transfer:{q:`How many kinds of gametes does an AaBbCc plant make, and what is one of them?`,a:`Eight (2³), for example ABC or Abc. Each contains exactly one allele of each of the three genes.`}},
+related:[6,9]},
+
+/* 8 */{id:8,title:'Two ways to line up',lo:2,fmt:'Diagram',diff:3,verdict:'accurate',fam:'Persistent Intuitive Theories (accurate counterpart): parental chromosome sets do not stay together',
+prompt:'Use chromosomes to explain why a YyRr plant makes four kinds of gametes in equal numbers.',
+fig:()=>{
+  const panel=(ox,flip,title)=>{
+    const m=ox+155; let p='';
+    p+=T(m,22,title,'tt');
+    p+=`<line class="lnd" x1="${m}" y1="34" x2="${m}" y2="236"/>`;
+    p+=dup(m-28,44,96,'chr-a')+band2(m-28,78)+gs(m-50,83,'Y',{anchor:'end',size:15});
+    p+=dup(m+28,44,96,'chr-b')+band2(m+28,78)+gs(m+50,83,'y',{anchor:'start',size:15});
+    const L=flip?['chr-b','r']:['chr-a','R'], R=flip?['chr-a','R']:['chr-b','r'];
+    p+=dup(m-28,160,62,L[0])+band2(m-28,186)+gs(m-50,191,L[1],{anchor:'end',size:15});
+    p+=dup(m+28,160,62,R[0])+band2(m+28,186)+gs(m+50,191,R[1],{anchor:'start',size:15});
+    p+=`<line class="ln" x1="${m-70}" y1="252" x2="${m-120}" y2="252"/><path d="M${m-120},247 L${m-130},252 L${m-120},257 Z" ${F('ink-2')}/>`;
+    p+=`<line class="ln" x1="${m+70}" y1="252" x2="${m+120}" y2="252"/><path d="M${m+120},247 L${m+130},252 L${m+120},257 Z" ${F('ink-2')}/>`;
+    p+=gs(m-100,284,'Y'+L[1],{size:17})+gs(m+100,284,'y'+R[1],{size:17})+T(m,284,'gametes','tm');
+    return p;};
+  let s='';
+  s+=HIT('b',6,6,320,240,panel(0,false,'Orientation 1'),'Orientation 1 at metaphase I');
+  s+=HIT('c',334,6,320,240,panel(330,true,'Orientation 2'),'Orientation 2 at metaphase I');
+  s+=HIT('d',30,262,600,34,'','Gamete labels');
+  s+=`<rect x="10" y="306" width="14" height="10" ${F('chr-a')} class="obj"/>`+T(30,315,'from the YYRR parent','tm','start')+`<rect x="200" y="306" width="14" height="10" ${F('chr-b')} class="obj"/>`+T(220,315,'from the yyrr parent','tm','start')+T(420,315,'dashed line: metaphase plate','tm','start');
+  return SVG(660,324,s,'Two metaphase I arrangements of two homologous pairs giving YR and yr, or Yr and yR');},
+claims:[
+['a',`This ${g('YyRr')} plant got its ${g('Y')}- and ${g('R')}-carrying chromosomes from a ${g('YYRR')} parent and its ${g('y')}- and ${g('r')}-carrying chromosomes from a ${g('yyrr')} parent; the two genes are on different chromosomes.`],
+['b',`At metaphase I each homologous pair lines up at the cell’s equator, and which homolog faces which pole is random.`],
+['c',`The orientation of one pair does not affect the other: orientation 1 sends ${g('YR')} and ${g('yr')} to opposite poles, while orientation 2 gives ${g('Yr')} and ${g('yR')}, and the two are equally likely.`],
+['d',`Over many meioses the plant makes ${g('YR')}, ${g('Yr')}, ${g('yR')} and ${g('yr')} gametes in equal numbers, so half of its gametes carry a combination that neither of its parents had.`]],
+parts:{},
+errors:[],
+fb:{summary:`Accurate. The chromosome a plant got from one parent does not travel with the other chromosomes from that parent; each pair orients on its own, which is the physical basis of independent assortment.`,
+evidence:`“Independent Assortment” gives the physical basis of the law as the random orientation of homologous pairs at metaphase I of meiosis, which lets a gamete receive any combination of paternal and maternal chromosomes. The same subsection says all four gametes of the YyRr F1 are equally likely.`,
+principle:`Homologous pairs orient independently at metaphase I, so genes on different chromosomes assort independently.`,
+keys:[`Explains that each homologous pair orients independently.`,`Derives the two orientations and their four gamete types.`,`Defends the claim that half the gametes (Yr, yR) are new combinations.`],
+transfer:{q:`A human cell has 23 homologous pairs. Why can one person’s sperm carry many different mixtures of their mother’s and father’s chromosomes?`,a:`Each of the 23 pairs orients independently at metaphase I, so any mix of maternal and paternal chromosomes can end up together in a gamete (before even counting crossing over).`}},
+related:[9,3]},
+
+/* 9 */{id:9,title:'Chromosomes from the same parent',lo:2,fmt:'Diagram',diff:3,verdict:'flawed',fam:'Persistent Intuitive Theories · Prior theory merged with instruction (parental sets inherited as a block)',
+prompt:'Which gametes does a YyRr plant from a YYRR × yyrr cross make? Show the chromosomes.',
+fig:()=>{
+  const m=230; let s='';
+  s+=`<line class="lnd" x1="${m}" y1="20" x2="${m}" y2="234"/>`+T(m,14,'metaphase plate','tm');
+  s+=HIT('a',110,30,240,200,dup(m-28,34,96,'chr-a')+band2(m-28,68)+gs(m-50,73,'Y',{anchor:'end',size:15})
+    +dup(m+28,34,96,'chr-b')+band2(m+28,68)+gs(m+50,73,'y',{anchor:'start',size:15})
+    +dup(m-28,150,62,'chr-a')+band2(m-28,176)+gs(m-50,181,'R',{anchor:'end',size:15})
+    +dup(m+28,150,62,'chr-b')+band2(m+28,176)+gs(m+50,181,'r',{anchor:'start',size:15}),'Two homologous pairs at metaphase I');
+  s+=HIT('c',60,238,560,62,`<line class="ln" x1="${m-70}" y1="252" x2="${m-120}" y2="252"/><path d="M${m-120},247 L${m-130},252 L${m-120},257 Z" ${F('ink-2')}/><line class="ln" x1="${m+70}" y1="252" x2="${m+120}" y2="252"/><path d="M${m+120},247 L${m+130},252 L${m+120},257 Z" ${F('ink-2')}/>`
+    +gs(m-100,276,'YR',{size:17})+T(m-60,276,'(1/2)','tm')+gs(m+100,276,'yr',{size:17})+T(m+140,276,'(1/2)','tm')+`<rect x="408" y="248" width="206" height="46" rx="6" class="box"/>`+T(418,268,'Tutor: chromosomes from one','tm','start')+T(418,286,'parent stay on one side','tm','start'),'Gametes and the tutor’s note');
+  s+=`<rect x="420" y="60" width="14" height="10" ${F('chr-a')} class="obj"/>`+T(440,69,'from the YYRR parent','tm','start')+`<rect x="420" y="84" width="14" height="10" ${F('chr-b')} class="obj"/>`+T(440,93,'from the yyrr parent','tm','start');
+  return SVG(640,306,s,'Metaphase I with both chromosomes from each parent on the same side, producing YR and yr gametes');},
+claims:[
+['a',`The plant inherited ${g('Y')} and ${g('R')} on chromosomes from its ${g('YYRR')} parent, and ${g('y')} and ${g('r')} on chromosomes from its ${g('yyrr')} parent.`],
+['b',`The seed-color and seed-shape genes lie on different, non-homologous chromosomes.`],
+['c',`At metaphase I, the chromosomes inherited from the same parent line up on the same side of the equator and move to the same pole, so the plant’s gametes carry only the parental combinations ${g('YR')} and ${g('yr')}.`],
+['d',`Each gamete receives one chromosome from each homologous pair, so it carries one seed-color allele and one seed-shape allele.`]],
+parts:{},
+errors:['c'],
+fb:{summary:`Sentence 3 and the gamete row treat the chromosomes from one parent as a package. Each homologous pair orients at random and independently of the others, so Yr and yR gametes form just as often as YR and yr.`,
+correct:`At metaphase I each pair orients independently. Half the time the Y chromosome and the r chromosome face the same pole, so the plant makes YR, Yr, yR and yr gametes, 1/4 each.`,
+evidence:`“Independent Assortment” locates the physical basis of the law in the random orientation of homologous pairs at metaphase I, so a gamete can receive any combination of paternal and maternal chromosomes, and says the four gametes of the F1 dihybrid are equally likely. The same subsection notes that YYrr × yyRR gives the same F1 and F2 results as YYRR × yyrr.`,
+principle:`Each homologous pair orients independently; chromosomes from one parent do not travel together.`,
+keys:[`Identifies sentence 3 and the two-gamete row as the error.`,`States that each pair orients at random and independently.`,`Lists all four gametes at 1/4, and notes that only two gamete types would wipe out the 9 : 3 : 3 : 1.`],
+transfer:{q:`If this plant really made only YR and yr gametes, what F2 phenotypes would a self-cross give?`,a:`Only yellow round and green wrinkled, in a 3 : 1 ratio, with no yellow wrinkled or green round plants. Mendel instead saw 9 : 3 : 3 : 1, which requires all four gametes.`}},
+related:[8,7]},
+
+/* 10 */{id:10,title:'Three traits on forked lines',lo:2,fmt:'Forked-line',diff:2,verdict:'accurate',fam:'Errors with Chance and Quantity (accurate counterpart): product rule for independent events',
+prompt:'Use the forked-line method to find the F2 phenotype probabilities for YyRrTt × YyRrTt (seed color, seed shape, plant height).',
+fig:()=>{
+  let s='';
+  const G=[{name:'Seed color',dom:'yellow',rec:'green',p:[3,1]},{name:'Seed shape',dom:'round',rec:'wrinkled',p:[3,1]},{name:'Height',dom:'tall',rec:'dwarf',p:[3,1]}];
+  s+=HIT('b',20,10,530,330,forked(G),'Forked-line branches');
+  s+=HIT('c',552,40,96,300,'','Probability column');
+  return SVG(680,344,s,'Forked-line diagram for three genes, each 3/4 dominant to 1/4 recessive, giving 27/64 down to 1/64');},
+claims:[
+['a',`In ${g('YyRrTt')} × ${g('YyRrTt')}, each gene considered alone gives 3/4 of the offspring the dominant phenotype and 1/4 the recessive one.`],
+['b',`Because the three genes assort independently, the probability of a combination is the product of the probabilities along its branches.`],
+['c',`Yellow, round, tall offspring are expected with probability 3/4 × 3/4 × 3/4 = 27/64, and green, wrinkled, dwarf ones with 1/64.`],
+['d',`The eight phenotype classes come out in a 27 : 9 : 9 : 9 : 3 : 3 : 3 : 1 ratio, a result that would otherwise take an 8 × 8 Punnett square of 64 boxes.`]],
+parts:{},
+errors:[],
+fb:{summary:`Accurate. Every path is the product of its three branch probabilities, and the eight results add to 64/64.`,
+evidence:`“Forked-Line Method” and Figure 12.17 apply the method to seed color, seed shape and height, each 3 : 1 in the F2, giving 27 : 9 : 9 : 9 : 3 : 3 : 3 : 1, with yellow, round and tall at 27 of 64. Table 12.5 gives 2ⁿ = 8 gamete types for n = 3, hence an 8 × 8 square.`,
+principle:`For independent genes, multiply the single-gene probabilities (product rule).`,
+keys:[`Justifies multiplying along branches by independent assortment.`,`Checks a path value such as 27/64 or 9/64.`,`Explains why the forked line replaces a 64-box square.`],
+transfer:{q:`For AaBbCc × AaBbCc, what is the probability of an offspring with the dominant phenotype for A and B but the recessive phenotype for C?`,a:`3/4 × 3/4 × 1/4 = 9/64.`}},
+related:[11,13]},
+
+/* 11 */{id:11,title:'A forked line with one homozygous gene',lo:2,fmt:'Forked-line',diff:3,verdict:'flawed',fam:'Overextending Productive Ideas · Rule beyond its conditions (3 : 1 applied to a homozygous gene)',
+prompt:'Use the forked-line method to find the offspring phenotypes of YyRrTT × YyRrTT.',
+fig:()=>{
+  let s='';
+  const G=[{name:'Seed color',dom:'yellow',rec:'green',p:[3,1]},{name:'Seed shape',dom:'round',rec:'wrinkled',p:[3,1]},{name:'Height',dom:'tall',rec:'dwarf',p:[3,1]}];
+  s+=forked(G);
+  s+=HIT('c',422,44,250,296,'','Height branches and the probability column');
+  s+=gs(20,338,'Cross: YyRrTT × YyRrTT',{anchor:'start',size:14});
+  return SVG(680,346,s,'Forked-line diagram for YyRrTT by YyRrTT in which height is split 3/4 tall and 1/4 dwarf');},
+claims:[
+['a',`In ${g('YyRrTT')} × ${g('YyRrTT')}, seed color and seed shape each split 3/4 dominant : 1/4 recessive among the offspring.`],
+['b',`The forked-line method multiplies probabilities along each path, which works because the genes assort independently.`],
+['c',`Height is the third branch point: as with the other two genes, 3/4 of the offspring are tall and 1/4 dwarf, giving eight phenotype classes in a 27 : 9 : 9 : 9 : 3 : 3 : 3 : 1 ratio.`],
+['d',`In the rules for multihybrid crosses, n counts only the gene pairs that are heterozygous in the parents.`]],
+parts:{},
+errors:['c'],
+fb:{summary:`Sentence 3 and the height branches apply the 3 : 1 split to a gene for which both parents are TT. Every gamete carries T, so every offspring is tall; the height branch does not split.`,
+correct:`TT × TT gives all TT, tall offspring (probability 1). Only two genes are heterozygous (n = 2), so there are 2² = 4 phenotype classes, all tall: 9 yellow round : 3 yellow wrinkled : 3 green round : 1 green wrinkled.`,
+evidence:`“Forked-Line Method” builds each branch from the monohybrid result for that gene. “Rules for Multihybrid Fertilization” and Table 12.5 count n as the number of heterozygous gene pairs (AABb × AABb has n = 1) and give 2ⁿ F2 phenotypes.`,
+principle:`A branch splits only where the parents can pass on different alleles; use each gene’s own monohybrid ratio.`,
+keys:[`Identifies the height branch and sentence 3 as the error.`,`Explains that TT × TT gives only tall offspring.`,`Gives the corrected result: n = 2, four classes in 9 : 3 : 3 : 1, all tall.`],
+transfer:{q:`What fraction of the offspring of AaBBCc × AaBBCc show all three dominant phenotypes?`,a:`3/4 × 1 × 3/4 = 9/16. The B gene contributes a factor of 1, not 3/4.`}},
+related:[10,12]},
+
+/* 12 */{id:12,title:'Counting classes in multihybrid crosses',lo:2,fmt:'Table',diff:1,verdict:'flawed',fam:'Misreading Scientific Terms · Merged concepts (genotype vs phenotype)',
+prompt:'Make a table of how many gamete types, genotypes and phenotypes to expect as more genes are heterozygous.',
+fig:()=>{
+  let s='';
+  const cols=[60,170,330,440,560];
+  const head=[['n','heterozygous pairs'],['Example cross',''],['F1 gametes','2ⁿ'],['F2 genotypes','3ⁿ'],['F2 phenotypes','3ⁿ']];
+  head.forEach(([a,b],i)=>{s+=T(cols[i],26,a,'tt')+T(cols[i],44,b,'tm');});
+  s+=`<line class="ln" x1="10" x2="630" y1="54" y2="54"/>`;
+  const rows=[['1','Aa × Aa','2','3','3'],['2','AaBb × AaBb','4','9','9'],['3','AaBbCc × AaBbCc','8','27','27']];
+  rows.forEach((r,i)=>{const y=86+i*40; s+=T(cols[0],y,r[0],'tt')+gs(cols[1],y,r[1],{size:15}); s+=`<line class="grid" x1="10" x2="630" y1="${y+14}" y2="${y+14}"/>`;});
+  s+=HIT('b',282,58,96,138,rows.map((r,i)=>T(cols[2],86+i*40,r[2],'tt')).join(''),'F1 gamete column');
+  s+=HIT('c',392,58,96,138,rows.map((r,i)=>T(cols[3],86+i*40,r[3],'tt')).join(''),'F2 genotype column');
+  s+=HIT('d',502,58,116,138,rows.map((r,i)=>T(cols[4],86+i*40,r[4],'tt')).join(''),'F2 phenotype column');
+  return SVG(640,206,s,'Table of gamete, genotype and phenotype counts for one to three heterozygous gene pairs');},
+claims:[
+['a',`Here n is the number of gene pairs that are heterozygous: for ${g('AaBb')} × ${g('AaBb')}, n = 2, while for ${g('AABb')} × ${g('AABb')}, n = 1.`],
+['b',`An F1 individual heterozygous for n genes makes 2ⁿ kinds of gametes, because it passes on one of two alleles for each gene independently.`],
+['c',`The F2 then contains 3ⁿ different genotypes, since each gene can be homozygous dominant, heterozygous or homozygous recessive.`],
+['d',`Each distinct genotype produces its own phenotype, so the F2 also contains 3ⁿ phenotype classes, as the last column shows.`]],
+parts:{},
+errors:['d'],
+fb:{summary:`Sentence 4 and the last column treat every genotype as a separate phenotype. With complete dominance, homozygous dominant and heterozygous individuals look alike, so each gene contributes two phenotypes, not three.`,
+correct:`With dominant and recessive alleles, the F2 contains 2ⁿ phenotype classes: 2, 4 and 8 for n = 1, 2 and 3 (for example, 9 genotypes but only 4 phenotypes in the dihybrid F2).`,
+evidence:`“Rules for Multihybrid Fertilization” and Table 12.5 give 2ⁿ gamete types, 3ⁿ F2 genotypes and 2ⁿ F2 phenotypes for crosses with complete dominance. “Equal Segregation of Alleles” explains that heterozygotes and dominant homozygotes share a phenotype, which is why a monohybrid F2 shows three genotypes but a 3 : 1 phenotypic ratio.`,
+principle:`Genotype and phenotype classes differ under dominance: 3ⁿ genotypes but 2ⁿ phenotypes.`,
+keys:[`Identifies the phenotype column and sentence 4 as the error.`,`Explains that AA and Aa share a phenotype.`,`Gives the corrected counts 2, 4, 8 (2ⁿ).`],
+transfer:{q:`How many phenotype classes would the F2 of AaBb × AaBb show if both genes showed incomplete dominance instead?`,a:`Nine. When each heterozygote has its own phenotype, every genotype is distinguishable, so phenotype classes equal genotype classes (3ⁿ).`}},
+related:[13,6]},
+
+/* 13 */{id:13,title:'Four genes without a grid',lo:2,fmt:'Text',diff:2,verdict:'accurate',fam:'Errors with Chance and Quantity (accurate counterpart): when to add and when to multiply',
+prompt:'For AaBbCcDd × AaBbCcDd, find the probability of an offspring with all four dominant phenotypes, and of one that is homozygous recessive for all four genes.',
+claims:[
+['a',`With the four genes assorting independently and showing complete dominance, each gene can be treated as its own monohybrid cross.`],
+['b',`At each gene the chance of a homozygous recessive offspring is 1/4, so the chance of being homozygous recessive at all four is (1/4)⁴ = 1/256.`],
+['c',`The chance of the dominant phenotype at one gene is 1/4 (homozygous dominant) + 1/2 (heterozygous) = 3/4; adding is right here because these are two separate ways to get the same phenotype.`],
+['d',`Multiplying across the four genes, the chance of all four dominant phenotypes is (3/4)⁴ = 81/256, which would otherwise take a 16 × 16 Punnett square.`]],
+errors:[],
+fb:{summary:`Accurate. Students often distrust the addition in sentence 3, but the sum rule is correct for mutually exclusive routes to one outcome; the product rule then combines independent genes.`,
+evidence:`“Probability Method” works this tetrahybrid example: (1/4)⁴ = 1/256 for homozygous recessive at all four genes, and (3/4)⁴ = 81/256 for the dominant phenotype at all four, using the sum rule 1/4 + 1/2 = 3/4 for each gene. “Forked-Line Method” notes that a four-gene Punnett square needs 256 boxes.`,
+principle:`Sum rule for mutually exclusive outcomes; product rule for independent events.`,
+keys:[`Defends adding 1/4 and 1/2 (mutually exclusive routes).`,`Defends multiplying across genes (independent assortment).`,`Checks both final values.`],
+transfer:{q:`In AaBb × AaBb, what is the probability that an offspring is heterozygous at both genes?`,a:`1/2 × 1/2 = 1/4. Each gene independently gives a heterozygote half the time.`}},
+related:[12,10]},
+
+/* 14 */{id:14,title:'Testing independent assortment',lo:2,fmt:'Chart',diff:2,verdict:'accurate',fam:'Errors with Chance and Quantity (accurate counterpart): ratios are expectations, not quotas',
+prompt:'A TtIi × TtIi pea cross (tall/dwarf, inflated/constricted pods) gave the counts in the chart. Do they support independent assortment?',
+fig:()=>{
+  let s='';
+  const data=[{v:2706,col:'pea-g',lab:'tall/infl.',top:'2,706'},{v:930,col:'pea-g',lab:'tall/constr.',top:'930'},{v:888,col:'pea-g',lab:'dwarf/infl.',top:'888'},{v:300,col:'pea-g',lab:'dwarf/constr.',top:'300'}];
+  const x0=90,x1=470,y0=40,y1=250,max=3000,band=(x1-x0)/4;
+  let b=bars({x0,x1,y0,y1,max,data,ticks:[0,1000,2000,3000],fmt:t=>t.toLocaleString('en-US'),bw:56});
+  [2713.5,904.5,904.5,301.5].forEach((e,i)=>{const cx=x0+band*(i+.5),y=y1-e/max*(y1-y0);b+=`<line x1="${cx-38}" x2="${cx+38}" y1="${y}" y2="${y}" stroke-width="2" stroke-dasharray="5 3" style="stroke:var(--ink)"/>`;});
+  s+=HIT('a',40,24,440,250,b,'Bar chart of observed counts with expected markers');
+  s+=T(280,20,'F2 counts (total 4,824)','tm');
+  s+=`<line x1="496" x2="524" y1="54" y2="54" stroke-width="2" stroke-dasharray="5 3" style="stroke:var(--ink)"/>`+T(530,58,'expected (9:3:3:1)','tm','start');
+  s+=HIT('b',488,82,196,64,`<rect x="494" y="88" width="184" height="52" rx="6" class="box"/>`+T(502,108,'÷ 300:','tm','start')+T(502,130,'9.0 : 3.1 : 3.0 : 1','tt','start'),'Ratio box');
+  s+=HIT('d',488,156,196,96,`<rect x="494" y="162" width="184" height="84" rx="6" class="box"/>`+T(502,182,'One trait at a time','tm','start')+T(502,204,'tall 3,636 : dwarf 1,188','','start','font-size="12"')+T(502,226,'inflated 3,594 : constr. 1,230','','start','font-size="12"'),'Single-trait totals');
+  return SVG(700,290,s,'Bar chart of 2706, 930, 888 and 300 F2 plants with dashed expected values for 9:3:3:1');},
+claims:[
+['a',`If the two genes assort independently, the F2 of ${g('TtIi')} × ${g('TtIi')} should show tall inflated : tall constricted : dwarf inflated : dwarf constricted in a 9 : 3 : 3 : 1 ratio.`],
+['b',`Dividing each count by the smallest class (300) gives about 9.0 : 3.1 : 3.0 : 1, close to the prediction.`],
+['c',`The counts don’t hit the expected numbers exactly (930 tall constricted plants against about 905 expected), which is what chance produces even when the hypothesis is right.`],
+['d',`Taken one trait at a time, tall to dwarf is 3,636 : 1,188 and inflated to constricted is 3,594 : 1,230, each close to 3 : 1, as two independent monohybrid patterns predict.`]],
+parts:{},
+errors:[],
+fb:{summary:`Accurate, and every number checks: 2,706 + 930 + 888 + 300 = 4,824, and 4,824 × 3/16 ≈ 905. The data fit 9 : 3 : 3 : 1 closely without matching it exactly, as expected for a sample of independent fertilizations.`,
+evidence:`The Scientific Method Connection “Testing the Hypothesis of Independent Assortment” (with Figure 12.19) predicts 9 : 3 : 3 : 1 for the TtIi self-cross, reports 2,706 / 930 / 888 / 300 F2 plants, and divides by 300 to get roughly 9 : 3 : 3 : 1. “Independent Assortment” explains that each trait alone should give 3 : 1.`,
+principle:`A ratio is an expectation for many independent events; good data approach it without matching it exactly.`,
+keys:[`Checks the ratio calculation (÷ 300).`,`Explains why small deviations are expected.`,`Uses the single-trait 3 : 1 totals as a second check.`],
+transfer:{q:`If the same cross had produced only 16 F2 plants, should you expect exactly 9, 3, 3 and 1?`,a:`No. With so few plants, chance deviations are large; any one class could easily be off by several plants. The ratio becomes reliable only with large samples.`}},
+related:[19,22]},
+
+/* 15 */{id:15,title:'One crossover, four chromatids',lo:3,fmt:'Diagram',diff:1,verdict:'accurate',fam:'Misreading Scientific Terms (accurate counterpart): recombination reshuffles existing alleles',
+prompt:'Diagram a single crossover between genes B and C on a homologous pair carrying A B C and a b c, and name the products.',
+fig:()=>{
+  let s='';
+  const L=[70,130,200];
+  const left=()=>{let p='';[[58,'chr-a'],[80,'chr-a'],[118,'chr-b'],[140,'chr-b']].forEach(([x,c])=>p+=chromatid(x,40,16,200,c)+L.map(y=>band1(x,y,16)).join(''));
+    p+=['A','B','C'].map((a,i)=>gs(50,L[i]+5,a,{anchor:'end',size:15})).join('')+['a','b','c'].map((a,i)=>gs(166,L[i]+5,a,{anchor:'start',size:15})).join('');
+    p+=`<path d="M96,150 L118,180 M118,150 L96,180" stroke-width="3" style="stroke:var(--flag)"/>`+T(107,262,'synapsis, prophase I','tm');return p;};
+  s+=HIT('a',24,24,170,250,left(),'Paired homologs with a crossover between B and C');
+  s+=`<line class="ln" x1="210" y1="140" x2="290" y2="140"/><path d="M290,135 L300,140 L290,145 Z" ${F('ink-2')}/>`;
+  const prod=[[350,'chr-a','chr-a','ABC','parental'],[430,'chr-a','chr-b','ABc','recombinant'],[510,'chr-b','chr-a','abC','recombinant'],[590,'chr-b','chr-b','abc','parental']];
+  let r='';
+  prod.forEach(([x,t,b,al,lab])=>{r+=chromatid(x-8,40,16,130,t)+chromatid(x-8,160,16,80,b)+L.map(y=>band1(x-8,y,16)).join('')+al.split('').map((a,i)=>gs(x+14,L[i]+5,a,{anchor:'start',size:14})).join('')+T(x+4,262,lab,'tm');});
+  s+=HIT('c',318,24,316,250,r,'Four chromatids after the crossover');
+  return SVG(640,280,s,'A crossover between non-sister chromatids gives ABC, ABc, abC and abc chromatids');},
+claims:[
+['a',`During prophase I, homologous chromosomes pair closely in synapsis, and non-sister chromatids can exchange segments.`],
+['b',`In this single crossover between the B and C loci, only two of the four chromatids take part.`],
+['c',`The result is two parental chromatids (${g('ABC')} and ${g('abc')}) and two recombinant chromatids (${g('ABc')} and ${g('abC')}).`],
+['d',`The genes stay in the same order on every chromatid; what changes is which alleles sit together on a chromatid.`]],
+parts:{},
+errors:[],
+fb:{summary:`Accurate. One crossover between two of the four chromatids yields two recombinant and two non-recombinant chromatids, and gene order is preserved.`,
+evidence:`“Linked Genes Violate the Law of Independent Assortment” describes synapsis in prophase I, the exchange of segments between homologs, the unchanged gene order, and the definitions of parental and recombinant combinations. Figure 12.18 shows one crossover exchanging the C alleles and producing two recombinant and two non-recombinant chromosomes.`,
+principle:`Crossing over swaps segments between homologs: same genes, same order, new allele combinations.`,
+keys:[`Identifies which chromatids are parental and which recombinant.`,`Defends “only two of four chromatids” for one crossover.`,`Notes that gene order does not change.`],
+transfer:{q:`A single crossover occurs between genes D and E on a pair carrying D E and d e. What chromatids result?`,a:`DE and de (parental) and De and dE (recombinant), two of each.`}},
+related:[16,3]},
+
+/* 16 */{id:16,title:'What a crossover produces',lo:3,fmt:'Diagram',diff:2,verdict:'flawed',fam:'Misreading Scientific Terms · Merged concepts (recombination vs mutation)',
+prompt:'Explain what crossing over between A B C and a b c homologs produces.',
+fig:()=>{
+  let s='';
+  const L=[70,130,200];
+  const prod=[[90,'chr-a','chr-a','ABC','parental'],[200,'chr-a','chr-b','ABc','recombinant'],[310,'chr-b','chr-a','abC','recombinant'],[420,'chr-b','chr-b','abc','parental']];
+  let r='';
+  prod.forEach(([x,t,b,al,lab])=>{r+=chromatid(x-8,40,16,130,t)+chromatid(x-8,160,16,80,b)+L.map(y=>band1(x-8,y,16)).join('')+al.split('').map((a,i)=>gs(x+14,L[i]+5,a,{anchor:'start',size:14})).join('')+T(x+4,262,lab,'tm');});
+  s+=HIT('c',40,24,430,250,r,'Four chromatids after the crossover');
+  s+=T(250,18,'After one crossover between B and C','tm');
+  s+=HIT('a',474,120,160,120,`<rect x="480" y="150" width="148" height="66" rx="6" class="box"/>`+T(490,172,'new alleles of C','tt','start')+T(490,192,'created by the swap','tm','start')+T(490,208,'(c on ABc, C on abC)','tm','start')
+    +`<line class="lnd" x1="480" y1="190" x2="232" y2="200"/><line class="lnd" x1="480" y1="196" x2="342" y2="204"/>`,'Callout on the C alleles');
+  return SVG(640,280,s,'Four chromatids after a crossover, with a callout claiming new C alleles were created');},
+claims:[
+['a',`Crossing over generates new alleles of a gene, so the recombinant gametes it produces carry gene variants that did not exist in either parent.`],
+['b',`Crossing over takes place in prophase I, while homologous chromosomes are paired in synapsis.`],
+['c',`Here the homologs exchanged the segment holding gene C, so one chromatid now carries ${g('A')}, ${g('B')} and ${g('c')}, and another carries ${g('a')}, ${g('b')} and ${g('C')}.`],
+['d',`The order of the genes, A then B then C, is the same on all four chromatids after the exchange.`]],
+parts:{},
+errors:['a'],
+fb:{summary:`Sentence 1 and the callout confuse recombination with mutation. The c and C alleles were already present on the two homologs; the crossover moved them so that they now sit beside different alleles of A and B.`,
+correct:`Crossing over creates new combinations of existing alleles (ABc and abC), not new alleles. The parent already carried both C and c; recombinant chromatids pair them with different alleles of A and B.`,
+evidence:`“Linked Genes Violate the Law of Independent Assortment” describes recombination as an exchange of segments between homologs that leaves gene order unchanged but puts maternal and paternal alleles on the same chromosome, and defines recombinant gametes as carrying new combinations of alleles. Figure 12.18 shows the C alleles being exchanged.`,
+principle:`“Recombinant” means a new combination of alleles already present, not a new allele.`,
+keys:[`Identifies sentence 1 and the callout as the error.`,`Points out that C and c were both present before the exchange.`,`States that crossing over makes new combinations, not new alleles.`],
+transfer:{q:`A fly heterozygous for two linked genes (Gh on one homolog, gH on the other) produces a GH gamete. Has a new allele appeared?`,a:`No. G and H were both present already; a crossover between the genes placed them on the same chromatid, making a recombinant combination.`}},
+related:[15,17]},
+
+/* 17 */{id:17,title:'Reading recombination frequencies',lo:3,fmt:'Chart',diff:3,verdict:'flawed',fam:'Simplified Causal Reasoning · Wrong mechanism (recombination frequency read backwards)',
+prompt:'Use these recombination frequencies to place genes E, F and G relative to gene D on the chromosome.',
+fig:()=>{
+  let s='';
+  s+=HIT('a',30,24,330,236,bars({x0:80,x1:340,y0:40,y1:226,max:40,ticks:[0,10,20,30,40],fmt:t=>t+'%',
+    data:[{v:4,col:'chr-b',lab:'D and E',top:'4%'},{v:12,col:'chr-b',lab:'D and F',top:'12%'},{v:30,col:'chr-b',lab:'D and G',top:'30%'}]}),'Bar chart of recombinant gametes');
+  s+=T(210,20,'Recombinant gametes for each gene pair','tm');
+  let m=`<rect x="380" y="70" width="252" height="130" rx="6" class="box"/>`+T(392,92,'Tutor’s map','tm','start')+`<line class="ln" x1="400" x2="612" y1="140" y2="140" stroke-width="6" style="stroke:var(--line-strong)"/>`;
+  [[410,'D'],[442,'G'],[520,'F'],[604,'E']].forEach(([x,l])=>{m+=`<line x1="${x}" x2="${x}" y1="128" y2="152" stroke-width="2" style="stroke:var(--ink)"/>`+gs(x,176,l,{size:15});});
+  s+=HIT('b',374,64,264,142,m,'Tutor’s gene map');
+  return SVG(640,262,s,'Bar chart: D and E 4%, D and F 12%, D and G 30% recombinant; tutor map places G nearest D');},
+claims:[
+['a',`The chart gives, for three pairs of linked genes, the percentage of gametes that are recombinant.`],
+['b',`Crossovers happen most readily between genes that lie right next to each other, so the pair with the most recombinants, D and G, lies closest together, as the map shows.`],
+['c',`Recombinant gametes carry allele combinations that differ from those on the parent’s original chromosomes.`],
+['d',`Geneticists use recombinant proportions like these to build maps of the genes on a chromosome.`]],
+parts:{},
+errors:['b'],
+fb:{summary:`Sentence 2 and the map read recombination frequency backwards. The farther apart two genes are, the more room there is for a crossover between them, so the highest recombinant percentage marks the most distant pair.`,
+correct:`More recombinants means farther apart. E (4%) is closest to D, F (12%) is farther, and G (30%) is farthest: the map should read D–E–F–G with G at the far end.`,
+evidence:`“Linked Genes Violate the Law of Independent Assortment” states that genes farther apart on a chromosome are more likely to be separated by crossover, behaving more like genes on separate chromosomes, and that the proportion of recombinant gametes is used as a measure of the distance between genes to build gene maps.`,
+principle:`Recombination frequency rises with the distance between genes.`,
+keys:[`Identifies sentence 2 and the map as the error.`,`Explains why distance increases crossover between two genes.`,`Gives the corrected order (E closest, G farthest).`],
+transfer:{q:`Two genes show 1% recombinant gametes and two others show 25%. Which pair is more tightly linked?`,a:`The 1% pair. Very few crossovers fall between them, so they lie close together and are usually inherited together.`}},
+related:[18,16]},
+
+/* 18 */{id:18,title:'Mendel’s seven traits',lo:3,fmt:'Text',diff:3,verdict:'accurate',fam:'Overextending Productive Ideas (accurate counterpart): “same chromosome” is not the same as “linked”',
+prompt:'Could Mendel have studied two genes on the same chromosome and still seen independent assortment?',
+claims:[
+['a',`Garden peas have seven pairs of chromosomes, and Mendel reported seven traits, which has led some to suggest that his choice of traits was not a coincidence.`],
+['b',`Genes on different, non-homologous chromosomes assort independently.`],
+['c',`Genes on the same chromosome tend to be inherited together, but crossing over can separate them, and the farther apart they are, the more often this happens.`],
+['d',`So two genes that lie far apart on the same chromosome can behave in a cross almost as if they were on separate chromosomes, and give close to the 9 : 3 : 3 : 1 that independent assortment predicts.`]],
+errors:[],
+fb:{summary:`Accurate. Being on the same chromosome does not guarantee visible linkage; frequent crossing over between distant genes can make them assort nearly independently. This is one reason Mendel may have met linkage without noticing it.`,
+evidence:`“Linked Genes Violate the Law of Independent Assortment” notes the pea’s seven chromosome pairs and the suggestion about Mendel’s choice of seven traits, says genes on separate non-homologous chromosomes assort independently, and says recombination can let two genes on the same chromosome behave independently, more so as the distance between them grows.`,
+principle:`Linkage weakens with distance; far-apart genes on one chromosome can appear to assort independently.`,
+keys:[`Separates “on the same chromosome” from “linked in practice.”`,`Uses distance and crossover frequency to defend sentence 4.`,`Connects this to why Mendel might not have detected linkage.`],
+transfer:{q:`Two genes on the same human chromosome give recombinant gametes almost as often as parental ones. What does that suggest about their positions?`,a:`They are far apart on the chromosome, so crossovers between them are frequent and they behave almost as if they assort independently.`}},
+related:[17,19]},
+
+/* 19 */{id:19,title:'Four kinds of gametes',lo:3,fmt:'Chart',diff:2,verdict:'flawed',fam:'Errors with Chance and Quantity · Presence taken as proportion',
+prompt:'An AaBb plant (from AABB × aabb) produced gametes in the proportions shown. Are genes A and B assorting independently?',
+fig:()=>{
+  let s='';
+  s+=HIT('b',40,24,420,246,bars({x0:90,x1:440,y0:40,y1:236,max:50,ticks:[0,10,20,30,40,50],fmt:t=>t+'%',bw:54,
+    data:[{v:45,col:'chr-a',lab:'AB',top:'45%'},{v:5,col:'hyb',lab:'Ab',top:'5%'},{v:5,col:'hyb',lab:'aB',top:'5%'},{v:45,col:'chr-b',lab:'ab',top:'45%'}]}),'Bar chart of gamete proportions');
+  s+=T(265,20,'Gametes from the AaBb plant','tm');
+  s+=`<rect x="480" y="70" width="14" height="10" ${F('chr-a')} class="obj"/>`+T(500,79,'AB: as in AABB parent','tm','start')+`<rect x="480" y="94" width="14" height="10" ${F('chr-b')} class="obj"/>`+T(500,103,'ab: as in aabb parent','tm','start')+`<rect x="480" y="118" width="14" height="10" ${F('hyb')} class="obj"/>`+T(500,127,'new combinations','tm','start');
+  return SVG(640,276,s,'Bar chart: AB 45%, Ab 5%, aB 5%, ab 45%');},
+claims:[
+['a',`This plant received ${g('A')} and ${g('B')} on one chromosome from one parent, and ${g('a')} and ${g('b')} on the homolog from the other.`],
+['b',`The chart shows that it makes all four kinds of gamete: ${g('AB')}, ${g('Ab')}, ${g('aB')} and ${g('ab')}.`],
+['c',`Since every allele combination turns up, the two genes are assorting independently, as Mendel’s law of independent assortment describes.`],
+['d',`The ${g('Ab')} and ${g('aB')} gametes are recombinants, produced when a crossover between the two loci exchanges alleles between the homologs.`]],
+parts:{},
+errors:['c'],
+fb:{summary:`Sentence 3 tests for independence by presence instead of proportion. Independent assortment predicts the four gametes in equal shares (25% each); here 90% are parental and only 10% recombinant, the signature of linked genes.`,
+correct:`The genes are linked. All four gametes appear because crossovers sometimes occur between A and B, but parental combinations (AB, ab) far outnumber recombinants (Ab, aB), unlike the equal 1/4 shares that independent assortment requires.`,
+evidence:`“Independent Assortment” says every combination of alleles is equally likely when genes assort independently. “Linked Genes Violate the Law of Independent Assortment” explains that linked genes tend to stay together, that recombination produces some non-parental combinations, and that the proportion of recombinants reflects the distance between genes.`,
+principle:`Independence is about equal proportions, not whether every combination ever appears.`,
+keys:[`Identifies sentence 3 as the error.`,`Compares the observed shares with the 25% each expected under independence.`,`Interprets the 10% recombinants as evidence of linkage.`],
+transfer:{q:`Another AaBb plant gives AB 26%, Ab 24%, aB 25%, ab 25%. What does that suggest?`,a:`The shares are close to 1/4 each, consistent with independent assortment: the genes are on different chromosomes or far apart on the same one.`}},
+related:[14,18]},
+
+/* 20 */{id:20,title:'Agouti, black and albino mice',lo:4,fmt:'Punnett square',diff:1,verdict:'accurate',fam:'Merged concepts (accurate counterpart): epistasis changes the genotype-to-phenotype map, not segregation',
+prompt:'Draw the Punnett square for AaCc × AaCc mice and give the coat-color ratio.',
+fig:()=>{
+  const gam=['AC','Ac','aC','ac'];
+  const cells=gam.map(a=>gam.map(b=>{const gt=combo(a,b);return {g:gt,icon:(x,y)=>mouse(x-4,y+4,.4,mouseCol(gt))};}));
+  let s='';
+  s+=HIT('c',84,20,336,316,sq({x:150,y:76,cell:62,topTitle:'Sperm from AaCc',sideTitle:'Eggs from AaCc',top:gam,side:gam,cells,fs:12.5,ls:15}),'Punnett square boxes');
+  s+=HIT('b',428,84,204,140,`<rect x="434" y="90" width="192" height="128" rx="6" class="box"/>`+T(446,112,'Phenotypes (of 16)','tm','start')
+    +mouse(462,142,.4,'m-agouti')+T(488,146,'9 agouti','','start')+mouse(462,172,.4,'m-black')+T(488,176,'3 black (solid)','','start')+mouse(462,202,.4,'m-white')+T(488,206,'4 albino','','start'),'Phenotype tally');
+  return SVG(640,336,s,'Four by four Punnett square for AaCc by AaCc mice: 9 agouti, 3 black, 4 albino');},
+claims:[
+['a',`Agouti (${g('A')}) is dominant to solid color (${g('a')}), and a separate gene, ${g('C')}, is needed to make any pigment at all.`],
+['b',`Mice that are ${g('cc')} make no pigment, so they are albino whatever their A genotype.`],
+['c',`Of the 16 boxes, 9 are ${g('A_C_')} (agouti), 3 are ${g('aaC_')} (black) and 4 are ${g('cc')} (albino): a 9 : 3 : 4 ratio.`],
+['d',`The ratio still has 16 parts because the two genes assort independently; epistasis changes how genotypes map to phenotypes, not how gametes form.`]],
+parts:{},
+errors:[],
+fb:{summary:`Accurate, and every box is correct. The 9 : 3 : 4 is 9 : 3 : 3 : 1 with the two cc classes (3 A_cc + 1 aacc) merged into albino.`,
+evidence:`“Epistasis” and Figure 12.20 describe agouti (A) dominant to solid color, the C gene required for pigment, cc mice albino regardless of the A gene, and the AaCc × AaCc result of 9 agouti : 3 solid (black) : 4 albino. The same subsection notes that a ratio summing to 16 points to two genes assorting independently.`,
+principle:`In epistasis, one gene’s genotype masks another’s; the 16 gamete combinations stay the same.`,
+keys:[`Counts the classes correctly from the square.`,`Explains why the A genotype doesn’t matter in cc mice.`,`Relates 9 : 3 : 4 to 9 : 3 : 3 : 1.`],
+transfer:{q:`What fraction of the albino mice in this cross carry at least one A allele?`,a:`3/4. Of the 4 albino boxes, 3 are A_cc (AAcc, Aacc, Aacc) and 1 is aacc.`}},
+related:[21,25]},
+
+/* 21 */{id:21,title:'What “epistatic” means',lo:4,fmt:'Text',diff:2,verdict:'flawed',fam:'Misreading Scientific Terms · Merged concepts (epistasis vs dominance)',
+prompt:'In mice, gene C is epistatic to gene A. What does that mean?',
+claims:[
+['a',`In mice, the A gene determines whether the coat is agouti or solid colored, and the C gene determines whether pigment is made at all.`],
+['b',`A ${g('cc')} mouse is albino whether its A genotype is ${g('AA')}, ${g('Aa')} or ${g('aa')}.`],
+['c',`Alleles whose effects are masked in this way, here those of the A gene, are described as hypostatic.`],
+['d',`That is what it means for C to be epistatic to A: C is the dominant allele of the coat-color gene, and A is recessive to it.`]],
+errors:['d'],
+fb:{summary:`Sentence 4 merges epistasis with dominance. Dominance is a relationship between alleles of one gene; epistasis is an interaction between different genes, in which the genotype at one gene masks the effect of another gene.`,
+correct:`C and A are separate genes. C is epistatic to A because the cc genotype at the C gene masks whatever the A gene specifies. Within each gene there is ordinary dominance: A over a, and C over c.`,
+evidence:`“Epistasis” defines it as one gene masking or interfering with the expression of another, calls the masked alleles hypostatic, and in the mouse example describes A and C as two genes, with cc mice albino regardless of their A genotype.`,
+principle:`Dominance: alleles of the same gene. Epistasis: one gene masking another gene.`,
+keys:[`Identifies sentence 4 as the error.`,`Distinguishes alleles of one gene from two different genes.`,`Explains C’s epistasis in terms of the cc genotype masking A.`],
+transfer:{q:`In summer squash, W is epistatic to Y. Is W an allele of the Y gene?`,a:`No. W and Y are separate genes. A dominant W allele masks the Y gene, so W_ plants are white whatever their Y genotype.`}},
+related:[20,5]},
+
+/* 22 */{id:22,title:'A 12 : 3 : 1 squash cross',lo:4,fmt:'Chart',diff:3,verdict:'flawed',fam:'Overextending Productive Ideas · Exception taken as refutation',
+prompt:'Two WwYy summer squash plants were crossed. Interpret the fruit-color results.',
+fig:()=>{
+  let s='';
+  s+=HIT('b',30,24,370,256,bars({x0:90,x1:380,y0:40,y1:240,max:16,ticks:[0,4,8,12,16],fmt:t=>t+'/16',bw:64,
+    data:[{v:12,col:'sq-white',lab:'white',top:'12'},{v:3,col:'sq-yellow',lab:'yellow',top:'3'},{v:1,col:'sq-green',lab:'green',top:'1'}]}),'Bar chart of fruit colors');
+  s+=gs(138,276,'W_ _ _',{size:13})+gs(235,276,'wwY_',{size:13})+gs(332,276,'wwyy',{size:13});
+  s+=T(235,20,'Fruit color among the offspring','tm');
+  s+=HIT('d',414,84,220,120,`<rect x="420" y="90" width="208" height="108" rx="6" class="box"/>`+T(432,112,'Tutor’s note','tm','start')+T(432,136,'expected for 2 genes: 9:3:3:1','','start','font-size="12.5"')+T(432,158,'observed: 12:3:1','','start','font-size="12.5"')+T(432,182,'→ genes not independent','tt','start','font-size="12.5"'),'Tutor’s note');
+  return SVG(640,290,s,'Bar chart: 12 white, 3 yellow, 1 green out of 16, with a tutor note concluding the genes are not independent');},
+claims:[
+['a',`In summer squash, a plant with a dominant ${g('W')} allele has white fruit; ${g('ww')} plants are yellow if they carry ${g('Y')} and green if they are ${g('yy')}.`],
+['b',`Crossing two ${g('WwYy')} plants gives 12 white : 3 yellow : 1 green.`],
+['c',`Since white fruit hides the Y genotype, W is said to be epistatic to Y.`],
+['d',`Still, because 12 : 3 : 1 is not the 9 : 3 : 3 : 1 ratio, the W and Y genes are not assorting independently; they are probably linked on the same chromosome.`]],
+parts:{},
+errors:['d'],
+fb:{summary:`Sentence 4 and the tutor’s note take a modified ratio as evidence against independent assortment. 12 : 3 : 1 is 9 : 3 : 3 : 1 with two classes (9 W_Y_ and 3 W_yy) merged into white by epistasis; the 16-part total is the sign that the genes assort independently.`,
+correct:`The genes assort independently. W_Y_ (9) and W_yy (3) are both white, giving 12 white : 3 yellow (wwY_) : 1 green (wwyy). Linked genes would not give a ratio built from sixteenths like this.`,
+evidence:`“Epistasis” presents the squash cross WwYy × WwYy giving 12 white : 3 yellow : 1 green, and gives the rule of thumb that a phenotypic ratio adding up to 16 suggests a two-gene interaction, assuming the genes assort independently. “Linked Genes Violate the Law of Independent Assortment” notes that linked genes do not produce the expected 9 : 3 : 3 : 1 pattern.`,
+principle:`Epistatic ratios (12 : 3 : 1, 9 : 3 : 4, 15 : 1) are regroupings of 9 : 3 : 3 : 1 and still reflect independent assortment.`,
+keys:[`Identifies sentence 4 and the note as the error.`,`Shows 12 = 9 + 3 (W_Y_ + W_yy).`,`Uses the 16-part total as evidence of two independently assorting genes.`],
+transfer:{q:`A cross gives 9 purple : 7 white flowers. How many genes are likely involved, and do they assort independently?`,a:`Two, assorting independently: 9 + 7 = 16, so it is a 9 : 3 : 3 : 1 in which the 3 + 3 + 1 classes all look white.`}},
+related:[23,14]},
+
+/* 23 */{id:23,title:'Triangular or ovoid seeds',lo:4,fmt:'Table',diff:2,verdict:'accurate',fam:'Overextending Productive Ideas (accurate counterpart): two phenotypes, two genes',
+prompt:'Make a table of the genotype classes from AaBb × AaBb in shepherd’s purse and their seed shapes.',
+figHTML:()=>`<table class="dtable"><thead><tr><th>Genotype class</th><th>Share of offspring</th><th>Seed shape</th></tr></thead><tbody>
+<tr class="hit" data-c="a" tabindex="0" role="button"><td>${g('A_B_')}</td><td class="num">9/16</td><td>Triangular</td></tr>
+<tr class="hit" data-c="b" tabindex="0" role="button"><td>${g('A_bb')}</td><td class="num">3/16</td><td>Triangular</td></tr>
+<tr class="hit" data-c="c" tabindex="0" role="button"><td>${g('aaB_')}</td><td class="num">3/16</td><td>Triangular</td></tr>
+<tr class="hit" data-c="d" tabindex="0" role="button"><td>${g('aabb')}</td><td class="num">1/16</td><td>Ovoid</td></tr>
+</tbody></table>`,
+claims:[
+['e',`In shepherd’s purse, a dominant allele at either gene, ${g('A')} or ${g('B')}, is enough to give triangular seeds; only ${g('aabb')} plants have ovoid seeds.`],
+['f',`So the 9 + 3 + 3 = 15 sixteenths that carry at least one dominant allele are triangular, and ${g('AaBb')} × ${g('AaBb')} gives 15 triangular : 1 ovoid.`],
+['g',`Although only two phenotypes appear, the 16-part ratio shows that two independently assorting genes are interacting, not a single gene.`]],
+parts:{a:'the A_B_ row',b:'the A_bb row',c:'the aaB_ row',d:'the aabb row'},
+errors:[],
+fb:{summary:`Accurate. Two phenotypes might suggest one gene, but a single gene in a heterozygote cross gives 3 : 1. A 15 : 1 ratio is 9 : 3 : 3 : 1 with three classes merged.`,
+evidence:`“Epistasis” describes shepherd’s purse seed shape: ovoid only when both genes are homozygous recessive, triangular with any dominant allele, and AaBb × AaBb giving 15 triangular : 1 ovoid. It adds that a ratio summing to 16 suggests two interacting genes, assuming independent assortment.`,
+principle:`Count the parts of the ratio, not the phenotypes: sixteenths mean two genes.`,
+keys:[`Checks each row’s share and phenotype.`,`Explains why 15 : 1 cannot come from one gene in a heterozygote cross.`,`Uses the 16-part rule of thumb.`],
+transfer:{q:`A triangular-seeded shepherd’s purse plant of unknown genotype is crossed with an aabb plant and gives 3 triangular : 1 ovoid. What is its genotype?`,a:`AaBb. Its four gamete types (AB, Ab, aB, ab) each meet ab; only ab + ab gives aabb (ovoid), so 1/4 of the offspring are ovoid.`}},
+related:[22,20]},
+
+/* 24 */{id:24,title:'Hidden alleles in an albino mouse',lo:4,fmt:'Text',diff:1,verdict:'flawed',fam:'Persistent Intuitive Theories · Prior theory merged with instruction (hidden means gone)',
+prompt:'An albino mouse has genotype AAcc. What happens to its agouti alleles?',
+claims:[
+['a',`An ${g('AAcc')} mouse carries two agouti alleles, but they have no visible effect because the ${g('cc')} genotype blocks pigment.`],
+['b',`Because they are masked, these hypostatic ${g('A')} alleles are dropped from the mouse’s gametes, so none of its offspring will receive an agouti allele from it.`],
+['c',`Epistasis describes one gene’s genotype hiding the effect of another gene.`],
+['d',`For this reason, an albino mouse’s coat tells you little about which A alleles it carries.`]],
+errors:['b'],
+fb:{summary:`Sentence 2 treats masking as loss. Epistasis acts on the phenotype only; the A alleles are still in the genome and segregate into gametes like any other allele, just as a recessive allele is transmitted from a heterozygote.`,
+correct:`The masked A alleles are passed on normally: every gamete from an AAcc mouse carries A. If it mates with a black aaCC mouse, all the offspring are AaCc and agouti.`,
+evidence:`“Epistasis” describes masked alleles as hypostatic and gives cc mice as albino regardless of their A genotype, so the A alleles are present though not expressed. “Equal Segregation of Alleles” states that the paired alleles of each gene segregate equally into gametes.`,
+principle:`Masked (hypostatic) alleles are silent in the phenotype but transmitted normally.`,
+keys:[`Identifies sentence 2 as the error.`,`States that masking affects expression, not transmission.`,`Predicts agouti offspring from AAcc × aaCC as a test.`],
+transfer:{q:`A white summer squash plant is WWyy. Can it pass the y allele to its offspring?`,a:`Yes. Every gamete carries W and y; the y allele is masked by W in this plant but is transmitted normally.`}},
+related:[25,1]},
+
+/* 25 */{id:25,title:'An albino and a black mouse',lo:4,fmt:'Diagram',diff:3,verdict:'accurate',fam:'Persistent Intuitive Theories (accurate counterpart): masked alleles are transmitted',
+prompt:'Predict the offspring of an albino AAcc mouse crossed with a black aaCC mouse.',
+fig:()=>{
+  let s='';
+  s+=mouse(130,70,1,'m-white')+gs(130,118,'AAcc',{size:16})+T(130,138,'albino','tm');
+  s+=T(240,74,'×','tt','middle','font-size="22"');
+  s+=mouse(350,70,1,'m-black')+gs(350,118,'aaCC',{size:16})+T(350,138,'black (solid)','tm');
+  s+=HIT('a',80,150,330,46,gs(130,180,'Ac',{size:16})+T(130,194,'all gametes','tm')+gs(350,180,'aC',{size:16})+T(350,194,'all gametes','tm'),'Parent gametes');
+  s+=`<line class="ln" x1="130" y1="200" x2="240" y2="236"/><line class="ln" x1="350" y1="200" x2="240" y2="236"/>`;
+  s+=HIT('b',150,236,180,100,mouse(236,272,1,'m-agouti')+gs(240,318,'AaCc',{size:16})+T(240,334,'all offspring agouti','tm'),'Offspring');
+  s+=HIT('d',440,210,194,96,`<rect x="446" y="216" width="182" height="84" rx="6" class="box"/>`+T(456,238,'F1 × F1 (AaCc × AaCc)','tm','start')+T(456,262,'9 agouti : 3 black','tt','start')+T(456,284,': 4 albino','tt','start'),'F2 prediction');
+  return SVG(640,344,s,'An albino AAcc mouse crossed with a black aaCC mouse gives all agouti AaCc offspring');},
+claims:[
+['a',`The albino parent (${g('AAcc')}) can make only ${g('Ac')} gametes, and the black parent (${g('aaCC')}) only ${g('aC')} gametes.`],
+['b',`Every offspring is therefore ${g('AaCc')}: it has a ${g('C')} allele, so it makes pigment, and an ${g('A')} allele, so the coat is agouti.`],
+['c',`Two parents that are not agouti produce only agouti young, because the albino parent carried agouti alleles that its ${g('cc')} genotype masked.`],
+['d',`If these offspring are crossed with each other, the next generation should show 9 agouti : 3 black : 4 albino.`]],
+parts:{},
+errors:[],
+fb:{summary:`Accurate. The surprising all-agouti result is exactly what epistasis predicts: the albino parent hid two A alleles, and the black parent supplied the C allele needed to reveal one.`,
+evidence:`“Epistasis” and Figure 12.20 state that agouti (A) is dominant to solid color, that the C gene is required for pigment and cc mice are albino regardless of A, and that AaCc × AaCc gives 9 agouti : 3 solid : 4 albino. “Equal Segregation of Alleles” covers why each homozygous parent makes one kind of gamete.`,
+principle:`Masked alleles are transmitted, so two non-agouti parents can produce agouti offspring.`,
+keys:[`Derives each parent’s single gamete type.`,`Explains why AaCc is agouti (C allows pigment, A sets the pattern).`,`Connects the F1 to the 9 : 3 : 4 F2.`],
+transfer:{q:`A green summer squash (wwyy) is crossed with a yellow one (wwYY). What fruit color do the offspring have, and could a later generation from them ever be white?`,a:`All wwYy, so all yellow. No descendant of this cross can be white, because neither parent carries a W allele to mask Y.`}},
+related:[24,20]}
+];
+window.CL_BANK={ITEMS,LO};
+document.querySelectorAll('[data-count]').forEach(el=>{el.textContent={items:ITEMS.length,accurate:ITEMS.filter(i=>i.verdict==='accurate').length,flawed:ITEMS.filter(i=>i.verdict==='flawed').length,los:Object.keys(LO).length,formats:new Set(ITEMS.map(i=>i.fmt)).size}[el.dataset.count];}); /* page text stays in sync with the bank */ /* exposed for tools/validate-core.js */
+
+/* ---------- state ---------- */
+const KEY='critlens-12-3-v1';
+let store={items:{},key:false,cur:1};
+try{const raw=localStorage.getItem(KEY);if(raw)store=Object.assign(store,JSON.parse(raw));}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}};
+const st=id=>store.items[id]||(store.items[id]={marks:[],verdict:null,reason:'',fix:'',submitted:false,rev:'',self:[]});
+const byId=id=>ITEMS.find(i=>i.id===id);
+
+function grade(it){
+  const s=st(it.id); if(!s.submitted) return null;
+  const vOk=s.verdict===it.verdict;
+  const loc=it.verdict==='flawed'?s.marks.some(m=>it.errors.includes(m)):null;
+  let cls;
+  if(it.verdict==='flawed') cls=!vOk?'miss':(loc?'ok':'part');
+  else cls=vOk?'ok':'miss';
+  return {vOk,loc,cls};
+}
+function partName(it,id){
+  const ci=it.claims.findIndex(c=>c[0]===id);
+  if(ci>-1) return 'sentence '+(ci+1);
+  return (it.parts&&it.parts[id])||'a figure region';
+}
+
+/* ---------- render: nav + metrics ---------- */
+const $=s=>document.querySelector(s);
+function renderNav(){
+  $('#nav').innerHTML=ITEMS.map(it=>{const gr=grade(it);
+    return `<button type="button" class="nb ${store.cur===it.id?'cur':''} ${gr?'s-'+gr.cls:''}" data-go="${it.id}" aria-label="Item ${it.id}: ${it.title}" title="${it.id}. ${it.title}">${gr?'<i class="dot"></i>':''}${it.id}${store.key?`<span class="kv">${it.verdict==='accurate'?'ACC':'ERR'}</span>`:''}</button>`;}).join('');
+}
+function renderMetrics(){
+  let fd=0,fdet=0,floc=0,ad=0,aacc=0;
+  ITEMS.forEach(it=>{const gr=grade(it);if(!gr)return;
+    if(it.verdict==='flawed'){fd++;if(gr.vOk)fdet++;if(gr.loc)floc++;}else{ad++;if(gr.vOk)aacc++;}});
+  const done=fd+ad;
+  $('#metrics').innerHTML=`<span class="metric"><em>done</em> ${done}/${ITEMS.length}</span><span class="metric"><em>errors caught</em> ${fdet}/${fd}</span><span class="metric"><em>located</em> ${floc}/${fd}</span><span class="metric"><em>accurate accepted</em> ${aacc}/${ad}</span>`;
+}
+
+/* ---------- render: item ---------- */
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function renderItem(){
+  const it=byId(store.cur), s=st(it.id), reveal=store.key||s.submitted, gr=grade(it);
+  const diff='●'.repeat(it.diff)+'○'.repeat(3-it.diff);
+  let fig='';
+  if(it.fig) fig=`<div class="figwrap">${it.cap?`<p class="figcap">${it.cap()}</p>`:''}${it.fig()}</div>`;
+  if(it.figHTML) fig=`<div class="figwrap">${it.figHTML()}</div>`;
+  const text=`<div class="text">${it.claims.map(([id,h],i)=>`<span class="claim" data-c="${id}" tabindex="0" role="button" aria-label="Sentence ${i+1}">${h}<span class="cn">${i+1}</span></span>`).join(' ')}</div>`;
+  const markList=s.marks.length?s.marks.map(m=>partName(it,m)).join(', '):'nothing yet';
+  let h=`<div class="ihead"><span class="chip">Item ${String(it.id).padStart(2,'0')} / ${ITEMS.length}</span><span class="chip lo">${LO[it.lo]}</span><span class="chip">${it.fmt}</span><span class="chip" title="Difficulty">difficulty <span class="diff">${diff}</span></span></div>
+  <h2>${it.title}</h2>
+  <p class="ask"><b>Asked of the tutor</b>${it.prompt}</p>
+  <div class="resp ${reveal?'reveal':''}" id="resp">
+    <div class="resp-h"><span>Tutor agent · generated response</span><span>${it.fig||it.figHTML?'figure + explanation':'explanation'}</span></div>
+    ${fig}${text}
+    <div class="marks" id="markline">Marked: ${markList}</div>
+  </div>`;
+
+  if(store.key){
+    h+=feedback(it,null,true);
+  }else if(!s.submitted){
+    const can=s.verdict && s.reason.trim().length>=25 && !(s.verdict==='flawed'&&!s.marks.length);
+    const why=!s.verdict?'Choose a verdict to continue.':(s.verdict==='flawed'&&!s.marks.length)?'Mark where the error is before submitting.':s.reason.trim().length<25?'Write at least a sentence of reasoning.':'Ready to submit.';
+    h+=`<div class="work">
+      <div class="stage"><span class="lab">Your verdict</span>
+        <div class="verdicts">
+          <button type="button" class="vbtn" data-v="accurate" aria-pressed="${s.verdict==='accurate'}"><b>Accept</b><span>Everything here is scientifically accurate.</span></button>
+          <button type="button" class="vbtn" data-v="flawed" aria-pressed="${s.verdict==='flawed'}"><b>Flag</b><span>It contains a conceptual error. Mark where.</span></button>
+        </div></div>
+      <div class="stage"><label for="reason-${it.id}">Reasoning <span class="hint">Which idea from ${SECTION} decides this, and what in the response is your evidence?</span></label>
+        <textarea id="reason-${it.id}" data-f="reason">${esc(s.reason)}</textarea></div>
+      <div class="stage"><label for="fix-${it.id}">${s.verdict==='flawed'?'Correction <span class="hint">Rewrite the faulty part so it’s true.</span>':'Defense <span class="hint">Which sentence would a skeptic doubt most, and why does it hold? (optional)</span>'}</label>
+        <textarea id="fix-${it.id}" data-f="fix" style="min-height:64px">${esc(s.fix)}</textarea></div>
+      <div class="actions"><button type="button" class="btn primary" id="submitBtn" ${can?'':'disabled'}>Submit and see feedback</button><span class="why" id="why">${why}</span></div>
+    </div>`;
+  }else{
+    h+=feedback(it,gr,false);
+  }
+  h+=`<div class="pager"><button type="button" class="btn" data-go="${it.id>1?it.id-1:ITEMS.length}">← Item ${it.id>1?it.id-1:ITEMS.length}</button><button type="button" class="btn" data-go="${it.id<ITEMS.length?it.id+1:1}">Item ${it.id<ITEMS.length?it.id+1:1} →</button></div>`;
+  $('#item').innerHTML=h;
+  paintMarks();
+}
+function feedback(it,gr,key){
+  const s=st(it.id);
+  let bar;
+  const vt=`<span class="tag ${it.verdict==='accurate'?'acc':'fl'}">${it.verdict==='accurate'?'ACCURATE':'CONTAINS AN ERROR'}</span>`;
+  const errWhere=it.errors.length?'Error target: '+[...new Set(it.errors.map(e=>partName(it,e)))].join(', ')+' and the matching figure region, if any.':'';
+  if(key) bar=`<div class="verdictbar key">${vt}<b>Answer key</b><span class="why">${errWhere}</span></div>`;
+  else if(it.verdict==='flawed'){
+    if(!gr.vOk) bar=`<div class="verdictbar bad">${vt}<b>You accepted a response that contains an error.</b></div>`;
+    else if(gr.loc) bar=`<div class="verdictbar good">${vt}<b>Caught it, and in the right place.</b></div>`;
+    else bar=`<div class="verdictbar part">${vt}<b>Right verdict, but the error is elsewhere.</b><span class="why">You marked ${s.marks.map(m=>partName(it,m)).join(', ')}.</span></div>`;
+  }else{
+    bar=gr.vOk?`<div class="verdictbar good">${vt}<b>Correct: this response is accurate.</b></div>`:`<div class="verdictbar bad">${vt}<b>False alarm: this response is accurate.</b>${s.marks.length?`<span class="why">You marked ${s.marks.map(m=>partName(it,m)).join(', ')}.</span>`:''}</div>`;
+  }
+  const f=it.fb;
+  let b=`<div class="fb">${bar}<div class="fbody">`;
+  if(!key) b+=`<div class="fsec"><h3>Your reasoning</h3><div class="your">${esc(s.reason)}${s.fix?'\n\n'+esc(s.fix):''}</div></div>`;
+  b+=`<div class="fsec"><h3>What’s going on</h3><p>${f.summary}</p></div>`;
+  if(f.correct) b+=`<div class="fsec"><h3>Accurate version</h3><p class="corr">${f.correct}</p></div>`;
+  b+=`<div class="fsec"><h3>Evidence in ${SECTION}</h3><p>${f.evidence} <a href="${SRC}" target="_blank" rel="noopener">Open ${SECTION}</a></p></div>`;
+  b+=`<div class="fsec"><h3>Principle</h3><p>${f.principle}</p></div>`;
+  b+=`<div class="fsec"><h3>${key?'Full-credit reasoning includes':'Check your reasoning against these'}</h3><ul class="keys">${f.keys.map((k,i)=>key?`<li>• ${k}</li>`:`<li><label><input type="checkbox" data-self="${i}" ${s.self.includes(i)?'checked':''}> <span>${k}</span></label></li>`).join('')}</ul></div>`;
+  b+=`<details class="transfer"><summary>Transfer probe: same idea, different form</summary><p class="q">${f.transfer.q}</p><p class="a"><b>Answer.</b> ${f.transfer.a}</p></details>`;
+  if(!key) b+=`<div class="fsec"><h3>Revise your reasoning</h3><textarea id="rev-${it.id}" data-f="rev" placeholder="Now that you’ve seen the evidence, how would you rewrite your judgment?">${esc(s.rev)}</textarea></div>`;
+  b+=`<div class="fsec"><h3>Misconception family</h3><p>${it.fam}. Related items: ${(it.related||[]).map(r=>`<a href="#q${r}" data-go="${r}">${r}. ${byId(r).title}</a>`).join(' · ')}</p></div>`;
+  b+=`</div>`;
+  if(!key){const nx=suggest(it,gr);if(nx) b+=`<div class="next"><span>${nx.why}</span><button type="button" class="btn primary" data-go="${nx.id}">Go to item ${nx.id}</button></div>`;}
+  return b+`</div>`;
+}
+function suggest(it,gr){
+  const open=ITEMS.filter(x=>!st(x.id).submitted&&x.id!==it.id);
+  if(!open.length) return null;
+  const good=gr&&gr.cls==='ok';
+  if(!good){
+    const r=(it.related||[]).map(byId).find(x=>!st(x.id).submitted)||open.find(x=>x.fam===it.fam);
+    if(r) return {id:r.id,why:`Same misconception, different form: try “${r.title}.”`};
+  }else{
+    const harder=open.filter(x=>x.diff>it.diff).sort((a,b)=>a.diff-b.diff||a.id-b.id)[0];
+    if(harder) return {id:harder.id,why:`Nicely done. Next, a harder item: “${harder.title}.”`};
+  }
+  const n=open.sort((a,b)=>((a.id-it.id+ITEMS.length)%ITEMS.length)-((b.id-it.id+ITEMS.length)%ITEMS.length))[0];
+  return {id:n.id,why:`Next unanswered item: “${n.title}.”`};
+}
+function paintMarks(){
+  const it=byId(store.cur), s=st(it.id), resp=$('#resp'); if(!resp) return;
+  resp.querySelectorAll('[data-c]').forEach(el=>{
+    const id=el.getAttribute('data-c');
+    el.classList.toggle('marked',s.marks.includes(id));
+    el.classList.toggle('err',it.errors.includes(id));
+    if(el.getAttribute('role')==='button') el.setAttribute('aria-pressed',s.marks.includes(id));
+  });
+  const ml=$('#markline'); if(ml) ml.textContent='Marked: '+(s.marks.length?s.marks.map(m=>partName(it,m)).join(', '):'nothing yet');
+}
+function updateSubmit(){
+  const it=byId(store.cur), s=st(it.id), b=$('#submitBtn'), w=$('#why'); if(!b) return;
+  const can=s.verdict && s.reason.trim().length>=25 && !(s.verdict==='flawed'&&!s.marks.length);
+  b.disabled=!can;
+  w.textContent=!s.verdict?'Choose a verdict to continue.':(s.verdict==='flawed'&&!s.marks.length)?'Mark where the error is before submitting.':s.reason.trim().length<25?'Write at least a sentence of reasoning.':'Ready to submit.';
+}
+
+/* ---------- blueprint ---------- */
+function renderBlueprint(){
+  const fmts=[...new Set(ITEMS.map(i=>i.fmt))];
+  let m=`<table class="mtx"><thead><tr><th>Objective</th>${fmts.map(f=>`<th>${f}</th>`).join('')}<th>Total</th></tr></thead><tbody>`;
+  Object.keys(LO).map(Number).forEach(lo=>{const row=ITEMS.filter(i=>i.lo===lo);
+    m+=`<tr><td>${LOshort[lo]}</td>${fmts.map(f=>{const n=row.filter(i=>i.fmt===f).length;return `<td class="${n?'n':'z'}">${n||'·'}</td>`;}).join('')}<td class="n">${row.length}</td></tr>`;});
+  m+=`<tr><td><b>Total</b></td>${fmts.map(f=>`<td class="n">${ITEMS.filter(i=>i.fmt===f).length}</td>`).join('')}<td class="n">${ITEMS.length}</td></tr></tbody></table>`;
+  $('#matrix').innerHTML=m;
+  let k=`<table class="ktable"><thead><tr><th>#</th><th>Item</th><th>Objective</th><th>Format</th><th>Diff.</th><th>Misconception family</th><th>Verdict</th><th>Error target</th></tr></thead><tbody>`;
+  ITEMS.forEach(it=>{
+    k+=`<tr><td class="mono"><a href="#q${it.id}" data-go="${it.id}">${String(it.id).padStart(2,'0')}</a></td><td>${it.title}</td><td class="mono">LO${it.lo}</td><td>${it.fmt}</td><td class="mono">${'●'.repeat(it.diff)}${'○'.repeat(3-it.diff)}</td><td>${it.fam}</td>`
+     +(store.key?`<td><span class="tag ${it.verdict==='accurate'?'acc':'fl'}">${it.verdict==='accurate'?'accurate':'error'}</span></td><td>${it.errors.length?[...new Set(it.errors.map(e=>partName(it,e)))].join(', '):'n/a'}</td>`:`<td class="hiddenv">hidden</td><td class="hiddenv">hidden</td>`)+`</tr>`;});
+  $('#ktable').innerHTML=k+'</tbody></table>';
+}
+
+function renderAll(){renderNav();renderMetrics();renderItem();renderBlueprint();
+  const kb=$('#keyBtn');kb.setAttribute('aria-pressed',store.key);kb.textContent=store.key?'Answer key on':'Answer key';}
+
+/* ---------- events ---------- */
+function go(id){store.cur=id;save();renderAll();
+  if(location.hash!=='#q'+id) history.replaceState(null,'','#q'+id);
+  const el=$('#item');if(el&&el.getBoundingClientRect().top<0) el.scrollIntoView({behavior:'smooth',block:'start'});}
+function toggleMark(id){
+  const it=byId(store.cur), s=st(it.id);
+  if(s.submitted||store.key) return;
+  s.marks=s.marks.includes(id)?s.marks.filter(x=>x!==id):[...s.marks,id];
+  save();paintMarks();updateSubmit();
+}
+document.addEventListener('click',e=>{
+  const goEl=e.target.closest('[data-go]');
+  if(goEl){e.preventDefault();go(+goEl.getAttribute('data-go'));return;}
+  const c=e.target.closest('#resp [data-c]');
+  if(c){toggleMark(c.getAttribute('data-c'));return;}
+  const v=e.target.closest('.vbtn');
+  if(v){const s=st(store.cur);s.verdict=v.getAttribute('data-v');save();
+    const r=$(`#reason-${store.cur}`),f=$(`#fix-${store.cur}`);if(r)s.reason=r.value;if(f)s.fix=f.value;renderItem();return;}
+  if(e.target.id==='submitBtn'){const s=st(store.cur);s.submitted=true;save();renderAll();return;}
+  if(e.target.id==='keyBtn'){store.key=!store.key;save();renderAll();return;}
+  if(e.target.id==='resetBtn'){const b=e.target;
+    if(b.classList.contains('arm')){store.items={};save();b.classList.remove('arm');b.textContent='Clear my answers';renderAll();}
+    else{b.classList.add('arm');b.textContent='Click again to clear all';setTimeout(()=>{b.classList.remove('arm');b.textContent='Clear my answers';},4000);}
+  }
+});
+document.addEventListener('keydown',e=>{
+  const c=e.target.closest&&e.target.closest('#resp [data-c]');
+  if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggleMark(c.getAttribute('data-c'));}
+});
+document.addEventListener('input',e=>{
+  const f=e.target.getAttribute&&e.target.getAttribute('data-f');
+  if(f){st(store.cur)[f]=e.target.value;save();updateSubmit();}
+});
+document.addEventListener('change',e=>{
+  const i=e.target.getAttribute&&e.target.getAttribute('data-self');
+  if(i!==null&&i!==undefined){const s=st(store.cur),n=+i;s.self=e.target.checked?[...new Set([...s.self,n])]:s.self.filter(x=>x!==n);save();}
+});
+function fromHash(){const m=/^#q(\d+)$/.exec(location.hash);if(m){const n=+m[1];if(n>=1&&n<=ITEMS.length){store.cur=n;}}}
+window.addEventListener('hashchange',()=>{fromHash();renderAll();});
+fromHash();
+renderAll();
+})();
+</script>

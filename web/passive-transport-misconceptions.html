@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passive Transport Misconceptions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* VOICE: textbook reference, calm and exact.
+   IDEA: a companion chapter page that applies a general misconception framework to one section.
+   PICTURE: paired figure items, flawed beside accurate, drawn as diagrams of membranes, U-tubes, cells and a rate chart.
+   COLOUR and TYPE: white page, dark ink, one steel-blue accent; red for flawed, green for accurate; Source Serif / Source Sans.
+   LAYOUT: one reading column; grouped tables; figure items inside the group they illustrate. */
+:root{
+  color-scheme:light dark;
+  --page:light-dark(#FBFBF9,#121417); --surface:light-dark(#FFFFFF,#1A1D21); --ink:light-dark(#1A1D21,#E4E7EA);
+  --ink-2:light-dark(#3D434B,#C3C8CE); --muted:light-dark(#646B74,#9AA1AA); --line:light-dark(#DADDE1,#2D3238);
+  --head:light-dark(#EEF1F4,#20252B); --accent:light-dark(#1F5673,#86BBD6);
+  --err:light-dark(#A6362A,#EE8C7D); --ok:light-dark(#2B6B4C,#79C79E);
+  --water:light-dark(#CFE6F5,#1F3A4D); --solute:light-dark(#B5452F,#E58B73); --mol:light-dark(#2F5E9E,#8DB4EA);
+  --wall:light-dark(#8A6A3A,#C8A774); --cyto:light-dark(#BFE0B0,#355E3C); --vac:light-dark(#E8F4FB,#20374A);
+  --f-text:"Source Serif 4","Iowan Old Style",Georgia,serif; --f-head:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--f-text);font-size:17px;line-height:1.6;overflow-x:clip}
+.wrap{max-width:960px;margin:0 auto;padding:40px max(16px,4vw) 64px}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2{font-family:var(--f-head);text-wrap:balance;margin:0;line-height:1.15}
+p{margin:0 0 12px}
+header{border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:22px}
+h1{font-size:clamp(30px,5vw,42px);font-weight:700}
+.sub{font-family:var(--f-head);font-size:18px;color:var(--ink-2);margin:6px 0 0}
+.how{max-width:72ch}
+h2{font-size:22px;font-weight:700;margin:36px 0 4px}
+.src{font-family:var(--f-head);font-size:14px;color:var(--muted);margin:0 0 10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-family:var(--f-head);font-size:15px;line-height:1.45;background:var(--surface)}
+th{background:var(--head);text-align:left;font-weight:600;padding:8px 10px;border:1px solid var(--line);vertical-align:bottom}
+th.bad{color:var(--err)} th.good{color:var(--ok)}
+td{padding:9px 10px;border:1px solid var(--line);vertical-align:top}
+td:first-child{width:32%}
+td:first-child b{display:block}
+td:first-child span{color:var(--ink-2)}
+td:first-child small{display:block;margin-top:4px;color:var(--muted);font-size:13px}
+.kind{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:2px}
+figure{margin:16px 0 6px;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:12px}
+figure svg{display:block;width:100%;height:auto}
+figure svg text{font-family:var(--f-head);font-size:13px;fill:var(--ink)}
+figure svg .m{fill:var(--muted);font-size:12px}
+figure svg .bad{fill:var(--err);font-weight:700}
+figure svg .good{fill:var(--ok);font-weight:700}
+figure svg .frame{fill:none;stroke:var(--muted);stroke-width:1.5}
+figure svg .mem{stroke:var(--ink-2);stroke-width:2;stroke-dasharray:5 4}
+figure svg .mol{fill:var(--mol)}
+figure svg .sol{fill:var(--solute)}
+figure svg .arr{stroke:var(--ink-2);stroke-width:1.4;fill:none}
+figure svg .water{fill:var(--water)}
+figure svg .tube{fill:none;stroke:var(--ink-2);stroke-width:2}
+figure svg .wall{fill:none;stroke:var(--wall);stroke-width:7;stroke-linejoin:round}
+figure svg .cyto{fill:var(--cyto);stroke:var(--ok);stroke-width:1.5}
+figure svg .vac{fill:var(--vac)}
+figure svg .ax{stroke:var(--muted);stroke-width:1.2}
+figure svg .line{fill:none;stroke-width:3}
+figcaption{font-family:var(--f-head);font-size:14.5px;color:var(--ink-2);margin-top:8px;line-height:1.5}
+figcaption b{color:var(--ink)}
+.checks{font-family:var(--f-head);font-size:15.5px;padding-left:20px;margin:6px 0 0}
+.checks li{margin-bottom:6px}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;font-family:var(--f-head);font-size:13.5px;color:var(--muted)}
+footer p{margin:0 0 6px}
+footer ul{margin:0;padding-left:18px}
+footer li{margin-bottom:4px}
+@media(max-width:600px){
+  body{font-size:16px}
+  table{font-size:13.5px}
+  .stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}
+  .stack td{display:flow-root;border:0;padding:4px 6px;width:auto!important}
+  .stack td::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--muted)}
+  .stack td:first-child::before{content:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Passive Transport Misconceptions</h1>
+  <p class="sub">The <a href="how-understanding-goes-wrong.html">patterns of student misconception</a>, applied to <a href="https://openstax.org/books/biology-2e/pages/5-2-passive-transport" target="_blank" rel="noopener"><i>Biology 2e</i> §5.2 Passive Transport</a></p>
+</header>
+
+<div class="how">
+  <p>This page applies the same nine groups of misconception used for §12.2 to a new section. For each principle in §5.2 (diffusion, osmosis, tonicity and facilitated transport), the question was how each pattern would bend it. The candidates were then checked against studies of diffusion and osmosis misconceptions in college students; rows marked <i>reported</i> are documented there.</p>
+  <p>As before, the <b>flawed statement</b> plants the misconception and the <b>accurate statement</b> is true but looks wrong to a student who holds it. Four misconceptions are drawn as figure items, a flawed figure beside its accurate twin.</p>
+  <p>The finished questions built from this mapping are in the <a href="critical-lens-5-2.html">Passive Transport Item Bank</a>.</p>
+</div>
+
+<h2>Misreading Scientific Terms</h2>
+<p class="src">Pattern source: Rector, Nehm &amp; Pearl (2013). Words with everyday and technical meanings mislead students' explanations.</p>
+<div class="scroll"><table class="stack">
+  <thead><tr><th>Misconception</th><th class="bad">Flawed in §5.2</th><th class="good">Accurate in §5.2</th></tr></thead>
+  <tbody>
+    <tr><td><b>Everyday meaning</b><span>"Equilibrium" read as equal amounts.</span><small>Reported: Meir et al. (2005)</small></td><td><span class="kind">Prediction</span>At equilibrium, each side of the membrane holds the same number of molecules.</td><td>At equilibrium the concentrations are equal; a larger compartment holds more molecules.</td></tr>
+    <tr><td><b>Reference point misread</b><span>A relative term is applied to the wrong thing.</span></td><td><span class="kind">Explanation</span>A cell in a hypertonic solution has more solute, so water flows into it.</td><td>"Hypertonic" describes the solution relative to the cytoplasm; water leaves the cell and it shrinks.</td></tr>
+    <tr><td><b>Merged concepts</b><span>Two neighbouring concepts are treated as one.</span></td><td><span class="kind">Explanation</span>Osmosis is the diffusion of solute across a membrane.</td><td>Osmosis is the movement of water across a membrane that the solute cannot cross.</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Intuitive Biological Reasoning</h2>
+<p class="src">Pattern source: Coley &amp; Tanner (2012). Many biology misconceptions come from purpose-based, essentialist and human-centred reasoning.</p>
+<div class="scroll"><table class="stack">
+  <thead><tr><th>Misconception</th><th class="bad">Flawed in §5.2</th><th class="good">Accurate in §5.2</th></tr></thead>
+  <tbody>
+    <tr><td><b>Purpose as cause</b><span>A need is given as the reason something happens.</span><small>Reported: Odom (1995), cited in Meir et al. (2005)</small></td><td><span class="kind">Explanation</span>Water enters a cell because the cell needs water.</td><td>Water enters a red blood cell in pure water until the cell bursts; it follows its gradient, not the cell's needs.</td></tr>
+    <tr><td><b>Intention given to molecules</b><span>Particles are described as wanting or trying.</span><small>Reported: Meir et al. (2005)</small></td><td><span class="kind">Explanation</span>Molecules move to the less crowded side because they want more space.</td><td>Each molecule moves at random; more of them start on the crowded side, so more cross from it.</td></tr>
+    <tr><td><b>Human as the model</b><span>One familiar organism, often an animal, is taken as the pattern for all.</span></td><td><span class="kind">Prediction</span>Any cell placed in pure water will swell and burst, like a red blood cell.</td><td>A plant cell in pure water does not burst; its wall resists, and the cell becomes turgid.</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Misclassifying Processes</h2>
+<p class="src">Pattern source: Chi (2005). Robust misconceptions treat an emergent process, such as diffusion, as one directed by a cause or agent.</p>
+<div class="scroll"><table class="stack">
+  <thead><tr><th>Misconception</th><th class="bad">Flawed in §5.2</th><th class="good">Accurate in §5.2</th></tr></thead>
+  <tbody>
+    <tr><td><b>Emergent process taken as directed</b><span>An outcome of many random events is credited to a driving force.</span><small>Reported: Garvin-Doxas &amp; Klymkowsky (2008)</small></td><td><span class="kind">Explanation</span>The concentration gradient pushes each molecule toward the region of lower concentration.</td><td>No force acts on any single molecule; net movement emerges from the random motion of many.</td></tr>
+    <tr><td><b>Dynamic balance taken as stillness</b><span>A steady state kept up by continuing activity is pictured as inactivity.</span><small>Reported: Meir et al. (2005)</small></td><td><span class="kind">Diagram</span>At equilibrium, the molecules have stopped moving (Figure 1a).</td><td>Molecules keep moving and crossing; equal numbers cross each way (Figure 1b).</td></tr>
+  </tbody>
+</table></div>
+<figure>
+  <svg viewBox="0 0 720 240" role="img" aria-label="Two boxes divided by a membrane: in (a) molecules are drawn at rest; in (b) molecules carry random motion arrows">
+    <text x="10" y="22" class="bad">(a) Flawed item</text>
+    <rect x="10" y="36" width="330" height="160" class="frame"/><line x1="175" y1="36" x2="175" y2="196" class="mem"/>
+    <g class="mol"><circle cx="50" cy="70" r="6"/><circle cx="105" cy="92" r="6"/><circle cx="150" cy="64" r="6"/><circle cx="70" cy="128" r="6"/><circle cx="128" cy="140" r="6"/><circle cx="155" cy="176" r="6"/><circle cx="55" cy="178" r="6"/><circle cx="205" cy="82" r="6"/><circle cx="260" cy="66" r="6"/><circle cx="310" cy="100" r="6"/><circle cx="235" cy="135" r="6"/><circle cx="295" cy="150" r="6"/><circle cx="210" cy="178" r="6"/><circle cx="278" cy="184" r="6"/></g>
+    <text x="175" y="220" text-anchor="middle" class="m">"Molecules at equilibrium have stopped moving."</text>
+
+    <text x="380" y="22" class="good">(b) Accurate item</text>
+    <rect x="380" y="36" width="330" height="160" class="frame"/><line x1="545" y1="36" x2="545" y2="196" class="mem"/>
+    <g class="mol"><circle cx="420" cy="70" r="6"/><circle cx="475" cy="92" r="6"/><circle cx="520" cy="64" r="6"/><circle cx="440" cy="128" r="6"/><circle cx="498" cy="140" r="6"/><circle cx="525" cy="176" r="6"/><circle cx="425" cy="178" r="6"/><circle cx="575" cy="82" r="6"/><circle cx="630" cy="66" r="6"/><circle cx="680" cy="100" r="6"/><circle cx="605" cy="135" r="6"/><circle cx="665" cy="150" r="6"/><circle cx="580" cy="178" r="6"/><circle cx="648" cy="184" r="6"/></g>
+    <g class="arr" marker-end="url(#ah)">
+      <line x1="426" y1="73" x2="436" y2="79" marker-end="url(#ah)"/><line x1="469" y1="94" x2="458" y2="98" marker-end="url(#ah)"/><line x1="518" y1="58" x2="514" y2="48" marker-end="url(#ah)"/><line x1="441" y1="134" x2="443" y2="145" marker-end="url(#ah)"/><line x1="503" y1="135" x2="511" y2="128" marker-end="url(#ah)"/><line x1="519" y1="174" x2="508" y2="170" marker-end="url(#ah)"/><line x1="421" y1="183" x2="415" y2="192" marker-end="url(#ah)"/><line x1="577" y1="76" x2="581" y2="66" marker-end="url(#ah)"/><line x1="636" y1="67" x2="647" y2="69" marker-end="url(#ah)"/><line x1="675" y1="96" x2="666" y2="89" marker-end="url(#ah)"/><line x1="601" y1="139" x2="592" y2="146" marker-end="url(#ah)"/><line x1="668" y1="155" x2="673" y2="165" marker-end="url(#ah)"/><line x1="586" y1="176" x2="597" y2="172" marker-end="url(#ah)"/><line x1="642" y1="183" x2="631" y2="181" marker-end="url(#ah)"/>
+    </g>
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink-2)"/></marker></defs>
+    <text x="545" y="220" text-anchor="middle" class="m">Molecules keep moving; equal numbers cross each way.</text>
+  </svg>
+  <figcaption><b>Figure 1.</b> Dynamic equilibrium. (a) A flawed figure draws molecules at equilibrium as motionless. (b) The accurate figure shows the same distribution with random motion: there is no net movement, but movement never stops. §5.2 calls this state dynamic equilibrium.</figcaption>
+</figure>
+
+<h2>Overextending Productive Ideas</h2>
+<p class="src">Pattern source: Smith, diSessa &amp; Roschelle (1993). Misconceptions are usually useful ideas applied beyond the range where they hold.</p>
+<div class="scroll"><table class="stack">
+  <thead><tr><th>Misconception</th><th class="bad">Flawed in §5.2</th><th class="good">Accurate in §5.2</th></tr></thead>
+  <tbody>
+    <tr><td><b>Rule beyond its conditions</b><span>A rule is used where its conditions no longer hold.</span></td><td><span class="kind">Chart</span>The steeper the glucose gradient, the faster carrier proteins move glucose, without limit (Figure 2a).</td><td>Carriers saturate: once all are bound, a steeper gradient does not raise the rate (Figure 2b).</td></tr>
+    <tr><td><b>Typical case as definition</b><span>What is usually true is taken as always true.</span></td><td><span class="kind">Explanation</span>In passive transport, substances cross by slipping through the lipid bilayer itself.</td><td>Ions and sugars cross passively too, but only through channel or carrier proteins.</td></tr>
+    <tr><td><b>Effort implies cost</b><span>Any movement is assumed to need an energy input.</span></td><td><span class="kind">Explanation</span>Moving molecules across a membrane always costs the cell energy.</td><td>Passive transport uses no cellular energy; the gradient itself is a store of potential energy.</td></tr>
+    <tr><td><b>More is better</b><span>More of something is assumed to give more of the effect.</span></td><td><span class="kind">Prediction</span>A larger cell exchanges materials better, because it has more membrane.</td><td>In a larger cell the centre is farther from the membrane; diffusion distance limits cell size.</td></tr>
+  </tbody>
+</table></div>
+<figure>
+  <svg viewBox="0 0 720 260" role="img" aria-label="Two charts of transport rate against concentration gradient: (a) a straight line rising without limit; (b) a curve that levels off">
+    <text x="10" y="22" class="bad">(a) Flawed item</text>
+    <line x1="60" y1="210" x2="330" y2="210" class="ax"/><line x1="60" y1="40" x2="60" y2="210" class="ax"/>
+    <path d="M60 210 L320 52" class="line" style="stroke:var(--err)"/>
+    <text x="195" y="236" text-anchor="middle" class="m">concentration gradient</text>
+    <text transform="translate(36,125) rotate(-90)" text-anchor="middle" class="m">transport rate</text>
+    <text x="120" y="80" class="m">"Rate keeps rising"</text>
+
+    <text x="380" y="22" class="good">(b) Accurate item</text>
+    <line x1="430" y1="210" x2="700" y2="210" class="ax"/><line x1="430" y1="40" x2="430" y2="210" class="ax"/>
+    <path d="M430 210 C480 100 540 82 690 80" class="line" style="stroke:var(--ok)"/>
+    <line x1="430" y1="80" x2="700" y2="80" class="ax" stroke-dasharray="4 4"/>
+    <text x="565" y="236" text-anchor="middle" class="m">concentration gradient</text>
+    <text transform="translate(406,125) rotate(-90)" text-anchor="middle" class="m">transport rate</text>
+    <text x="560" y="68" class="m">carriers saturated: maximum rate</text>
+  </svg>
+  <figcaption><b>Figure 2.</b> Facilitated transport by carrier proteins. (a) A flawed chart extends "a steeper gradient means faster diffusion" to carrier-mediated transport. (b) The accurate chart levels off: a membrane has a finite number of carriers, and when all are bound the rate is at its maximum. This is why glucose spills into the urine when blood glucose exceeds what kidney carriers can reabsorb.</figcaption>
+</figure>
+
+<h2>Simplified Causal Reasoning</h2>
+<p class="src">Pattern source: Perkins &amp; Grotzer (2005). Students reduce complex causation to a single cause acting in a straight line, and miss balancing effects.</p>
+<div class="scroll"><table class="stack">
+  <thead><tr><th>Misconception</th><th class="bad">Flawed in §5.2</th><th class="good">Accurate in §5.2</th></tr></thead>
+  <tbody>
+    <tr><td><b>Single cause</b><span>One cause is credited where several act.</span></td><td><span class="kind">Explanation</span>How fast a substance diffuses depends only on its concentration gradient.</td><td>The rate also depends on temperature, molecular mass, solvent density, solubility, membrane area and thickness, and distance.</td></tr>
+    <tr><td><b>Balancing effect missed</b><span>An opposing effect that stops a process is left out.</span></td><td><span class="kind">Diagram</span>In a U-tube, water crosses until both sides are equally concentrated (Figure 3a).</td><td>The rising column's pressure can halt osmosis first, while the concentrations still differ (Figure 3b).</td></tr>
+    <tr><td><b>Wrong mechanism</b><span>The outcome is right, but the cause given for it is wrong.</span></td><td><span class="kind">Diagram</span>A wilting plant's cells shrink, cell walls and all (Figure 4a).</td><td>The wall keeps its shape; the membrane pulls away from it as water leaves, and turgor is lost (Figure 4b).</td></tr>
+  </tbody>
+</table></div>
+<figure>
+  <svg viewBox="0 0 720 300" role="img" aria-label="Two U-tubes with water on the left and a solution on the right separated by a membrane: in (a) the left arm is almost empty; in (b) the right arm is moderately higher">
+    <text x="10" y="22" class="bad">(a) Flawed item</text>
+    <rect x="90" y="215" width="50" height="15" class="water"/><rect x="210" y="60" width="50" height="170" class="water"/><rect x="90" y="230" width="170" height="40" class="water"/>
+    <path d="M90 40 V270 H260 V40 M140 40 V230 H210 V40" class="tube"/>
+    <line x1="175" y1="232" x2="175" y2="268" class="mem"/>
+    <g class="sol"><circle cx="222" cy="170" r="4"/><circle cx="246" cy="185" r="4"/><circle cx="230" cy="205" r="4"/><circle cx="250" cy="215" r="4"/><circle cx="196" cy="246" r="4"/><circle cx="222" cy="258" r="4"/><circle cx="246" cy="244" r="4"/><circle cx="226" cy="122" r="4"/><circle cx="244" cy="140" r="4"/></g>
+    <text x="115" y="290" text-anchor="middle" class="m">water</text><text x="175" y="290" text-anchor="middle" class="m">membrane</text><text x="236" y="290" text-anchor="middle" class="m">solution</text>
+    <text x="290" y="70" class="m">"Water crosses until</text><text x="290" y="86" class="m">both sides are equally</text><text x="290" y="102" class="m">concentrated."</text>
+
+    <text x="380" y="22" class="good">(b) Accurate item</text>
+    <rect x="460" y="125" width="50" height="105" class="water"/><rect x="580" y="85" width="50" height="145" class="water"/><rect x="460" y="230" width="170" height="40" class="water"/>
+    <path d="M460 40 V270 H630 V40 M510 40 V230 H580 V40" class="tube"/>
+    <line x1="545" y1="232" x2="545" y2="268" class="mem"/>
+    <g class="sol"><circle cx="592" cy="170" r="4"/><circle cx="616" cy="185" r="4"/><circle cx="600" cy="205" r="4"/><circle cx="620" cy="215" r="4"/><circle cx="566" cy="246" r="4"/><circle cx="592" cy="258" r="4"/><circle cx="616" cy="244" r="4"/><circle cx="596" cy="122" r="4"/><circle cx="614" cy="140" r="4"/></g>
+    <line x1="640" y1="85" x2="640" y2="125" class="ax"/><line x1="636" y1="85" x2="644" y2="85" class="ax"/><line x1="636" y1="125" x2="644" y2="125" class="ax"/>
+    <text x="650" y="102" class="m">height</text><text x="650" y="117" class="m">difference</text>
+    <text x="485" y="290" text-anchor="middle" class="m">water</text><text x="545" y="290" text-anchor="middle" class="m">membrane</text><text x="606" y="290" text-anchor="middle" class="m">solution</text>
+  </svg>
+  <figcaption><b>Figure 3.</b> Osmosis in a U-tube; the solute cannot cross the membrane. (a) A flawed figure has water crossing until the left arm is nearly empty, as if osmosis must continue until the concentrations match. (b) The accurate figure: the solution side rises until the pressure of the taller column balances the osmotic pressure. §5.2 states that osmosis continues until the gradient is gone or until hydrostatic pressure balances osmotic pressure.</figcaption>
+</figure>
+<figure>
+  <svg viewBox="0 0 720 250" role="img" aria-label="Two plant cells in a hypertonic solution: in (a) the whole cell including its wall has shrunk; in (b) the wall is unchanged and the membrane has pulled away from it">
+    <text x="10" y="22" class="bad">(a) Flawed item</text>
+    <rect x="60" y="45" width="220" height="160" rx="8" fill="none" style="stroke:var(--muted)" stroke-width="1.2" stroke-dasharray="5 5"/>
+    <rect x="110" y="85" width="120" height="85" rx="10" class="wall"/>
+    <rect x="114" y="89" width="112" height="77" rx="8" class="cyto"/><ellipse cx="170" cy="127" rx="34" ry="22" class="vac"/>
+    <text x="170" y="228" text-anchor="middle" class="m">"The wall shrinks with the cell."</text>
+    <text x="290" y="52" class="m">original</text><text x="290" y="66" class="m">size</text>
+
+    <text x="380" y="22" class="good">(b) Accurate item</text>
+    <rect x="430" y="45" width="220" height="160" rx="8" class="wall"/>
+    <rect x="480" y="85" width="120" height="85" rx="22" class="cyto"/><ellipse cx="540" cy="127" rx="34" ry="22" class="vac"/>
+    <text x="540" y="228" text-anchor="middle" class="m">Wall unchanged; membrane pulled away (plasmolysis).</text>
+    <text x="540" y="72" text-anchor="middle" class="m">membrane pulled away</text>
+    <text x="540" y="192" text-anchor="middle" class="m">cell wall</text>
+  </svg>
+  <figcaption><b>Figure 4.</b> A plant cell in a hypertonic solution. (a) A flawed figure shrinks the whole cell, as an animal cell would shrink. (b) The accurate figure: the rigid wall keeps its shape while the membrane and cytoplasm pull away from it. The cell loses turgor pressure and the plant wilts.</figcaption>
+</figure>
+
+<h2>Confusing Levels of Organization</h2>
+<p class="src">Pattern source: Wilensky &amp; Resnick (1999). Confusing levels, such as the cell and the organism, underlies many misunderstandings.</p>
+<div class="scroll"><table class="stack">
+  <thead><tr><th>Misconception</th><th class="bad">Flawed in §5.2</th><th class="good">Accurate in §5.2</th></tr></thead>
+  <tbody>
+    <tr><td><b>Organism-level effect kept at one level</b><span>An effect on the whole is assumed not to reach its parts.</span></td><td><span class="kind">Explanation</span>Dehydration affects the body's fluids, not what happens inside its cells.</td><td>Dehydration makes the cytoplasm denser and slows diffusion inside cells; neurons are especially sensitive.</td></tr>
+    <tr><td><b>Tendency taken as rule</b><span>What is common in a group is read as true of every member.</span></td><td><span class="kind">Explanation</span>Every marine animal must spend energy to keep water from leaving its body.</td><td>Many marine invertebrates are isotonic with seawater; fish spend about 5% of their energy on osmotic balance.</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Errors with Chance and Quantity</h2>
+<p class="src">Pattern sources: Tversky &amp; Kahneman (1974) on intuitive reasoning about chance; Garvin-Doxas &amp; Klymkowsky (2008) on randomness in molecular processes.</p>
+<div class="scroll"><table class="stack">
+  <thead><tr><th>Misconception</th><th class="bad">Flawed in §5.2</th><th class="good">Accurate in §5.2</th></tr></thead>
+  <tbody>
+    <tr><td><b>Randomness taken as useless</b><span>Random processes are assumed to be too disorderly to produce reliable results.</span><small>Reported: Garvin-Doxas &amp; Klymkowsky (2008)</small></td><td><span class="kind">Explanation</span>Random molecular motion is too disorganized to move materials through a cell reliably.</td><td>The random motion of vast numbers of molecules produces predictable diffusion, which moves materials within the cytosol.</td></tr>
+    <tr><td><b>Rate taken as constant</b><span>A process is assumed to run at one speed until it stops.</span><small>Reported: Meir et al. (2005)</small></td><td><span class="kind">Prediction</span>Diffusion runs at a steady rate until equilibrium, then stops abruptly.</td><td>Diffusion slows as the gradient shrinks; the closer to equilibrium, the slower the rate.</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Misreading Models and Diagrams</h2>
+<p class="src">Pattern source: Ainsworth (2006). Each representation has conventions that learners must master.</p>
+<div class="scroll"><table class="stack">
+  <thead><tr><th>Misconception</th><th class="bad">Flawed in §5.2</th><th class="good">Accurate in §5.2</th></tr></thead>
+  <tbody>
+    <tr><td><b>Model taken literally</b><span>A model's simplification is taken as the mechanism.</span></td><td><span class="kind">Diagram</span>The membrane is a sieve: any molecule small enough to fit through its gaps can cross.</td><td>Small ions cannot cross the lipid core because of their charge, while larger nonpolar molecules, such as vitamin A, pass easily.</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Persistent Intuitive Theories</h2>
+<p class="src">Pattern source: Vosniadou &amp; Brewer (1992). Prior theories persist and merge with what is taught.</p>
+<div class="scroll"><table class="stack">
+  <thead><tr><th>Misconception</th><th class="bad">Flawed in §5.2</th><th class="good">Accurate in §5.2</th></tr></thead>
+  <tbody>
+    <tr><td><b>Living things are special</b><span>A process is assumed to need life to happen.</span></td><td><span class="kind">Explanation</span>Diffusion and osmosis are things living cells do.</td><td>Ammonia spreads through a room by diffusion; both processes happen in any solution, living or not.</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Choosing a Misconception to Test</h2>
+<ul class="checks">
+  <li><b>Plausible:</b> a student with partial understanding could believe it. Rows marked <i>reported</i> are documented in students.</li>
+  <li><b>About a principle, not a fact:</b> it can be caught by reasoning, not memory.</li>
+  <li><b>Unambiguous:</b> an expert would call it wrong without qualification.</li>
+  <li><b>Distinct:</b> it is not another misconception in different words.</li>
+</ul>
+
+<footer>
+  <p>Examples follow OpenStax, <i>Biology 2e</i>, §5.2 Passive Transport (CC BY 4.0).</p>
+  <p>Studies of diffusion and osmosis misconceptions:</p>
+  <ul>
+    <li>Odom, A. L., &amp; Barrow, L. H. (1995). Development and application of a two-tier diagnostic test measuring college biology students' understanding of diffusion and osmosis after a course of instruction. <i>Journal of Research in Science Teaching</i>, 32, 45–61.</li>
+    <li>Meir, E., Perry, J., Stal, D., Maruca, S., &amp; Klopfer, E. (2005). How effective are simulated molecular-level experiments for teaching diffusion and osmosis? <i>Cell Biology Education</i>, 4(3), 235–249. <a href="https://doi.org/10.1187/cbe.04-09-0049">doi:10.1187/cbe.04-09-0049</a></li>
+    <li>Garvin-Doxas, K., &amp; Klymkowsky, M. W. (2008). Understanding randomness and its impact on student learning. <i>CBE—Life Sciences Education</i>, 7(2), 227–233. <a href="https://doi.org/10.1187/cbe.07-08-0063">doi:10.1187/cbe.07-08-0063</a></li>
+    <li>Fisher, K. M., Williams, K. S., &amp; Lineback, J. E. (2011). Osmosis and Diffusion Conceptual Assessment. <i>CBE—Life Sciences Education</i>, 10(4), 418–429. <a href="https://doi.org/10.1187/cbe.11-04-0038">doi:10.1187/cbe.11-04-0038</a></li>
+  </ul>
+  <p>Pattern sources are listed on the <a href="how-understanding-goes-wrong.html">patterns page</a>.</p>
+</footer>
+</div>
+<script>
+{for(const t of document.querySelectorAll('table.stack')){const h=[...t.rows[0].cells].map(c=>c.textContent.trim());for(const r of [...t.rows].slice(1)){[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||'')}}}
+</script>
+</body>
+</html>

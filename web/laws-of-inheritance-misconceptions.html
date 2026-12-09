@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laws of Inheritance Misconceptions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* VOICE: textbook reference, calm and exact.
+   IDEA: a companion chapter page that applies a general misconception framework to one section.
+   PICTURE: paired figure items, flawed beside accurate, drawn as chromosome diagrams, Punnett axes, a gene map and a ratio chart.
+   COLOUR and TYPE: white page, dark ink, one steel-blue accent; red for flawed, green for accurate; Source Serif / Source Sans.
+   LAYOUT: one reading column; grouped tables; figure items inside the group they illustrate. */
+:root{
+  color-scheme:light dark;
+  --page:light-dark(#FBFBF9,#121417); --surface:light-dark(#FFFFFF,#1A1D21); --ink:light-dark(#1A1D21,#E4E7EA);
+  --ink-2:light-dark(#3D434B,#C3C8CE); --muted:light-dark(#646B74,#9AA1AA); --line:light-dark(#DADDE1,#2D3238);
+  --head:light-dark(#EEF1F4,#20252B); --accent:light-dark(#1F5673,#86BBD6);
+  --err:light-dark(#A6362A,#EE8C7D); --ok:light-dark(#2B6B4C,#79C79E);
+  --water:light-dark(#CFE6F5,#1F3A4D); --solute:light-dark(#B5452F,#E58B73); --mol:light-dark(#2F5E9E,#8DB4EA);
+  --mat:light-dark(#DCD3F2,#3A3354); --pat:light-dark(#CFE9DF,#24443C); --sqw:light-dark(#F1EEDC,#D9D5C2); --sqy:light-dark(#E6C13A,#E6C13A); --sqg:light-dark(#5E8C3A,#79A955);
+  --f-text:"Source Serif 4","Iowan Old Style",Georgia,serif; --f-head:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--f-text);font-size:17px;line-height:1.6;overflow-x:clip}
+.wrap{max-width:960px;margin:0 auto;padding:40px max(16px,4vw) 64px}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2{font-family:var(--f-head);text-wrap:balance;margin:0;line-height:1.15}
+p{margin:0 0 12px}
+header{border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:22px}
+h1{font-size:clamp(30px,5vw,42px);font-weight:700}
+.sub{font-family:var(--f-head);font-size:18px;color:var(--ink-2);margin:6px 0 0}
+.how{max-width:72ch}
+h2{font-size:22px;font-weight:700;margin:36px 0 4px}
+.src{font-family:var(--f-head);font-size:14px;color:var(--muted);margin:0 0 10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-family:var(--f-head);font-size:15px;line-height:1.45;background:var(--surface)}
+th{background:var(--head);text-align:left;font-weight:600;padding:8px 10px;border:1px solid var(--line);vertical-align:bottom}
+th.bad{color:var(--err)} th.good{color:var(--ok)}
+td{padding:9px 10px;border:1px solid var(--line);vertical-align:top}
+td:first-child{width:32%}
+td:first-child b{display:block}
+td:first-child span{color:var(--ink-2)}
+td:first-child small{display:block;margin-top:4px;color:var(--muted);font-size:13px}
+.kind{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:2px}
+figure{margin:16px 0 6px;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:12px}
+figure svg{display:block;width:100%;height:auto}
+figure svg text{font-family:var(--f-head);font-size:13px;fill:var(--ink)}
+figure svg .m{fill:var(--muted);font-size:12px}
+figure svg .bad{fill:var(--err);font-weight:700}
+figure svg .good{fill:var(--ok);font-weight:700}
+figure svg .frame{fill:none;stroke:var(--muted);stroke-width:1.5}
+figure svg .mem{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 4}
+figure svg .mol{fill:var(--mol)}
+figure svg .sol{fill:var(--solute)}
+figure svg .arr{stroke:var(--ink-2);stroke-width:1.4;fill:none}
+figure svg .water{fill:var(--water)}
+figure svg .tube{fill:none;stroke:var(--ink-2);stroke-width:2}
+figure svg .mat{fill:var(--mat);stroke:var(--ink-2);stroke-width:1.2}
+figure svg .pat{fill:var(--pat);stroke:var(--ink-2);stroke-width:1.2}
+figure svg .bd{fill:var(--ink-2)}
+figure svg .g{font-family:var(--f-text);font-style:italic;font-size:15px}
+figure svg .cell{fill:none;stroke:var(--line);stroke-width:1.2}
+figure svg .ax{stroke:var(--muted);stroke-width:1.2}
+figure svg .line{fill:none;stroke-width:3}
+figcaption{font-family:var(--f-head);font-size:14.5px;color:var(--ink-2);margin-top:8px;line-height:1.5}
+figcaption b{color:var(--ink)}
+.checks{font-family:var(--f-head);font-size:15.5px;padding-left:20px;margin:6px 0 0}
+.checks li{margin-bottom:6px}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;font-family:var(--f-head);font-size:13.5px;color:var(--muted)}
+footer p{margin:0 0 6px}
+footer ul{margin:0;padding-left:18px}
+footer li{margin-bottom:4px}
+@media(max-width:600px){
+  body{font-size:16px}
+  table{font-size:13.5px}
+  .stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}
+  .stack td{display:flow-root;border:0;padding:4px 6px;width:auto!important}
+  .stack td::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--muted)}
+  .stack td:first-child::before{content:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Laws of Inheritance Misconceptions</h1>
+  <p class="sub">The <a href="how-understanding-goes-wrong.html">patterns of student misconception</a>, applied to <a href="https://openstax.org/books/biology-2e/pages/12-3-laws-of-inheritance" target="_blank" rel="noopener"><i>Biology 2e</i> §12.3 Laws of Inheritance</a></p>
+</header>
+
+<div class="how">
+  <p>This page applies the nine groups of misconception used for §12.2 to the next section. For each principle in §12.3 (segregation and dominance, independent assortment and multihybrid calculation, linkage and recombination, and epistasis), the question was how each pattern would bend it. Rows marked <i>reported</i> correspond to difficulties described in studies of genetics learning; the others are candidates derived from the pattern and should be treated as hypotheses.</p>
+  <p>As before, the <b>flawed statement</b> plants the misconception and the <b>accurate statement</b> is true but looks wrong to a student who holds it. Item numbers point to the bank. Four misconceptions are drawn as figure items, a flawed figure beside its accurate twin.</p>
+  <p>The finished questions built from this mapping are in the <a href="critical-lens-12-3.html">Laws of Inheritance Item Bank</a>.</p>
+</div>
+
+<h2>Misreading Scientific Terms</h2>
+<p class="src">Pattern source: Rector, Nehm &amp; Pearl (2013). Words with everyday and technical meanings mislead students' explanations.</p>
+<div class="scroll"><table class="stack">
+  <thead><tr><th>Misconception</th><th class="bad">Flawed in §12.3</th><th class="good">Accurate in §12.3</th></tr></thead>
+  <tbody>
+    <tr><td><b>Everyday meaning</b><span>"Dominant" read as stronger or more often inherited.</span><small>Reported: Allchin (2000)</small></td><td><span class="kind">Explanation · items 2, 4</span>The dominant allele is favored when gametes form, so more than half of a <i>Yy</i> plant's pollen carries <i>Y</i>.</td><td>Half of a <i>Yy</i> plant's gametes carry <i>y</i>; dominance acts on the phenotype, not on transmission.</td></tr>
+    <tr><td><b>Merged concepts</b><span>Homologous chromosomes and sister chromatids treated as one.</span><small>Reported: Kindfield (1991)</small></td><td><span class="kind">Diagram · item 3</span><i>Y</i> and <i>y</i> separate in meiosis II, when sister chromatids part.</td><td><i>Y</i> and <i>y</i> sit on homologs, which separate in meiosis I; sister chromatids carry the same allele.</td></tr>
+    <tr><td><b>Merged concepts</b><span>Genotype classes counted as phenotype classes.</span></td><td><span class="kind">Table · items 12, 13</span>The F2 of a multihybrid cross has 3<sup>n</sup> phenotype classes.</td><td>With complete dominance there are 3<sup>n</sup> genotypes but only 2<sup>n</sup> phenotypes.</td></tr>
+    <tr><td><b>Merged concepts</b><span>"Recombinant" read as "new allele".</span></td><td><span class="kind">Diagram · items 15, 16</span>Crossing over creates new alleles that neither parent had.</td><td>Crossing over makes new combinations of existing alleles; gene order and the alleles themselves are unchanged.</td></tr>
+    <tr><td><b>Merged concepts</b><span>Epistasis taken as dominance.</span></td><td><span class="kind">Explanation · items 20, 21</span>C is epistatic to A because C is the dominant allele of the coat-color gene.</td><td>A and C are different genes; the <i>cc</i> genotype masks whatever the A gene specifies.</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Intuitive Biological Reasoning</h2>
+<p class="src">Pattern source: Coley &amp; Tanner (2012). Many biology misconceptions come from purpose-based, essentialist and human-centred reasoning.</p>
+<div class="scroll"><table class="stack">
+  <thead><tr><th>Misconception</th><th class="bad">Flawed in §12.3</th><th class="good">Accurate in §12.3</th></tr></thead>
+  <tbody>
+    <tr><td><b>A fixed true form</b><span>A trait is pictured as one gene with a dominant and a recessive version.</span></td><td><span class="kind">Explanation</span>Eye color is set by one gene, with brown dominant to blue.</td><td>At least eight genes contribute to human eye color; most traits involve several genes.</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Misclassifying Processes</h2>
+<p class="src">Pattern source: Chi (2005). Robust misconceptions treat a process as a thing, or an outcome as a fixed property.</p>
+<div class="scroll"><table class="stack">
+  <thead><tr><th>Misconception</th><th class="bad">Flawed in §12.3</th><th class="good">Accurate in §12.3</th></tr></thead>
+  <tbody>
+    <tr><td><b>Outcome taken as fixed property</b><span>Independent assortment taken as a property every pair of genes has.</span></td><td><span class="kind">Explanation · items 18, 19</span>Independent assortment is a law, so any two genes in a dihybrid sort independently.</td><td>Assortment depends on where genes are: genes on different chromosomes assort independently; close genes on one chromosome stay together.</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Overextending Productive Ideas</h2>
+<p class="src">Pattern source: Smith, diSessa &amp; Roschelle (1993). Misconceptions are usually useful ideas applied beyond the range where they hold.</p>
+<div class="scroll"><table class="stack">
+  <thead><tr><th>Misconception</th><th class="bad">Flawed in §12.3</th><th class="good">Accurate in §12.3</th></tr></thead>
+  <tbody>
+    <tr><td><b>Rule beyond its conditions</b><span>Dominance treated as a rule for every gene.</span><small>Reported: Allchin (2000)</small></td><td><span class="kind">Explanation · item 5</span>The law of dominance describes how the alleles of any gene interact.</td><td>§12.3 notes that dominance does not always hold; other inheritance patterns exist.</td></tr>
+    <tr><td><b>Rule beyond its conditions</b><span>A 3 : 1 split applied to every gene in a forked line.</span></td><td><span class="kind">Forked-line · items 10, 11</span>In <i>YyRrTT</i> × <i>YyRrTT</i>, height splits 3/4 tall : 1/4 dwarf like the other genes.</td><td><i>TT</i> × <i>TT</i> gives only tall offspring; that branch does not split (n = 2, four classes).</td></tr>
+    <tr><td><b>Exception taken as refutation</b><span>A ratio other than 9 : 3 : 3 : 1 taken as disproof of independent assortment.</span></td><td><span class="kind">Chart · items 22, 23</span>A 12 : 3 : 1 squash cross shows the genes are linked (Figure 1a).</td><td>12 : 3 : 1 is 9 : 3 : 3 : 1 with two classes merged by epistasis (Figure 1b).</td></tr>
+    <tr><td><b>Typical case as definition</b><span>"Two phenotypes" taken to mean "one gene".</span></td><td><span class="kind">Table · item 23</span>Shepherd's purse seed shape has two forms, so it is controlled by one gene.</td><td>A 15 : 1 ratio in sixteenths shows two genes; any dominant allele gives triangular seeds.</td></tr>
+  </tbody>
+</table></div>
+<figure>
+  <svg viewBox="0 0 720 260" role="img" aria-label="Two readings of a 12 white : 3 yellow : 1 green squash cross: (a) as evidence of linkage; (b) as 9:3:3:1 with two classes merged">
+    <text x="10" y="22" class="bad">(a) Flawed item</text>
+    <line x1="40" y1="190" x2="320" y2="190" class="ax"/><rect x="70" y="58" width="50" height="132" style="fill:var(--sqw);stroke:var(--ink-2)"/><text x="95" y="52" text-anchor="middle">12</text><text x="95" y="206" text-anchor="middle" class="m">white</text><rect x="155" y="157" width="50" height="33" style="fill:var(--sqy);stroke:var(--ink-2)"/><text x="180" y="151" text-anchor="middle">3</text><text x="180" y="206" text-anchor="middle" class="m">yellow</text><rect x="240" y="179" width="50" height="11" style="fill:var(--sqg);stroke:var(--ink-2)"/><text x="265" y="173" text-anchor="middle">1</text><text x="265" y="206" text-anchor="middle" class="m">green</text>
+    <text x="175" y="236" text-anchor="middle" class="m">"Not 9:3:3:1, so the genes must be linked."</text>
+    <text x="380" y="22" class="good">(b) Accurate item</text>
+    <line x1="420" y1="190" x2="700" y2="190" class="ax"/><rect x="450" y="58" width="50" height="132" style="fill:var(--sqw);stroke:var(--ink-2)"/><text x="475" y="52" text-anchor="middle">12</text><text x="475" y="206" text-anchor="middle" class="m">white</text><rect x="535" y="157" width="50" height="33" style="fill:var(--sqy);stroke:var(--ink-2)"/><text x="560" y="151" text-anchor="middle">3</text><text x="560" y="206" text-anchor="middle" class="m">yellow</text><rect x="620" y="179" width="50" height="11" style="fill:var(--sqg);stroke:var(--ink-2)"/><text x="645" y="173" text-anchor="middle">1</text><text x="645" y="206" text-anchor="middle" class="m">green</text>
+    <text x="510" y="86" text-anchor="start" class="m">← 9 W_Y_ + 3 W_yy</text>
+    <text x="555" y="236" text-anchor="middle" class="m">16 parts: two genes, assorting independently.</text>
+  </svg>
+  <figcaption><b>Figure 1.</b> An epistatic ratio. (a) A flawed reading treats any departure from 9 : 3 : 3 : 1 as a failure of independent assortment. (b) The accurate reading: a dominant W allele makes the fruit white whatever the Y genotype, so the 9 W_Y_ and 3 W_yy classes merge. §12.3 gives the rule of thumb that a ratio totalling 16 parts points to two interacting, independently assorting genes.</figcaption>
+</figure>
+<h2>Simplified Causal Reasoning</h2>
+<p class="src">Pattern source: Perkins &amp; Grotzer (2005). Students reduce complex causation to a single cause acting in a straight line.</p>
+<div class="scroll"><table class="stack">
+  <thead><tr><th>Misconception</th><th class="bad">Flawed in §12.3</th><th class="good">Accurate in §12.3</th></tr></thead>
+  <tbody>
+    <tr><td><b>Wrong mechanism</b><span>Recombination frequency read backwards.</span></td><td><span class="kind">Chart · items 17, 18</span>Genes right next to each other cross over most, so the pair with the most recombinants is closest (Figure 2a).</td><td>The farther apart two genes are, the more often a crossover falls between them (Figure 2b).</td></tr>
+    <tr><td><b>Single cause</b><span>One gene credited with a trait shaped by several.</span></td><td><span class="kind">Explanation</span>A mouse's coat color depends only on the A gene.</td><td>The C gene must allow pigment before the A gene's effect can be seen.</td></tr>
+  </tbody>
+</table></div>
+<figure>
+  <svg viewBox="0 0 720 220" role="img" aria-label="Two gene maps built from recombination frequencies D-E 4%, D-F 12%, D-G 30%: (a) G placed next to D; (b) E next to D and G farthest">
+    <text x="10" y="22" class="bad">(a) Flawed item</text>
+    <text x="10" y="56" class="m">Recombinants with D:  E 4%,  F 12%,  G 30%</text>
+    <line x1="20" y1="120" x2="320" y2="120" style="stroke:var(--muted)" stroke-width="6"/><line x1="30" y1="106" x2="30" y2="134" style="stroke:var(--ink)" stroke-width="2"/><text x="30" y="156" text-anchor="middle" class="g">D</text><line x1="60" y1="106" x2="60" y2="134" style="stroke:var(--ink)" stroke-width="2"/><text x="60" y="156" text-anchor="middle" class="g">G</text><line x1="150" y1="106" x2="150" y2="134" style="stroke:var(--ink)" stroke-width="2"/><text x="150" y="156" text-anchor="middle" class="g">F</text><line x1="300" y1="106" x2="300" y2="134" style="stroke:var(--ink)" stroke-width="2"/><text x="300" y="156" text-anchor="middle" class="g">E</text>
+    <text x="175" y="200" text-anchor="middle" class="m">"Most recombinants = closest."</text>
+    <text x="380" y="22" class="good">(b) Accurate item</text>
+    <text x="380" y="56" class="m">Recombinants with D:  E 4%,  F 12%,  G 30%</text>
+    <line x1="400" y1="120" x2="700" y2="120" style="stroke:var(--muted)" stroke-width="6"/><line x1="410" y1="106" x2="410" y2="134" style="stroke:var(--ink)" stroke-width="2"/><text x="410" y="156" text-anchor="middle" class="g">D</text><line x1="450" y1="106" x2="450" y2="134" style="stroke:var(--ink)" stroke-width="2"/><text x="450" y="156" text-anchor="middle" class="g">E</text><line x1="530" y1="106" x2="530" y2="134" style="stroke:var(--ink)" stroke-width="2"/><text x="530" y="156" text-anchor="middle" class="g">F</text><line x1="680" y1="106" x2="680" y2="134" style="stroke:var(--ink)" stroke-width="2"/><text x="680" y="156" text-anchor="middle" class="g">G</text>
+    <text x="555" y="200" text-anchor="middle" class="m">More recombinants = farther apart.</text>
+  </svg>
+  <figcaption><b>Figure 2.</b> Reading recombination frequencies. (a) A flawed map places the pair with the most recombinant gametes closest together. (b) The accurate map: the farther apart two genes are, the more often a crossover falls between them, so the recombinant proportion is used as a measure of distance (§12.3, “Linked Genes Violate the Law of Independent Assortment”). Spacing is schematic.</figcaption>
+</figure>
+<h2>Confusing Levels of Organization</h2>
+<p class="src">Pattern source: Wilensky &amp; Resnick (1999). Confusing levels, such as the cell and the population, underlies many misunderstandings.</p>
+<div class="scroll"><table class="stack">
+  <thead><tr><th>Misconception</th><th class="bad">Flawed in §12.3</th><th class="good">Accurate in §12.3</th></tr></thead>
+  <tbody>
+    <tr><td><b>Population vs individual</b><span>Ratios across many offspring read as a property of each family.</span></td><td><span class="kind">Chart · item 14</span>A <i>TtIi</i> × <i>TtIi</i> cross that does not give exactly 9 : 3 : 3 : 1 disproves independent assortment.</td><td>Counts of 2,706 : 930 : 888 : 300 fit 9 : 3 : 3 : 1 closely; exact matches are not expected.</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Errors with Chance and Quantity</h2>
+<p class="src">Pattern source: Tversky &amp; Kahneman (1974) on intuitive reasoning about chance.</p>
+<div class="scroll"><table class="stack">
+  <thead><tr><th>Misconception</th><th class="bad">Flawed in §12.3</th><th class="good">Accurate in §12.3</th></tr></thead>
+  <tbody>
+    <tr><td><b>Presence taken as proportion</b><span>Independence judged by whether every combination appears.</span></td><td><span class="kind">Chart · item 19</span>All four gamete types appear, so the genes assort independently.</td><td>Independence needs equal shares; 45 : 5 : 5 : 45 shows linkage with some recombination.</td></tr>
+    <tr><td><b>Sum and product rules confused</b><span>Probabilities added where they should be multiplied, or the reverse.</span></td><td><span class="kind">Explanation · item 13</span>The chance of a dominant phenotype at one locus is 1/4, the homozygous dominant share.</td><td>1/4 + 1/2 = 3/4 (sum rule); across four genes, (3/4)<sup>4</sup> = 81/256 (product rule).</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Misreading Models and Diagrams</h2>
+<p class="src">Pattern source: Ainsworth (2006). Each representation has conventions that learners must master.</p>
+<div class="scroll"><table class="stack">
+  <thead><tr><th>Misconception</th><th class="bad">Flawed in §12.3</th><th class="good">Accurate in §12.3</th></tr></thead>
+  <tbody>
+    <tr><td><b>Convention misread</b><span>Punnett-square axes list genes instead of gametes.</span><small>Reported: Stewart (1982)</small></td><td><span class="kind">Punnett square · items 6, 7</span>A <i>YyRr</i> parent makes <i>Yy</i> and <i>Rr</i> gametes, so a 2 × 2 square is enough (Figure 3a).</td><td>Each gamete carries one allele of each gene: <i>YR</i>, <i>Yr</i>, <i>yR</i>, <i>yr</i> (Figure 3b).</td></tr>
+  </tbody>
+</table></div>
+<figure>
+  <svg viewBox="0 0 720 250" role="img" aria-label="Punnett square axes for YyRr by YyRr: (a) a 2 by 2 square with Yy and Rr as gametes; (b) a 4 by 4 square with YR, Yr, yR and yr">
+    <text x="10" y="22" class="bad">(a) Flawed item</text><text x="125.0" y="60" text-anchor="middle" class="g">Yy</text><text x="80" y="110.0" text-anchor="end" class="g">Yy</text><text x="195.0" y="60" text-anchor="middle" class="g">Rr</text><text x="80" y="180.0" text-anchor="end" class="g">Rr</text><rect x="90" y="70" width="70" height="70" class="frame"/><rect x="160" y="70" width="70" height="70" class="frame"/><rect x="90" y="140" width="70" height="70" class="frame"/><rect x="160" y="140" width="70" height="70" class="frame"/>
+    <text x="175" y="236" text-anchor="middle" class="m">"Each gamete carries one gene's two alleles."</text>
+    <text x="390" y="22" class="good">(b) Accurate item</text><text x="488.75" y="60" text-anchor="middle" class="g">YR</text><text x="460" y="93.75" text-anchor="end" class="g">YR</text><text x="526.25" y="60" text-anchor="middle" class="g">Yr</text><text x="460" y="131.25" text-anchor="end" class="g">Yr</text><text x="563.75" y="60" text-anchor="middle" class="g">yR</text><text x="460" y="168.75" text-anchor="end" class="g">yR</text><text x="601.25" y="60" text-anchor="middle" class="g">yr</text><text x="460" y="206.25" text-anchor="end" class="g">yr</text><rect x="470.0" y="70.0" width="37.5" height="37.5" class="frame"/><rect x="507.5" y="70.0" width="37.5" height="37.5" class="frame"/><rect x="545.0" y="70.0" width="37.5" height="37.5" class="frame"/><rect x="582.5" y="70.0" width="37.5" height="37.5" class="frame"/><rect x="470.0" y="107.5" width="37.5" height="37.5" class="frame"/><rect x="507.5" y="107.5" width="37.5" height="37.5" class="frame"/><rect x="545.0" y="107.5" width="37.5" height="37.5" class="frame"/><rect x="582.5" y="107.5" width="37.5" height="37.5" class="frame"/><rect x="470.0" y="145.0" width="37.5" height="37.5" class="frame"/><rect x="507.5" y="145.0" width="37.5" height="37.5" class="frame"/><rect x="545.0" y="145.0" width="37.5" height="37.5" class="frame"/><rect x="582.5" y="145.0" width="37.5" height="37.5" class="frame"/><rect x="470.0" y="182.5" width="37.5" height="37.5" class="frame"/><rect x="507.5" y="182.5" width="37.5" height="37.5" class="frame"/><rect x="545.0" y="182.5" width="37.5" height="37.5" class="frame"/><rect x="582.5" y="182.5" width="37.5" height="37.5" class="frame"/>
+    <text x="555" y="236" text-anchor="middle" class="m">One allele of each gene per gamete: 16 boxes.</text>
+  </svg>
+  <figcaption><b>Figure 3.</b> Setting up a dihybrid cross. (a) A flawed square puts both alleles of one gene into a gamete and leaves the other gene out. (b) The accurate square: segregation gives each gamete one seed-color and one seed-shape allele, and independent assortment makes the four kinds equally likely (§12.3, Figure 12.16).</figcaption>
+</figure>
+<h2>Persistent Intuitive Theories</h2>
+<p class="src">Pattern source: Vosniadou &amp; Brewer (1992). Prior theories persist and merge with what is taught.</p>
+<div class="scroll"><table class="stack">
+  <thead><tr><th>Misconception</th><th class="bad">Flawed in §12.3</th><th class="good">Accurate in §12.3</th></tr></thead>
+  <tbody>
+    <tr><td><b>Prior theory merged with instruction</b><span>Blending: a hidden trait is assumed diluted or lost.</span></td><td><span class="kind">Explanation · items 1, 24</span>A masked (hypostatic) allele is dropped from the gametes and not passed on.</td><td>Masked alleles are transmitted normally: an albino <i>AAcc</i> mouse × black <i>aaCC</i> gives all agouti young.</td></tr>
+    <tr><td><b>Prior theory merged with instruction</b><span>Chromosomes from one parent pictured as travelling together.</span></td><td><span class="kind">Diagram · items 8, 9</span>A <i>YyRr</i> plant makes only <i>YR</i> and <i>yr</i> gametes, like its parents (Figure 4a).</td><td>Each pair orients independently, so all four gametes form equally often (Figure 4b).</td></tr>
+  </tbody>
+</table></div>
+<figure>
+  <svg viewBox="0 0 720 260" role="img" aria-label="Metaphase I: (a) chromosomes from each parent drawn on one side only, giving YR and yr; (b) two equally likely orientations giving YR, yr, Yr and yR">
+    <text x="10" y="22" class="bad">(a) Flawed item</text>
+    <line x1="175" y1="40" x2="175" y2="196" class="mem"/><rect x="138" y="44" width="10" height="80" rx="5" class="mat"/><rect x="150" y="44" width="10" height="80" rx="5" class="mat"/><rect x="138" y="73.0" width="22" height="6" class="bd"/><text x="131" y="81.0" text-anchor="end" class="g">Y</text><rect x="190" y="44" width="10" height="80" rx="5" class="pat"/><rect x="202" y="44" width="10" height="80" rx="5" class="pat"/><rect x="190" y="73.0" width="22" height="6" class="bd"/><text x="219" y="81.0" text-anchor="start" class="g">y</text><rect x="138" y="136" width="10" height="54" rx="5" class="mat"/><rect x="150" y="136" width="10" height="54" rx="5" class="mat"/><rect x="138" y="154.6" width="22" height="6" class="bd"/><text x="131" y="162.6" text-anchor="end" class="g">R</text><rect x="190" y="136" width="10" height="54" rx="5" class="pat"/><rect x="202" y="136" width="10" height="54" rx="5" class="pat"/><rect x="190" y="154.6" width="22" height="6" class="bd"/><text x="219" y="162.6" text-anchor="start" class="g">r</text>
+    <text x="175" y="222" text-anchor="middle" class="g">YR   and   yr   only</text>
+    <text x="175" y="246" text-anchor="middle" class="m">"Chromosomes from one parent stay together."</text>
+    <text x="380" y="22" class="good">(b) Accurate item</text>
+    <line x1="467" y1="40" x2="467" y2="196" class="mem"/><rect x="430" y="44" width="10" height="80" rx="5" class="mat"/><rect x="442" y="44" width="10" height="80" rx="5" class="mat"/><rect x="430" y="73.0" width="22" height="6" class="bd"/><text x="423" y="81.0" text-anchor="end" class="g">Y</text><rect x="482" y="44" width="10" height="80" rx="5" class="pat"/><rect x="494" y="44" width="10" height="80" rx="5" class="pat"/><rect x="482" y="73.0" width="22" height="6" class="bd"/><text x="511" y="81.0" text-anchor="start" class="g">y</text><rect x="430" y="136" width="10" height="54" rx="5" class="mat"/><rect x="442" y="136" width="10" height="54" rx="5" class="mat"/><rect x="430" y="154.6" width="22" height="6" class="bd"/><text x="423" y="162.6" text-anchor="end" class="g">R</text><rect x="482" y="136" width="10" height="54" rx="5" class="pat"/><rect x="494" y="136" width="10" height="54" rx="5" class="pat"/><rect x="482" y="154.6" width="22" height="6" class="bd"/><text x="511" y="162.6" text-anchor="start" class="g">r</text><line x1="627" y1="40" x2="627" y2="196" class="mem"/><rect x="590" y="44" width="10" height="80" rx="5" class="mat"/><rect x="602" y="44" width="10" height="80" rx="5" class="mat"/><rect x="590" y="73.0" width="22" height="6" class="bd"/><text x="583" y="81.0" text-anchor="end" class="g">Y</text><rect x="642" y="44" width="10" height="80" rx="5" class="pat"/><rect x="654" y="44" width="10" height="80" rx="5" class="pat"/><rect x="642" y="73.0" width="22" height="6" class="bd"/><text x="671" y="81.0" text-anchor="start" class="g">y</text><rect x="590" y="136" width="10" height="54" rx="5" class="pat"/><rect x="602" y="136" width="10" height="54" rx="5" class="pat"/><rect x="590" y="154.6" width="22" height="6" class="bd"/><text x="583" y="162.6" text-anchor="end" class="g">r</text><rect x="642" y="136" width="10" height="54" rx="5" class="mat"/><rect x="654" y="136" width="10" height="54" rx="5" class="mat"/><rect x="642" y="154.6" width="22" height="6" class="bd"/><text x="671" y="162.6" text-anchor="start" class="g">R</text>
+    <text x="467" y="222" text-anchor="middle" class="g">YR + yr</text><text x="627" y="222" text-anchor="middle" class="g">Yr + yR</text>
+    <text x="547" y="246" text-anchor="middle" class="m">Two equally likely orientations: four gametes, 1/4 each.</text>
+  </svg>
+  <figcaption><b>Figure 4.</b> Independent assortment at metaphase I. Purple chromosomes came from a YYRR parent, green from a yyrr parent. (a) A flawed figure lines up every chromosome from one parent on the same side, so only the parental combinations form. (b) The accurate figure: each homologous pair orients at random and independently, so Yr and yR gametes are as common as YR and yr. §12.3 gives this random orientation as the physical basis of independent assortment.</figcaption>
+</figure>
+<h2>Choosing a Misconception to Test</h2>
+<ul class="checks">
+  <li><b>Plausible:</b> a student with partial understanding could believe it. Rows marked <i>reported</i> are documented in students.</li>
+  <li><b>About a principle, not a fact:</b> it can be caught by reasoning, not memory.</li>
+  <li><b>Unambiguous:</b> an expert would call it wrong without qualification.</li>
+  <li><b>Distinct:</b> it is not another misconception in different words.</li>
+</ul>
+
+<footer>
+  <p>Examples follow OpenStax, <i>Biology 2e</i>, §12.3 Laws of Inheritance (CC BY 4.0).</p>
+  <p>Studies of genetics misconceptions:</p>
+  <ul>
+    <li>Stewart, J. (1982). Difficulties experienced by high school students when learning basic Mendelian genetics. <i>The American Biology Teacher</i>, 44(2), 80–84.</li>
+    <li>Kindfield, A. C. H. (1991). Confusing chromosome number and structure: a common student error. <i>Journal of Biological Education</i>, 25(3), 193–200.</li>
+    <li>Allchin, D. (2000). Mending Mendelism. <i>The American Biology Teacher</i>, 62(9), 632–639.</li>
+    <li>Smith, M. K., &amp; Knight, J. K. (2012). Using the Genetics Concept Assessment to document persistent conceptual difficulties in undergraduate genetics courses. <i>Genetics</i>, 191(1), 21–32.</li>
+  </ul>
+  <p>Pattern sources are listed on the <a href="how-understanding-goes-wrong.html">patterns page</a>. The item bank is at <a href="critical-lens-12-3.html">critical-lens-12-3.html</a>.</p>
+</footer>
+</div>
+<script>
+{for(const t of document.querySelectorAll('table.stack')){const h=[...t.rows[0].cells].map(c=>c.textContent.trim());for(const r of [...t.rows].slice(1)){[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||'')}}}
+</script>
+</body>
+</html>

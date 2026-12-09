@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Critical Lens — AI Critique Workbench</title>
+<style>body{font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:760px;margin:48px auto;padding:0 20px;color:#18212B;background:#F3F5F2}h1{font-family:Georgia,serif;margin-bottom:4px}a{color:#5A3EA6}li{margin:10px 0}.m{color:#5D6973}</style></head>
+<body>
+<h1>Critical Lens</h1>
+<p class="m">AI Critique Workbench · Team Critical Lens · ELEC631, Rice University</p>
+<p>Students review an AI tutor's explanation or figure that is either accurate or contains one deliberate conceptual error, mark it, judge it, justify it with Claim–Evidence–Reasoning, and revise after textbook-grounded feedback.</p>
+<h2>Item banks</h2>
+<ul>
+<li><a href="critical-lens-12-2.html">§12.2 Characteristics and Traits</a> — 78 items (30 accurate, 48 flawed), the reference bank</li>
+<li><a href="critical-lens-5-2.html">§5.2 Passive Transport</a> — 25 items (10 accurate, 15 flawed)</li>
+<li><a href="critical-lens-12-3.html">§12.3 Laws of Inheritance</a> — 25 items (12 accurate, 13 flawed), built by an AI agent from the generator playbook alone</li>
+</ul>
+<h2>How the misconceptions were chosen</h2>
+<ul>
+<li><a href="how-understanding-goes-wrong.html">Patterns of Student Misconception</a> — nine research-based families, with §12.2 examples</li>
+<li><a href="passive-transport-misconceptions.html">Passive transport misconception map</a> — the families applied to §5.2</li>
+<li><a href="laws-of-inheritance-misconceptions.html">Laws of inheritance misconception map</a> — the families applied to §12.3</li>
+</ul>
+<h2>Make a bank for your own chapter</h2>
+<p>Follow the playbook in <code>generator/GENERATE.md</code> (written so an AI agent can run it end to end), then check the result with <code>python3 tools/validate.py</code>. See the README.</p>
+<p class="m">Add <code>?validate=1</code> to a bank's URL to run the item validator. Content based on <a href="https://openstax.org/details/books/biology-2e">OpenStax Biology 2e</a> (CC BY 4.0).</p>
+</body></html>
