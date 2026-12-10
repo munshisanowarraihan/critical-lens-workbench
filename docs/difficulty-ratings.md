@@ -29,3 +29,5 @@ written reasons with the first rater's.
 **What these levels are.** They are informed starting estimates, not measurements. Few items came
 out easy (levels 1–2), so the banks would benefit from more easy items. After a class has used a
 bank, `tools/calibrate.py` can replace the levels with difficulties measured from real answers.
+
+**Reference.** Landis, J. R., & Koch, G. G. (1977). The measurement of observer agreement for categorical data. *Biometrics, 33*(1), 159–174.

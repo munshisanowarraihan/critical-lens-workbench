@@ -272,7 +272,7 @@ details.transfer .a{margin:0;color:var(--ink-2);font-size:14px;border-top:1px da
           <li>Errors are plausible: each matches a documented student misconception (blending, dominance as frequency, gambler’s fallacy, ignoring hemizygosity, applying 3:1 everywhere).</li>
           <li>Every item is checked against §12.2 text, and its feedback cites the subsection that settles it.</li>
           <li>Scoring separates error detection, correct acceptance and localization, matching the proposal’s three outcome measures.</li>
-          <li>Each item names related items and a transfer probe, so the same misconception can be retested in a different form. Each item has a difficulty level from 1 to 5, set with a written rubric by two independent raters; adaptive practice uses it to pick items at the student’s level.</li>
+          <li>Each item names related items and a transfer probe, so the same misconception can be retested in a different form. Each item has a difficulty level from 1 to 5, set with the written rubric in the playbook (generator/GENERATE.md); adaptive practice uses it to pick items at the student’s level.</li>
         </ul>
       </div>
     </div>
@@ -551,7 +551,7 @@ correct:`Cross the violet plant with a homozygous recessive white plant (vv). If
 evidence:`“The Test Cross Distinguishes the Dominant Phenotype” specifies that the dominant-expressing organism is crossed with an organism that is homozygous recessive for the same characteristic.`,
 principle:`Only a recessive partner lets the unknown parent’s recessive allele, if present, be seen.`,
 keys:[`Identifies VV as the wrong partner, not just “a mistake in the cross.”`,`Explains that V from the partner masks the unknown’s alleles.`,`Names vv as the correct partner and gives both outcomes.`],
-transfer:{q:`Why doesn’t a cross with a Vv partner work as cleanly as one with vv?`,a:`A Vv partner can contribute V, which masks the unknown’s alleles in half the offspring. White offspring would appear even if the unknown were Vv × Vv (1/4) and none would appear if it were VV, so the result is harder to read and needs more offspring. Only vv shows the unknown’s gametes directly.`}},
+transfer:{q:`Why doesn’t a cross with a Vv partner work as cleanly as one with vv?`,a:`A Vv partner can contribute V, which masks the unknown’s alleles in half the offspring. If the unknown is Vv, only 1/4 of the offspring are white instead of 1/2, and if it is VV none are, so white offspring are rarer and more offspring are needed to tell the two apart. Only vv shows the unknown’s gametes directly.`}},
 related:[7,9,28,39]},
 
 /* 9 */{id:9,title:'Three round offspring',lo:3,fmt:'Chart',diff:4,verdict:'flawed',fam:'Ratios treated as guarantees',
@@ -868,7 +868,7 @@ fb:{summary:`Accurate. A father passes his X to every daughter and his Y to ever
 evidence:`“X-Linked Traits” and Figure 12.12 give this cross: white-eyed female × red-eyed male gives heterozygous red-eyed daughters and white-eyed sons, while the reciprocal cross gives all red-eyed F1. The section notes that reciprocal crosses differ and that males are hemizygous.`,
 principle:`Track the X: sons get their only X from their mother.`,
 keys:[`Explains that sons get their X from their mother.`,`Uses hemizygosity to explain why sons show the white allele.`,`Defends the claim that reciprocal crosses differ.`],
-transfer:{q:`What is the result of the reciprocal cross: an XWXW female with an XwY male?`,a:`All offspring are red-eyed: daughters XWXw (carriers) and sons XWY.`}},
+transfer:{q:`A woman with normal colour vision whose father was colour-blind has a son with a man who has normal colour vision. What is the chance that the son is colour-blind?`,a:`1/2. She must have received her father’s Xb, so she is a carrier, and her son gets one of her two X chromosomes at random.`}},
 related:[22,23,24,30,53,59,66,67]},
 
 /* 22 */{id:22,title:'Carrier female × white-eyed male',lo:4,fmt:'Punnett + chart',diff:4,verdict:'flawed',fam:'Hemizygous and haploid expression',
@@ -1071,7 +1071,7 @@ related:[21,23,59]},
 /* 31 — adapted from tbontb599 item 25 (made accurate) */{id:31,title:'A lethal allele that is passed on',lo:4,fmt:'Text',diff:4,verdict:'accurate',fam:'Dominance read as frequency or strength',
 prompt:'If a dominant allele is lethal, how can it still be passed from parent to child?',
 claims:[
-['a',`An individual with even one copy of a dominant lethal allele is affected, so there are no unaffected carriers.`],
+['a',`An individual with even one copy of a dominant lethal allele is eventually affected, so there are no lifelong unaffected carriers.`],
 ['b',`A dominant lethal allele that kills before reproduction is not passed on, so such alleles are very rare.`],
 ['c',`Huntington’s disease is caused by a dominant lethal allele, but symptoms often do not begin until about age 40, after many people have had children.`],
 ['d',`A heterozygous parent passes the allele to each child with probability 1/2.`]],
@@ -1603,7 +1603,7 @@ fb:{summary:`Accurate. Sentence 3 tempts rejection because “1/2” is the fami
 evidence:`“Human Sex-linked Disorders” and Figure 12.13 state that the sons of a carrier mother and unaffected father each have a 50% chance of being affected, while daughters are unaffected but have a 50% chance of being carriers. “X-Linked Traits” explains that males get their single X from their mother and names red-green color blindness among X-linked recessive conditions.`,
 principle:`A son’s X comes from his mother; state whether a risk is among sons or among all children.`,
 keys:[`Defends 1/4 as P(son) × P(son receives Xb) = 1/2 × 1/2, and 1/2 as the risk among sons only.`,`Explains that earlier children don’t change the next son’s chance.`,`Notes that daughters get XB from their father, so they are unaffected and 1/2 are carriers.`],
-transfer:{q:`A couple has three children; a sibling of the mother tells them that each child has a 1/2 chance of hemophilia because the mother is a carrier. What correction would you make?`,a:`The 1/2 applies only to sons. Daughters of an unaffected father get his normal X and are not affected, so for a child of unknown sex the chance of hemophilia is 1/4.`}},
+transfer:{q:`A carrier mother and an unaffected father are expecting a child. The mother’s sibling says the child has a 1/2 chance of hemophilia. What correction would you make?`,a:`The 1/2 applies only to sons. Daughters of an unaffected father get his normal X and are not affected, so for a child of unknown sex the chance of hemophilia is 1/4.`}},
 related:[23,54,21]},
 
 /* 54 — elevated from tbontb599 #23 */{id:54,title:'What a hemophilia carrier shows',lo:4,fmt:'Text',diff:4,verdict:'flawed',fam:'Recessive allele persists unseen',
@@ -1837,7 +1837,7 @@ fig:()=>{
 claims:[
 ['a',`For ${g('Vv')} × ${g('Vv')}, the expected proportions are 3/4 violet and 1/4 white, that is 75% and 25%.`],
 ['b',`A 5 : 3 split is an ordinary result for only 8 offspring: with so few plants, one or two seedlings either way move the percentages a long way.`],
-['c',`The class’s pooled 304 violet : 96 white sits close to 75 : 25, because chance deviations tend to balance out over many independent fertilizations.`],
+['c',`The class’s pooled 304 violet : 96 white sits close to 75 : 25: with hundreds of offspring, a few extra of either colour shift the percentages very little.`],
 ['d',`So your result is not evidence against the 3 : 1 prediction. Ratios near 3 : 1 are what Mendel reported because he scored large numbers of offspring.`]],
 errors:[],
 fb:{summary:`Accurate. A 5 : 3 count looks like a contradiction only if 3 : 1 is read as a count every small sample should hit. It is a probability per offspring, and small samples scatter widely around it.`,
@@ -2270,7 +2270,7 @@ const CLA = (function () {
 
   /* Sample the next item. candidates: [{id, b}]. Returns {id, b, p, weights}.
      opts.target: desired success probability (default 0.7); opts.spread: width of the
-     difficulty window in logit-like units (default 0.6); opts.rng: () => [0,1). */
+     difficulty window in ability units (default 0.6); opts.rng: () => [0,1). */
   function pickNext(candidates, theta, opts) {
     if (!candidates.length) return null;
     const o = Object.assign({ target: 0.7, spread: 0.6, rng: Math.random }, opts || {});
@@ -2304,7 +2304,8 @@ function exportCSV(){
 function grade(it){
   const s=st(it.id); if(!s.submitted) return null;
   const vOk=s.verdict===it.verdict;
-  const loc=it.verdict==='flawed'?s.marks.some(m=>it.errors.includes(m)):null;
+  /* located = marked the error, with at most one other mark (marking everything doesn't count) */
+  const loc=it.verdict==='flawed'?(s.marks.some(m=>it.errors.includes(m))&&s.marks.filter(m=>!it.errors.includes(m)).length<=1):null;
   let cls;
   if(it.verdict==='flawed') cls=!vOk?'miss':(loc?'ok':'part');
   else cls=vOk?'ok':'miss';
@@ -2382,6 +2383,7 @@ function feedback(it,gr,key){
   else if(it.verdict==='flawed'){
     if(!gr.vOk) bar=`<div class="verdictbar bad">${vt}<b>You accepted a response that contains an error.</b></div>`;
     else if(gr.loc) bar=`<div class="verdictbar good">${vt}<b>Caught it, and in the right place.</b></div>`;
+    else if(s.marks.some(m=>it.errors.includes(m))) bar=`<div class="verdictbar part">${vt}<b>Right verdict, but you marked too much.</b><span class="why">Your marks include the error, but also ${s.marks.filter(m=>!it.errors.includes(m)).length} other places. Pin it down to the sentence or region that is wrong.</span></div>`;
     else bar=`<div class="verdictbar part">${vt}<b>Right verdict, but the error is elsewhere.</b><span class="why">You marked ${s.marks.map(m=>partName(it,m)).join(', ')}.</span></div>`;
   }else{
     bar=gr.vOk?`<div class="verdictbar good">${vt}<b>Correct: this response is accurate.</b></div>`:`<div class="verdictbar bad">${vt}<b>False alarm: this response is accurate.</b>${s.marks.length?`<span class="why">You marked ${s.marks.map(m=>partName(it,m)).join(', ')}.</span>`:''}</div>`;
@@ -2477,7 +2479,7 @@ document.addEventListener('click',e=>{
   if(e.target.id==='adaptBtn'){const nx=adaptivePick(null);if(nx)go(nx.id);return;}
   if(e.target.id==='exportBtn'){exportCSV();return;}
   if(e.target.id==='modeChk'){store.mode=e.target.checked?'adaptive':'order';save();renderAll();return;}
-  if(e.target.id==='keyBtn'){store.key=!store.key;save();renderAll();return;}
+  if(e.target.id==='keyBtn'){if(!store.key&&typeof confirm==='function'&&!confirm('The answer key shows every verdict and error. It is meant for instructors. Show it?'))return;store.key=!store.key;save();renderAll();return;}
   if(e.target.id==='resetBtn'){const b=e.target;
     if(b.classList.contains('arm')){store.items={};save();b.classList.remove('arm');b.textContent='Clear my answers';renderAll();}
     else{b.classList.add('arm');b.textContent='Click again to clear all';setTimeout(()=>{b.classList.remove('arm');b.textContent='Clear my answers';},4000);}

@@ -273,7 +273,7 @@ details.transfer .a{margin:0;color:var(--ink-2);font-size:14px;border-top:1px da
           <li>Errors are plausible: each matches a documented student misconception (dominance read as transmission strength, homologs confused with sister chromatids, parental chromosome sets kept together, recombination read backwards, epistasis taken as dominance or as linkage).</li>
           <li>Every item is checked against §12.3 text, and its feedback cites the subsection that settles it.</li>
           <li>Scoring separates error detection, correct acceptance and localization, matching the proposal’s three outcome measures.</li>
-          <li>Each item names related items and a transfer probe, so the same misconception can be retested in a different form. Each item has a difficulty level from 1 to 5, set with a written rubric by two independent raters; adaptive practice uses it to pick items at the student’s level.</li>
+          <li>Each item names related items and a transfer probe, so the same misconception can be retested in a different form. Each item has a difficulty level from 1 to 5, set with the written rubric in the playbook (generator/GENERATE.md); adaptive practice uses it to pick items at the student’s level.</li>
         </ul>
       </div>
     </div>
@@ -493,7 +493,7 @@ claims:[
 parts:{f1:'the meiosis I arrow',f2:'the meiosis II arrows'},
 errors:['c'],
 fb:{summary:`Sentence 3 confuses homologs with sister chromatids. Sentence 2 already says the sister chromatids are identical (both Y or both y), so pulling them apart cannot separate Y from y. Y and y sit on different homologs, which part in meiosis I, as the figure shows.`,
-correct:`Y and y separate in meiosis I, when the homologous chromosomes move to opposite poles. Meiosis II separates identical sister chromatids, so it divides Y from Y and y from y.`,
+correct:`Y and y separate in meiosis I (unless a crossover has swapped them between chromatids), when the homologous chromosomes move to opposite poles. Meiosis II separates identical sister chromatids, so it divides Y from Y and y from y.`,
 evidence:`“Equal Segregation of Alleles” gives the physical basis of the law of segregation as the separation of homologous chromosomes, carrying different versions of each gene, in the first division of meiosis.`,
 principle:`Alleles of one gene sit on homologous chromosomes; segregation happens when homologs separate in meiosis I.`,
 keys:[`Identifies sentence 3 as the error.`,`Uses sentence 2: sister chromatids carry the same allele.`,`Places segregation at meiosis I (homologs separate).`],
@@ -847,7 +847,7 @@ claims:[
 parts:{},
 errors:['b'],
 fb:{summary:`Sentence 2 and the map read recombination frequency backwards. The farther apart two genes are, the more room there is for a crossover between them, so the highest recombinant percentage marks the most distant pair.`,
-correct:`More recombinants means farther apart. E (4%) is closest to D, F (12%) is farther, and G (30%) is farthest: the map should read D–E–F–G with G at the far end.`,
+correct:`More recombinants means farther apart. E (4%) is closest to D, F (12%) is farther, and G (30%) is farthest: so E lies closest to D and G farthest from it.`,
 evidence:`“Linked Genes Violate the Law of Independent Assortment” states that genes farther apart on a chromosome are more likely to be separated by crossover, behaving more like genes on separate chromosomes, and that the proportion of recombinant gametes is used as a measure of the distance between genes to build gene maps.`,
 principle:`Recombination frequency rises with the distance between genes.`,
 keys:[`Identifies sentence 2 and the map as the error.`,`Explains why distance increases crossover between two genes.`,`Gives the corrected order (E closest, G farthest).`],
@@ -879,10 +879,10 @@ fig:()=>{
   s+=`<rect x="480" y="70" width="14" height="10" ${F('chr-a')} class="obj"/>`+T(500,79,'AB: as in AABB parent','tm','start')+`<rect x="480" y="94" width="14" height="10" ${F('chr-b')} class="obj"/>`+T(500,103,'ab: as in aabb parent','tm','start')+`<rect x="480" y="118" width="14" height="10" ${F('hyb')} class="obj"/>`+T(500,127,'new combinations','tm','start');
   return SVG(640,276,s,'Bar chart: AB 45%, Ab 5%, aB 5%, ab 45%');},
 claims:[
-['a',`This plant received ${g('A')} and ${g('B')} on one chromosome from one parent, and ${g('a')} and ${g('b')} on the homolog from the other.`],
+['a',`This plant received ${g('A')} and ${g('B')} from one parent, and ${g('a')} and ${g('b')} from the other.`],
 ['b',`The chart shows that it makes all four kinds of gamete: ${g('AB')}, ${g('Ab')}, ${g('aB')} and ${g('ab')}.`],
 ['c',`Since every allele combination turns up, the two genes are assorting independently, as Mendel’s law of independent assortment describes.`],
-['d',`The ${g('Ab')} and ${g('aB')} gametes are recombinants, produced when a crossover between the two loci exchanges alleles between the homologs.`]],
+['d',`The ${g('Ab')} and ${g('aB')} gametes carry new combinations, found in neither parent.`]],
 parts:{},
 errors:['c'],
 fb:{summary:`Sentence 3 tests for independence by presence instead of proportion. Independent assortment predicts the four gametes in equal shares (25% each); here 90% are parental and only 10% recombinant, the signature of linked genes.`,
@@ -1018,7 +1018,7 @@ fb:{summary:`Accurate. The surprising all-agouti result is exactly what epistasi
 evidence:`“Epistasis” and Figure 12.20 state that agouti (A) is dominant to solid color, that the C gene is required for pigment and cc mice are albino regardless of A, and that AaCc × AaCc gives 9 agouti : 3 solid : 4 albino. “Equal Segregation of Alleles” covers why each homozygous parent makes one kind of gamete.`,
 principle:`Masked alleles are transmitted, so two non-agouti parents can produce agouti offspring.`,
 keys:[`Derives each parent’s single gamete type.`,`Explains why AaCc is agouti (C allows pigment, A sets the pattern).`,`Connects the F1 to the 9 : 3 : 4 F2.`],
-transfer:{q:`A green summer squash (wwyy) is crossed with a yellow one (wwYY). What fruit color do the offspring have, and could a later generation from them ever be white?`,a:`All wwYy, so all yellow. No descendant of this cross can be white, because neither parent carries a W allele to mask Y.`}},
+transfer:{q:`A green summer squash (wwyy) is crossed with a yellow one (wwYY). What fruit color do the offspring have, and could a later generation bred only from them ever be white?`,a:`All wwYy, so all yellow. No, as long as they are bred only among themselves: neither parent carries a W allele.`}},
 related:[24,20]}
 ];
 window.CL_BANK={ITEMS,LO};
@@ -1087,7 +1087,7 @@ const CLA = (function () {
 
   /* Sample the next item. candidates: [{id, b}]. Returns {id, b, p, weights}.
      opts.target: desired success probability (default 0.7); opts.spread: width of the
-     difficulty window in logit-like units (default 0.6); opts.rng: () => [0,1). */
+     difficulty window in ability units (default 0.6); opts.rng: () => [0,1). */
   function pickNext(candidates, theta, opts) {
     if (!candidates.length) return null;
     const o = Object.assign({ target: 0.7, spread: 0.6, rng: Math.random }, opts || {});
@@ -1121,7 +1121,8 @@ function exportCSV(){
 function grade(it){
   const s=st(it.id); if(!s.submitted) return null;
   const vOk=s.verdict===it.verdict;
-  const loc=it.verdict==='flawed'?s.marks.some(m=>it.errors.includes(m)):null;
+  /* located = marked the error, with at most one other mark (marking everything doesn't count) */
+  const loc=it.verdict==='flawed'?(s.marks.some(m=>it.errors.includes(m))&&s.marks.filter(m=>!it.errors.includes(m)).length<=1):null;
   let cls;
   if(it.verdict==='flawed') cls=!vOk?'miss':(loc?'ok':'part');
   else cls=vOk?'ok':'miss';
@@ -1199,6 +1200,7 @@ function feedback(it,gr,key){
   else if(it.verdict==='flawed'){
     if(!gr.vOk) bar=`<div class="verdictbar bad">${vt}<b>You accepted a response that contains an error.</b></div>`;
     else if(gr.loc) bar=`<div class="verdictbar good">${vt}<b>Caught it, and in the right place.</b></div>`;
+    else if(s.marks.some(m=>it.errors.includes(m))) bar=`<div class="verdictbar part">${vt}<b>Right verdict, but you marked too much.</b><span class="why">Your marks include the error, but also ${s.marks.filter(m=>!it.errors.includes(m)).length} other places. Pin it down to the sentence or region that is wrong.</span></div>`;
     else bar=`<div class="verdictbar part">${vt}<b>Right verdict, but the error is elsewhere.</b><span class="why">You marked ${s.marks.map(m=>partName(it,m)).join(', ')}.</span></div>`;
   }else{
     bar=gr.vOk?`<div class="verdictbar good">${vt}<b>Correct: this response is accurate.</b></div>`:`<div class="verdictbar bad">${vt}<b>False alarm: this response is accurate.</b>${s.marks.length?`<span class="why">You marked ${s.marks.map(m=>partName(it,m)).join(', ')}.</span>`:''}</div>`;
@@ -1294,7 +1296,7 @@ document.addEventListener('click',e=>{
   if(e.target.id==='adaptBtn'){const nx=adaptivePick(null);if(nx)go(nx.id);return;}
   if(e.target.id==='exportBtn'){exportCSV();return;}
   if(e.target.id==='modeChk'){store.mode=e.target.checked?'adaptive':'order';save();renderAll();return;}
-  if(e.target.id==='keyBtn'){store.key=!store.key;save();renderAll();return;}
+  if(e.target.id==='keyBtn'){if(!store.key&&typeof confirm==='function'&&!confirm('The answer key shows every verdict and error. It is meant for instructors. Show it?'))return;store.key=!store.key;save();renderAll();return;}
   if(e.target.id==='resetBtn'){const b=e.target;
     if(b.classList.contains('arm')){store.items={};save();b.classList.remove('arm');b.textContent='Clear my answers';renderAll();}
     else{b.classList.add('arm');b.textContent='Click again to clear all';setTimeout(()=>{b.classList.remove('arm');b.textContent='Clear my answers';},4000);}

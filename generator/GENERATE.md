@@ -62,8 +62,8 @@ name a sub-type. Prefer misconceptions reported in the literature for that topic
 Full references are in `docs/research-basis.md`.
 
 **Misconception page (recommended).** Copy `web/passive-transport-misconceptions.html` and replace
-its content. Use one table per family. Each row needs the misconception, the flawed and accurate
-statements, and the item numbers that test it. Add 2–4 paired flawed/accurate figures, numbered in
+its content. Use one table per family. Each row needs the misconception and the flawed and accurate
+statements; adding the item numbers that test it helps reviewers. Add 2–4 paired flawed/accurate figures, numbered in
 order of appearance. Add a "Reported: Author (year)" tag only for a source you have verified. Mark
 any citation you couldn't check, and list it for human review.
 
@@ -101,7 +101,7 @@ error position · related`. Constraints (the validator checks the ones marked �
        principle:`One-line principle the student should be able to name.`,
        keys:[`What a full-credit justification includes`, `…`, `…`],
        transfer:{q:`A question on the same principle in a new context`, a:`Its answer`} },
-  related:[ids of sibling items] },
+  related:[ids of sibling items] },   // the first unanswered id is the follow-up after a miss
 ```
 
 **`fam` labels:** use `'Family · Sub-type'` from the taxonomy (the §12.3 bank does this). The older
@@ -141,7 +141,7 @@ item, to locate the error. Rate them for an undergraduate who has studied the se
 Total T = S + C + K, and the level is T + 1, capped at 5 (T = 0 → 1, …, T ≥ 4 → 5). Use the full
 range, so the adaptive picker has easy and hard items to choose from; aim for at least a few items
 at every level, including levels 1–2. If a second person can rate the items independently, average
-the two totals (the shipped banks were rated this way: `docs/difficulty-ratings.md`).
+the two totals; otherwise say in the bank's notes that one person rated them (the shipped banks were rated this way: `docs/difficulty-ratings.md`).
 
 ### Quality rules (reject the item if any fails)
 
@@ -161,7 +161,8 @@ the two totals (the shipped banks were rated this way: `docs/difficulty-ratings.
 
 ## 5. Build the page
 
-1. Copy a bank, e.g. `web/critical-lens-12-2.html` → `web/critical-lens-X-Y.html`. The UI code is
+1. Copy the bank closest to your subject (`critical-lens-5-2.html` for cell biology, diagrams of
+   particles and cells; `critical-lens-12-2.html` for genetics) → `web/critical-lens-X-Y.html`. The UI code is
    section-agnostic: it reads `SECTION`, `LO` and `ITEMS`, and counts on the page fill in automatically
    (`data-count` spans).
 2. Replace these:
@@ -170,9 +171,10 @@ the two totals (the shipped banks were rated this way: `docs/difficulty-ratings.
    - `SRC` (the textbook URL) and `SECTION` (e.g. `'§12.3'`);
    - `KEY` (a unique localStorage key, e.g. `'critlens-12-3-v1'`);
    - `LO` and `LOshort` (any number of LOs);
-   - the intro paragraph (and its link to the misconception page);
-   - the "design rules" card text (it names example misconceptions);
-   - the footer source link;
+   - the intro paragraph (its section name and its link to the misconception page);
+   - the "design rules" card text (it names example misconceptions and their sources);
+   - the footer source link and figure range (e.g. "Figures 5.7–5.15").
+   Edit these by hand: a global find-and-replace of the section number also changes your new items.
    - the `const ITEMS=[ … ];` block.
 3. Keep the line `window.CL_BANK={ITEMS,LO};` (and the line after it), the adaptive-engine block
    (`/*<adaptive-engine>*/ … /*</adaptive-engine>*/`, refreshed with `python3 tools/sync_engine.py`),
@@ -204,7 +206,12 @@ It **warns** on:
 - the accurate share outside 35–50 %;
 - fewer than 60 % of items with a figure;
 - fewer than 4 formats;
-- error-position clustering.
+- error-position clustering;
+- fewer than 4 difficulty levels.
+
+The bank-level rules (difficulty levels, error positions) only apply once a bank has 15 items or
+6 flawed items. Adaptive practice needs about 20 items or more to have room to adapt; with fewer,
+`tools/check.py` skips the adaptive simulation for that bank.
 
 Fix every error. Fix each warning or justify it.
 

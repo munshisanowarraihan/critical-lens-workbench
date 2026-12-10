@@ -23,6 +23,7 @@ import simulate_adaptive as S    # noqa: E402
 from validate import engine      # noqa: E402
 
 results = []
+skipped = []
 
 
 def check(name, ok, detail=""):
@@ -55,7 +56,7 @@ def main(quick):
         check("student workflow logic (DOM stub)", workflow.returncode == 0,
               workflow.stderr.strip()[:300] if workflow.returncode else "mark, submit, feedback, revision, key, save")
     else:
-        print("SKIP  student workflow logic (requires Node.js)")
+        print("SKIP  student workflow logic (requires Node.js)"); skipped.append(1)
 
     # 2. engine sync
     code, out = run([os.path.join("tools", "sync_engine.py"), "--check"])
@@ -124,6 +125,9 @@ if (lo < 300) f.push('weak student should mostly get the easiest item: ' + lo + 
         for b in rel:
             items = C.bank_items(os.path.join(ROOT, b))[0]
             n_items = min(20, len(items) // 2)  # leave room to adapt
+            if len(items) < 20:
+                print(f"SKIP  adaptive sessions on {b}: only {len(items)} items; adaptivity needs about 20 or more"); skipped.append(1)
+                continue
             res, _, _ = S.run(os.path.join(ROOT, b), n_items, 150)
             sm = {round(s["theta"]): s for s in res["summary"]}
             err = max(s["absErr"] for s in res["summary"])
@@ -139,7 +143,7 @@ if (lo < 300) f.push('weak student should mostly get the easiest item: ' + lo + 
             print("  " + n)
 
     failed = results.count(False)
-    print(f"\n{len(results) - failed}/{len(results)} checks passed")
+    print(f"\n{len(results) - failed}/{len(results)} checks passed" + (f", {len(skipped)} skipped" if skipped else ""))
     sys.exit(1 if failed else 0)
 
 

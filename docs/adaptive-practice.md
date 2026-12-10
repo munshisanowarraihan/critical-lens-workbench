@@ -14,7 +14,7 @@ Each student has an **ability** θ and each question has a **difficulty** b, on 
 
 &nbsp;&nbsp;&nbsp;&nbsp;**P(correct) = Φ(θ − b)**   (Φ = the standard normal curve)
 
-This is the Rasch model with a probit link (Rasch, 1960). Ability equal to difficulty gives 50 %;
+This is the one-parameter item response model of Rasch (1960), in its normal-ogive (probit) form, as in the teammate's prototype (Lord, 1980). Ability equal to difficulty gives 50 %;
 one unit above gives 84 %.
 
 A question counts as **correct** when the student gives the right verdict and, if it is flawed, also
@@ -53,21 +53,31 @@ Simulated students (whose answers follow the model) take 20 adaptive questions f
 python3 tools/simulate_adaptive.py web/critical-lens-12-2.html
 ```
 
-| Student ability | Error of final estimate | Difficulty, first → last questions |
-|---|---|---|
-| −1 (weaker) | 0.26 | −0.28 → −0.04 |
-| 0 (average) | 0.21 | −0.06 → +0.09 |
-| +1 | 0.24 | +0.20 → +0.51 |
-| +2 (stronger) | 0.31 | +0.36 → +0.84 |
+| Student ability | Error of final estimate | Success rate | Difficulty, first → last questions |
+|---|---|---|---|
+| −1 (weaker) | 0.26 | 24 % | −0.28 → −0.04 |
+| 0 (average) | 0.21 | 50 % | −0.06 → +0.09 |
+| +1 | 0.24 | 70 % | +0.20 → +0.51 |
+| +2 (stronger) | 0.31 | 88 % | +0.36 → +0.84 |
 
-The estimate lands within about a quarter of a unit of the true ability, and questions get harder
-for stronger students. Calibration was tested the same way (`python3 tools/calibrate.py
-web/critical-lens-12-2.html --simulate 200`): it recovers the true difficulties with correlation
-0.98.
+What this shows, honestly:
+- The ability estimate lands within about a quarter of a unit of the truth, and stronger students
+  are given harder questions.
+- The 70 % target is met for students around +1, not below. Weaker students get only about a
+  quarter right, and their questions don't get easier, because the bank has almost no easy
+  questions left to give them (only 6 of the 78 are at levels 1–2). On a test bank with 12
+  questions at every level, the same code does lower the difficulty for weaker students
+  (`python3 tools/check.py` runs both).
+- These are simulated students who answer exactly as the model predicts, so this checks that the
+  code does what the model says. It is not evidence about real students; that needs class data.
 
-**Limitation.** The banks have few easy questions (13 of 128 at levels 1–2), so weaker students
-can't yet be given questions as easy as the picker wants. Writing more easy questions fixes this;
-the method doesn't change.
+Calibration was tested the same way (`python3 tools/calibrate.py web/critical-lens-12-2.html
+--simulate 200`): it recovers the true difficulties with correlation 0.98.
+
+**Limitations.** The banks have few easy questions (13 of 128 at levels 1–2), so weaker students
+can't yet be given questions as easy as the picker wants; writing more easy questions fixes this
+without changing the method. The levels are rubric-based estimates until a class's answers are used
+to calibrate them.
 
 ## Code
 

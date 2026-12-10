@@ -13,8 +13,8 @@ advance, and must connect a visible detail to the principle that makes it right 
 | Justifications use Claim–Evidence–Reasoning | **CER** structures scientific explanation and gives a rubric for feedback (McNeill & Krajcik, 2008). |
 | ~40 % of items are fully accurate and must be defended | Measures **correct acceptance** as well as error detection, and prevents reflexive rejection. |
 | Missed misconceptions return in another format | Tests **transfer**, not recall of one picture. |
-| Next items are chosen for the student's level, estimated with a probit Rasch model | Practice stays at a productive difficulty: hard enough to stretch, easy enough to succeed (Rasch, 1960; Wilson et al., 2019). See `adaptive-practice.md`. |
-| Every claim is checked against the textbook; unverifiable items are withheld | **Scientific accuracy** is the safeguard for AI-generated learning material. |
+| Next items are chosen for the student's level, estimated with a one-parameter item response model | Practice stays at a productive difficulty: hard enough to stretch, easy enough to succeed (Rasch, 1960; Wilson et al., 2019). See `adaptive-practice.md`. |
+| Every claim is meant to be supported by the section, and derived or unverified facts are listed for human review | **Scientific accuracy** is the safeguard for AI-generated learning material. |
 
 ## Where the errors come from: nine misconception families
 

@@ -237,7 +237,7 @@ details.transfer .a{margin:0;color:var(--ink-2);font-size:14px;border-top:1px da
     <div>
       <div class="eyebrow">AI Critique Workbench · <span data-count="items"></span>-item bank</div>
       <h1>Review the tutor’s explanation. Accept it, or catch the error.</h1>
-      <p>Each item is a tutor-generated explanation, diagram, chart or table on OpenStax Biology 2e §5.2 Passive Transport. Every item was generated from a pattern in <a href="how-understanding-goes-wrong.html" target="_blank" rel="noopener">Patterns of Student Misconception</a>, the same framework used for §12.2. Some are accurate and some contain one deliberate conceptual error. You aren’t told which. Accurate material needs a defense too.</p>
+      <p>Each item is a tutor-generated explanation, diagram, chart or table on OpenStax Biology 2e §5.2 Passive Transport. Every item was generated from the <a href="passive-transport-misconceptions.html" target="_blank" rel="noopener">Passive Transport misconception map</a>, built on the same <a href="how-understanding-goes-wrong.html" target="_blank" rel="noopener">patterns of student misconception</a> used for §12.2. Some are accurate and some contain one deliberate conceptual error. You aren’t told which. Accurate material needs a defense too.</p>
     </div>
     <ol class="steps">
       <li><span><b>Mark.</b> Click any sentence or part of a figure you doubt. Click again to unmark.</span></li>
@@ -277,7 +277,7 @@ details.transfer .a{margin:0;color:var(--ink-2);font-size:14px;border-top:1px da
           <li>Every item is generated from one pattern on the shared Patterns of Student Misconception page and labelled with it. Six of the misconceptions are documented in studies of diffusion and osmosis (Meir et al., 2005; Garvin-Doxas &amp; Klymkowsky, 2008; Odom, 1995).</li>
           <li>Every item is checked against §5.2 text, and its feedback cites the subsection that settles it.</li>
           <li>Scoring separates error detection, correct acceptance and localization, matching the proposal’s three outcome measures.</li>
-          <li>Each item names related items and a transfer probe, so the same misconception can be retested in a different form. Each item has a difficulty level from 1 to 5, set with a written rubric by two independent raters; adaptive practice uses it to pick items at the student’s level.</li>
+          <li>Each item names related items and a transfer probe, so the same misconception can be retested in a different form. Each item has a difficulty level from 1 to 5, set with the written rubric in the playbook (generator/GENERATE.md); adaptive practice uses it to pick items at the student’s level.</li>
         </ul>
       </div>
     </div>
@@ -932,10 +932,10 @@ claims:[
 ['a',`Beaker A is cloudy with suspended cells; beaker B is clear.`],
 ['b',`Beaker A has the higher osmolarity, since it is visibly far more concentrated, as labelled.`],
 ['c',`Osmolarity affects which way water moves across a cell membrane.`],
-['d',`A red blood cell placed in the beaker with the higher osmolarity will lose water.`]],
+['d',`A red blood cell placed in a solution with a higher osmolarity than its cytoplasm will lose water.`]],
 errors:['b'],
 fb:{summary:`Cloudiness is a visual property, not a measure of osmolarity. Osmolarity counts particles; a few large cells count for little against many small dissolved molecules.`,
-correct:`Beaker B, with many dissolved molecules, can have the higher osmolarity, even though it looks clear. A red blood cell would lose water in B.`,
+correct:`Beaker B, with many dissolved molecules, can have the higher osmolarity, even though it looks clear.`,
 evidence:`“Tonicity” states that osmolarity measures the number of particles in a solution, so a solution cloudy with cells may have a lower osmolarity than a clear one with more dissolved molecules.`,
 principle:`Judge osmolarity by particle count, not appearance.`,
 keys:[`Identifies the label on A and sentence 2 as the error.`,`Explains that osmolarity counts particles.`],
@@ -1009,7 +1009,7 @@ const CLA = (function () {
 
   /* Sample the next item. candidates: [{id, b}]. Returns {id, b, p, weights}.
      opts.target: desired success probability (default 0.7); opts.spread: width of the
-     difficulty window in logit-like units (default 0.6); opts.rng: () => [0,1). */
+     difficulty window in ability units (default 0.6); opts.rng: () => [0,1). */
   function pickNext(candidates, theta, opts) {
     if (!candidates.length) return null;
     const o = Object.assign({ target: 0.7, spread: 0.6, rng: Math.random }, opts || {});
@@ -1043,7 +1043,8 @@ function exportCSV(){
 function grade(it){
   const s=st(it.id); if(!s.submitted) return null;
   const vOk=s.verdict===it.verdict;
-  const loc=it.verdict==='flawed'?s.marks.some(m=>it.errors.includes(m)):null;
+  /* located = marked the error, with at most one other mark (marking everything doesn't count) */
+  const loc=it.verdict==='flawed'?(s.marks.some(m=>it.errors.includes(m))&&s.marks.filter(m=>!it.errors.includes(m)).length<=1):null;
   let cls;
   if(it.verdict==='flawed') cls=!vOk?'miss':(loc?'ok':'part');
   else cls=vOk?'ok':'miss';
@@ -1121,6 +1122,7 @@ function feedback(it,gr,key){
   else if(it.verdict==='flawed'){
     if(!gr.vOk) bar=`<div class="verdictbar bad">${vt}<b>You accepted a response that contains an error.</b></div>`;
     else if(gr.loc) bar=`<div class="verdictbar good">${vt}<b>Caught it, and in the right place.</b></div>`;
+    else if(s.marks.some(m=>it.errors.includes(m))) bar=`<div class="verdictbar part">${vt}<b>Right verdict, but you marked too much.</b><span class="why">Your marks include the error, but also ${s.marks.filter(m=>!it.errors.includes(m)).length} other places. Pin it down to the sentence or region that is wrong.</span></div>`;
     else bar=`<div class="verdictbar part">${vt}<b>Right verdict, but the error is elsewhere.</b><span class="why">You marked ${s.marks.map(m=>partName(it,m)).join(', ')}.</span></div>`;
   }else{
     bar=gr.vOk?`<div class="verdictbar good">${vt}<b>Correct: this response is accurate.</b></div>`:`<div class="verdictbar bad">${vt}<b>False alarm: this response is accurate.</b>${s.marks.length?`<span class="why">You marked ${s.marks.map(m=>partName(it,m)).join(', ')}.</span>`:''}</div>`;
@@ -1216,7 +1218,7 @@ document.addEventListener('click',e=>{
   if(e.target.id==='adaptBtn'){const nx=adaptivePick(null);if(nx)go(nx.id);return;}
   if(e.target.id==='exportBtn'){exportCSV();return;}
   if(e.target.id==='modeChk'){store.mode=e.target.checked?'adaptive':'order';save();renderAll();return;}
-  if(e.target.id==='keyBtn'){store.key=!store.key;save();renderAll();return;}
+  if(e.target.id==='keyBtn'){if(!store.key&&typeof confirm==='function'&&!confirm('The answer key shows every verdict and error. It is meant for instructors. Show it?'))return;store.key=!store.key;save();renderAll();return;}
   if(e.target.id==='resetBtn'){const b=e.target;
     if(b.classList.contains('arm')){store.items={};save();b.classList.remove('arm');b.textContent='Clear my answers';renderAll();}
     else{b.classList.add('arm');b.textContent='Click again to clear all';setTimeout(()=>{b.classList.remove('arm');b.textContent='Clear my answers';},4000);}

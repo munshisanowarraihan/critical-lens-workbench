@@ -1,4 +1,4 @@
-/* Critical Lens adaptive engine — probit Rasch model.
+/* Critical Lens adaptive engine — one-parameter IRT model, normal-ogive (probit) form.
  *
  * Source of truth for the engine that is inlined into every bank page between the
  * markers below (run `python3 tools/sync_engine.py` after editing this file).
@@ -71,7 +71,7 @@ const CLA = (function () {
 
   /* Sample the next item. candidates: [{id, b}]. Returns {id, b, p, weights}.
      opts.target: desired success probability (default 0.7); opts.spread: width of the
-     difficulty window in logit-like units (default 0.6); opts.rng: () => [0,1). */
+     difficulty window in ability units (default 0.6); opts.rng: () => [0,1). */
   function pickNext(candidates, theta, opts) {
     if (!candidates.length) return null;
     const o = Object.assign({ target: 0.7, spread: 0.6, rng: Math.random }, opts || {});

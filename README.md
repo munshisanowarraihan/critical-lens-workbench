@@ -2,7 +2,7 @@
 
 **Teach students to check what an AI tells them.** Critical Lens shows students an AI tutor's
 explanation or diagram about a textbook concept. Each one is either fully accurate or contains
-**exactly one deliberate conceptual error**, and students aren't told which. They have to find it,
+**one deliberate conceptual error**, and students aren't told which. They have to find it,
 name the principle it breaks, and defend their judgment with evidence, or recognise that the
 material is sound and say why.
 
@@ -17,12 +17,12 @@ Team Critical Lens · ELEC631 AI for Education · Rice University · content fro
 | | |
 |---|---|
 | **3 ready-to-use item banks** | §12.2 Characteristics and Traits (**78 items**) · §5.2 Passive Transport (25) · §12.3 Laws of Inheritance (25) |
-| **A method for any chapter** | A step-by-step playbook, [`generator/GENERATE.md`](generator/GENERATE.md), that a person or an AI agent can follow to build a bank for a new section. §12.3 was built by an agent from the playbook alone, as a test. |
+| **A method for any chapter** | A step-by-step playbook, [`generator/GENERATE.md`](generator/GENERATE.md), that a person or an AI agent can follow to build a bank for a new section. §12.3 was built by an agent following the playbook (with the other banks as examples), as a test; the playbook was refined from what it found. |
 | **A research-based misconception taxonomy** | Nine families of student misconception from the learning-sciences literature, so every planted error is one students actually make ([`docs/research-basis.md`](docs/research-basis.md)) |
-| **Questions that adapt** | Each question has a difficulty level (1–5). The workbench estimates the student's level from their answers and picks the next question at that level, so questions get harder as they improve ([`docs/adaptive-practice.md`](docs/adaptive-practice.md)) |
+| **Questions that adapt** | Each question has a difficulty level (1–5). The workbench estimates the student's level from their answers and picks the next question at that level, so questions get harder as they improve. It works best once a bank has enough easy questions ([`docs/adaptive-practice.md`](docs/adaptive-practice.md)) |
 | **A validator** | Checks a bank for schema errors and for the design rules (balance, plausibility, figure coverage, error placement) |
 
-Everything is static HTML. There's no server, account, build step or install.
+Everything is static HTML. There's no server, account, build step or install. (Pages load a web font; offline they fall back to system fonts.)
 
 ## What students do
 
@@ -34,10 +34,10 @@ Everything is static HTML. There's no server, account, build step or install.
    subsection), the principle, what a strong answer includes, and a **transfer question** in a new
    context. Students then get one chance to revise.
 
-**Questions adapt.** After each answer, the workbench updates its estimate of the student's level and suggests a next question at that level, aiming for about 70 % success, so questions get harder as they improve. If they miss one, it first suggests a related question on the same misconception. (The banks have few easy questions yet, so the weakest students may find even the suggested questions hard.)
+**Questions adapt.** After each answer, the workbench updates its estimate of the student's level and suggests a next question at that level, aiming for about 70 % success, so questions get harder as they improve. If they miss one, it first suggests a related question on the same misconception. The banks have few easy questions yet, so in simulation the 70 % target is reached for stronger students but not for the weakest (see the table in [`docs/adaptive-practice.md`](docs/adaptive-practice.md)).
 
 The workbench tracks **errors caught**, **errors located**, and **accurate items accepted**. The last
-one matters: about 40 % of items are fully accurate, so rejecting everything doesn't pay.
+one matters: about 40 % of items are fully accurate, so rejecting everything doesn't pay. An error counts as located only if the student's marks pin it down (marking every sentence doesn't count).
 
 ## Quick start
 
@@ -57,7 +57,8 @@ one matters: about 40 % of items are fully accurate, so rejecting everything doe
 - Link a single item with `#qN`, e.g. `critical-lens-12-2.html#q26`.
 - Progress is saved in each student's own browser.
 - The **Answer key** button reveals verdicts and the bank's blueprint (learning objective × format),
-  for instructors.
+  for instructors. It asks for confirmation but isn't locked: this is a practice tool, not a secure
+  test, and answers are visible in the page source.
 - Optional: students can **Download my answers (CSV)** (anonymous), and
   `python3 tools/calibrate.py` turns a class's answers into measured question difficulties.
 
@@ -147,7 +148,7 @@ docs/difficulty-ratings.md  how the 1–5 difficulty levels were set; rater agre
   than reading or selecting (Chi & Wylie, 2014).
 - **Claim–Evidence–Reasoning:** structures both the student's justification and the feedback
   (McNeill & Krajcik, 2008).
-- **Adaptive difficulty:** a Rasch model (Rasch, 1960) puts students and questions on one scale,
+- **Adaptive difficulty:** a one-parameter item response model (Rasch, 1960; Lord, 1980) puts students and questions on one scale,
   so each student practises at a productive difficulty ([`docs/adaptive-practice.md`](docs/adaptive-practice.md)).
 - **Misconception research:** every error is drawn from nine documented families of student
   misconception (Chi, 2005; Coley & Tanner, 2012; Smith, diSessa & Roschelle, 1993; and others).
@@ -156,7 +157,8 @@ Details and the full reference list are in [`docs/research-basis.md`](docs/resea
 
 ## Limitations
 
-- Items were written against the textbook sections and checked automatically. Before high-stakes
+- Items were written against the textbook sections and reviewed by AI agents; the validator checks
+  structure and design rules, not facts. No human subject expert has reviewed them yet. Before high-stakes
   use, have a subject expert confirm the facts listed in
   [`docs/how-the-12-2-bank-was-built.md`](docs/how-the-12-2-bank-was-built.md), which are derived
   rather than stated in the text.
