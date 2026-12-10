@@ -57,6 +57,13 @@ def main(paths):
         r = subprocess.run(cmd + [t.name], capture_output=True, text=True)
         os.unlink(t.name)
         print(r.stdout.rstrip())
+        html = open(p, encoding="utf-8").read()
+        eng = os.path.join(os.path.dirname(HERE), "web", "adaptive.js")
+        a, b = "/*<adaptive-engine>*/", "/*</adaptive-engine>*/"
+        if a in html and os.path.exists(eng):
+            src = open(eng, encoding="utf-8").read()
+            if html[html.find(a):html.find(b)] != src[src.find(a):src.find(b)]:
+                print("  ⚠ adaptive engine differs from web/adaptive.js — run: python3 tools/sync_engine.py")
         if r.returncode or "RESULT: VALID" not in r.stdout:
             if r.stderr:
                 print(r.stderr.rstrip())

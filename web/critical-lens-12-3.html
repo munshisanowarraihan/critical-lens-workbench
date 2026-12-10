@@ -88,6 +88,7 @@ i.g sup{font-size:.68em;line-height:0}
 .legend span{display:flex;align-items:center;gap:6px}
 .legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
 .railnote{margin-top:14px;font-size:12px;color:var(--muted);line-height:1.45}
+.adapt{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.adapt .btn{width:100%}.adapt-note{font-size:12px;color:var(--muted);margin:8px 0 6px;line-height:1.45}.adapt-mode{font-size:12px;color:var(--ink-2);display:flex;gap:6px;align-items:center}#exportBtn{margin-right:6px}
 .reset{margin-top:12px;font-size:12px;padding:5px 9px;border-radius:6px;border:1px solid var(--line-strong);background:var(--surface);cursor:pointer}
 .reset.arm{border-color:var(--flag);color:var(--flag)}
 
@@ -252,6 +253,8 @@ details.transfer .a{margin:0;color:var(--ink-2);font-size:14px;border-top:1px da
         <span><i style="background:var(--flag)"></i>Missed or false alarm</span>
       </div>
       <p class="railnote">Progress is saved in this browser only.</p>
+      <div class="adapt" id="adapt"></div>
+      <button class="reset" id="exportBtn" type="button">Download my answers (CSV)</button>
       <button class="reset" id="resetBtn" type="button">Clear my answers</button>
     </aside>
     <main class="item" id="item"></main>
@@ -270,7 +273,7 @@ details.transfer .a{margin:0;color:var(--ink-2);font-size:14px;border-top:1px da
           <li>Errors are plausible: each matches a documented student misconception (dominance read as transmission strength, homologs confused with sister chromatids, parental chromosome sets kept together, recombination read backwards, epistasis taken as dominance or as linkage).</li>
           <li>Every item is checked against §12.3 text, and its feedback cites the subsection that settles it.</li>
           <li>Scoring separates error detection, correct acceptance and localization, matching the proposal’s three outcome measures.</li>
-          <li>Each item names related items and a transfer probe, so the same misconception can be retested in a different form. Difficulty 1–3 supports adaptive sampling.</li>
+          <li>Each item names related items and a transfer probe, so the same misconception can be retested in a different form. Each item has a difficulty level from 1 to 5, set with a written rubric by two independent raters; adaptive practice uses it to pick items at the student’s level.</li>
         </ul>
       </div>
     </div>
@@ -436,7 +439,7 @@ function forked(genes,opt={}){
 
 /* ---------- items ---------- */
 const ITEMS=[
-/* 1 */{id:1,title:'Why the recessive trait came back',lo:1,fmt:'Text',diff:1,verdict:'accurate',fam:'Persistent Intuitive Theories · Prior theory merged with instruction (blending)',
+/* 1 */{id:1,title:'Why the recessive trait came back',lo:1,fmt:'Text',diff:3,verdict:'accurate',fam:'Persistent Intuitive Theories · Prior theory merged with instruction (blending)',
 prompt:'Why did Mendel’s F2 results count as evidence against blending inheritance?',
 claims:[
 ['a',`In Mendel’s time, many people thought the traits of two parents blended in their offspring, so the original parental traits would be diluted and lost.`],
@@ -452,7 +455,7 @@ keys:[`Uses the reappearance of the recessive trait as the key observation.`,`Ex
 transfer:{q:`True-breeding black and white guinea pigs produce only black offspring, but crossing two of those offspring gives some white pups. What would blending inheritance have predicted for that second generation?`,a:`Blending predicts uniform gray (or uniformly intermediate) offspring that could never produce pure white again. The return of white shows the white allele was carried unchanged.`}},
 related:[2,24]},
 
-/* 2 */{id:2,title:'What a Yy plant passes on',lo:1,fmt:'Text',diff:2,verdict:'flawed',fam:'Misreading Scientific Terms · Everyday meaning (“dominant” read as stronger)',
+/* 2 */{id:2,title:'What a Yy plant passes on',lo:1,fmt:'Text',diff:3,verdict:'flawed',fam:'Misreading Scientific Terms · Everyday meaning (“dominant” read as stronger)',
 prompt:'If the yellow allele is dominant, how does a Yy pea plant pass its alleles to its gametes?',
 claims:[
 ['a',`In a ${g('Yy')} pea plant, only the dominant ${g('Y')} allele shows in the phenotype, so its seeds are yellow.`],
@@ -468,7 +471,7 @@ keys:[`Identifies the claim that Y is favored during gamete formation as the err
 transfer:{q:`Huntington’s disease is caused by a dominant allele. What fraction of an Hh parent’s sperm or eggs carry H?`,a:`One half. Being dominant does not make an allele more likely to enter a gamete.`}},
 related:[4,1]},
 
-/* 3 */{id:3,title:'Where Y and y part ways',lo:1,fmt:'Diagram',diff:2,verdict:'flawed',fam:'Misreading Scientific Terms · Merged concepts (homologs vs sister chromatids)',
+/* 3 */{id:3,title:'Where Y and y part ways',lo:1,fmt:'Diagram',diff:4,verdict:'flawed',fam:'Misreading Scientific Terms · Merged concepts (homologs vs sister chromatids)',
 prompt:'Draw meiosis in a Yy pea plant and explain when the Y and y alleles separate.',
 fig:()=>{
   let s='';
@@ -497,7 +500,7 @@ keys:[`Identifies sentence 3 as the error.`,`Uses sentence 2: sister chromatids 
 transfer:{q:`A cell from an Aa animal fails to separate one pair of homologs in meiosis I but completes meiosis II normally. Can any resulting gamete contain both A and a?`,a:`Yes. If the homologs fail to part in meiosis I, one cell receives both the A and the a homolog, and its meiosis II products each get an A chromatid and an a chromatid.`}},
 related:[8,15]},
 
-/* 4 */{id:4,title:'A yellow plant’s pollen',lo:1,fmt:'Chart',diff:1,verdict:'accurate',fam:'Misreading Scientific Terms · Everyday meaning (accurate counterpart)',
+/* 4 */{id:4,title:'A yellow plant’s pollen',lo:1,fmt:'Chart',diff:3,verdict:'accurate',fam:'Misreading Scientific Terms · Everyday meaning (accurate counterpart)',
 prompt:'Chart the expected share of Y and y gametes from a heterozygous Yy plant and explain it.',
 fig:()=>{
   let s='';
@@ -536,7 +539,7 @@ keys:[`Identifies the extension to “any gene” as the error.`,`Cites the sect
 transfer:{q:`Red and white snapdragons produce pink F1 flowers. Does this disprove the law of segregation?`,a:`No. It is a case where dominance does not hold (incomplete dominance). Crossing the pink plants gives back red, pink and white in a 1 : 2 : 1 ratio, so the alleles still segregate unchanged.`}},
 related:[22,1]},
 
-/* 6 */{id:6,title:'The full dihybrid square',lo:2,fmt:'Punnett square',diff:2,verdict:'accurate',fam:'Merged concepts (accurate counterpart): one allele of each gene per gamete',
+/* 6 */{id:6,title:'The full dihybrid square',lo:2,fmt:'Punnett square',diff:3,verdict:'accurate',fam:'Merged concepts (accurate counterpart): one allele of each gene per gamete',
 prompt:'Draw the Punnett square for the F1 self-cross YyRr × YyRr and give the phenotypic ratio.',
 fig:()=>{
   const gam=['YR','Yr','yR','yr'];
@@ -561,7 +564,7 @@ keys:[`Explains why there are four gamete types, each 1/4.`,`Counts the phenotyp
 transfer:{q:`In the same YyRr × YyRr cross, what fraction of the offspring are true-breeding for both traits (homozygous at both genes)?`,a:`4/16 = 1/4: YYRR, YYrr, yyRR and yyrr each occupy one box (1/2 homozygous for color × 1/2 homozygous for shape).`}},
 related:[7,12,10]},
 
-/* 7 */{id:7,title:'Setting up the dihybrid square',lo:2,fmt:'Punnett square',diff:1,verdict:'flawed',fam:'Misreading Models and Diagrams · Convention misread (gamete axis lists genes, not alleles)',
+/* 7 */{id:7,title:'Setting up the dihybrid square',lo:2,fmt:'Punnett square',diff:3,verdict:'flawed',fam:'Misreading Models and Diagrams · Convention misread (gamete axis lists genes, not alleles)',
 prompt:'Set up the Punnett square for the F1 self-cross YyRr × YyRr.',
 fig:()=>{
   const gam=['Yy','Rr'];
@@ -586,7 +589,7 @@ keys:[`Identifies the axis labels and sentence 2 as the error.`,`States that a g
 transfer:{q:`How many kinds of gametes does an AaBbCc plant make, and what is one of them?`,a:`Eight (2³), for example ABC or Abc. Each contains exactly one allele of each of the three genes.`}},
 related:[6,9]},
 
-/* 8 */{id:8,title:'Two ways to line up',lo:2,fmt:'Diagram',diff:3,verdict:'accurate',fam:'Persistent Intuitive Theories (accurate counterpart): parental chromosome sets do not stay together',
+/* 8 */{id:8,title:'Two ways to line up',lo:2,fmt:'Diagram',diff:4,verdict:'accurate',fam:'Persistent Intuitive Theories (accurate counterpart): parental chromosome sets do not stay together',
 prompt:'Use chromosomes to explain why a YyRr plant makes four kinds of gametes in equal numbers.',
 fig:()=>{
   const panel=(ox,flip,title)=>{
@@ -622,7 +625,7 @@ keys:[`Explains that each homologous pair orients independently.`,`Derives the t
 transfer:{q:`A human cell has 23 homologous pairs. Why can one person’s sperm carry many different mixtures of their mother’s and father’s chromosomes?`,a:`Each of the 23 pairs orients independently at metaphase I, so any mix of maternal and paternal chromosomes can end up together in a gamete (before even counting crossing over).`}},
 related:[9,3]},
 
-/* 9 */{id:9,title:'Chromosomes from the same parent',lo:2,fmt:'Diagram',diff:3,verdict:'flawed',fam:'Persistent Intuitive Theories · Prior theory merged with instruction (parental sets inherited as a block)',
+/* 9 */{id:9,title:'Chromosomes from the same parent',lo:2,fmt:'Diagram',diff:5,verdict:'flawed',fam:'Persistent Intuitive Theories · Prior theory merged with instruction (parental sets inherited as a block)',
 prompt:'Which gametes does a YyRr plant from a YYRR × yyrr cross make? Show the chromosomes.',
 fig:()=>{
   const m=230; let s='';
@@ -650,7 +653,7 @@ keys:[`Identifies sentence 3 and the two-gamete row as the error.`,`States that 
 transfer:{q:`If this plant really made only YR and yr gametes, what F2 phenotypes would a self-cross give?`,a:`Only yellow round and green wrinkled, in a 3 : 1 ratio, with no yellow wrinkled or green round plants. Mendel instead saw 9 : 3 : 3 : 1, which requires all four gametes.`}},
 related:[8,7]},
 
-/* 10 */{id:10,title:'Three traits on forked lines',lo:2,fmt:'Forked-line',diff:2,verdict:'accurate',fam:'Errors with Chance and Quantity (accurate counterpart): product rule for independent events',
+/* 10 */{id:10,title:'Three traits on forked lines',lo:2,fmt:'Forked-line',diff:3,verdict:'accurate',fam:'Errors with Chance and Quantity (accurate counterpart): product rule for independent events',
 prompt:'Use the forked-line method to find the F2 phenotype probabilities for YyRrTt × YyRrTt (seed color, seed shape, plant height).',
 fig:()=>{
   let s='';
@@ -672,7 +675,7 @@ keys:[`Justifies multiplying along branches by independent assortment.`,`Checks 
 transfer:{q:`For AaBbCc × AaBbCc, what is the probability of an offspring with the dominant phenotype for A and B but the recessive phenotype for C?`,a:`3/4 × 3/4 × 1/4 = 9/64.`}},
 related:[11,13]},
 
-/* 11 */{id:11,title:'A forked line with one homozygous gene',lo:2,fmt:'Forked-line',diff:3,verdict:'flawed',fam:'Overextending Productive Ideas · Rule beyond its conditions (3 : 1 applied to a homozygous gene)',
+/* 11 */{id:11,title:'A forked line with one homozygous gene',lo:2,fmt:'Forked-line',diff:5,verdict:'flawed',fam:'Overextending Productive Ideas · Rule beyond its conditions (3 : 1 applied to a homozygous gene)',
 prompt:'Use the forked-line method to find the offspring phenotypes of YyRrTT × YyRrTT.',
 fig:()=>{
   let s='';
@@ -696,7 +699,7 @@ keys:[`Identifies the height branch and sentence 3 as the error.`,`Explains that
 transfer:{q:`What fraction of the offspring of AaBBCc × AaBBCc show all three dominant phenotypes?`,a:`3/4 × 1 × 3/4 = 9/16. The B gene contributes a factor of 1, not 3/4.`}},
 related:[10,12]},
 
-/* 12 */{id:12,title:'Counting classes in multihybrid crosses',lo:2,fmt:'Table',diff:1,verdict:'flawed',fam:'Misreading Scientific Terms · Merged concepts (genotype vs phenotype)',
+/* 12 */{id:12,title:'Counting classes in multihybrid crosses',lo:2,fmt:'Table',diff:4,verdict:'flawed',fam:'Misreading Scientific Terms · Merged concepts (genotype vs phenotype)',
 prompt:'Make a table of how many gamete types, genotypes and phenotypes to expect as more genes are heterozygous.',
 fig:()=>{
   let s='';
@@ -725,7 +728,7 @@ keys:[`Identifies the phenotype column and sentence 4 as the error.`,`Explains t
 transfer:{q:`How many phenotype classes would the F2 of AaBb × AaBb show if both genes showed incomplete dominance instead?`,a:`Nine. When each heterozygote has its own phenotype, every genotype is distinguishable, so phenotype classes equal genotype classes (3ⁿ).`}},
 related:[13,6]},
 
-/* 13 */{id:13,title:'Four genes without a grid',lo:2,fmt:'Text',diff:2,verdict:'accurate',fam:'Errors with Chance and Quantity (accurate counterpart): when to add and when to multiply',
+/* 13 */{id:13,title:'Four genes without a grid',lo:2,fmt:'Text',diff:4,verdict:'accurate',fam:'Errors with Chance and Quantity (accurate counterpart): when to add and when to multiply',
 prompt:'For AaBbCcDd × AaBbCcDd, find the probability of an offspring with all four dominant phenotypes, and of one that is homozygous recessive for all four genes.',
 claims:[
 ['a',`With the four genes assorting independently and showing complete dominance, each gene can be treated as its own monohybrid cross.`],
@@ -740,7 +743,7 @@ keys:[`Defends adding 1/4 and 1/2 (mutually exclusive routes).`,`Defends multipl
 transfer:{q:`In AaBb × AaBb, what is the probability that an offspring is heterozygous at both genes?`,a:`1/2 × 1/2 = 1/4. Each gene independently gives a heterozygote half the time.`}},
 related:[12,10]},
 
-/* 14 */{id:14,title:'Testing independent assortment',lo:2,fmt:'Chart',diff:2,verdict:'accurate',fam:'Errors with Chance and Quantity (accurate counterpart): ratios are expectations, not quotas',
+/* 14 */{id:14,title:'Testing independent assortment',lo:2,fmt:'Chart',diff:4,verdict:'accurate',fam:'Errors with Chance and Quantity (accurate counterpart): ratios are expectations, not quotas',
 prompt:'A TtIi × TtIi pea cross (tall/dwarf, inflated/constricted pods) gave the counts in the chart. Do they support independent assortment?',
 fig:()=>{
   let s='';
@@ -768,7 +771,7 @@ keys:[`Checks the ratio calculation (÷ 300).`,`Explains why small deviations ar
 transfer:{q:`If the same cross had produced only 16 F2 plants, should you expect exactly 9, 3, 3 and 1?`,a:`No. With so few plants, chance deviations are large; any one class could easily be off by several plants. The ratio becomes reliable only with large samples.`}},
 related:[19,22]},
 
-/* 15 */{id:15,title:'One crossover, four chromatids',lo:3,fmt:'Diagram',diff:1,verdict:'accurate',fam:'Misreading Scientific Terms (accurate counterpart): recombination reshuffles existing alleles',
+/* 15 */{id:15,title:'One crossover, four chromatids',lo:3,fmt:'Diagram',diff:2,verdict:'accurate',fam:'Misreading Scientific Terms (accurate counterpart): recombination reshuffles existing alleles',
 prompt:'Diagram a single crossover between genes B and C on a homologous pair carrying A B C and a b c, and name the products.',
 fig:()=>{
   let s='';
@@ -825,7 +828,7 @@ keys:[`Identifies sentence 1 and the callout as the error.`,`Points out that C a
 transfer:{q:`A fly heterozygous for two linked genes (Gh on one homolog, gH on the other) produces a GH gamete. Has a new allele appeared?`,a:`No. G and H were both present already; a crossover between the genes placed them on the same chromatid, making a recombinant combination.`}},
 related:[15,17]},
 
-/* 17 */{id:17,title:'Reading recombination frequencies',lo:3,fmt:'Chart',diff:3,verdict:'flawed',fam:'Simplified Causal Reasoning · Wrong mechanism (recombination frequency read backwards)',
+/* 17 */{id:17,title:'Reading recombination frequencies',lo:3,fmt:'Chart',diff:4,verdict:'flawed',fam:'Simplified Causal Reasoning · Wrong mechanism (recombination frequency read backwards)',
 prompt:'Use these recombination frequencies to place genes E, F and G relative to gene D on the chromosome.',
 fig:()=>{
   let s='';
@@ -851,7 +854,7 @@ keys:[`Identifies sentence 2 and the map as the error.`,`Explains why distance i
 transfer:{q:`Two genes show 1% recombinant gametes and two others show 25%. Which pair is more tightly linked?`,a:`The 1% pair. Very few crossovers fall between them, so they lie close together and are usually inherited together.`}},
 related:[18,16]},
 
-/* 18 */{id:18,title:'Mendel’s seven traits',lo:3,fmt:'Text',diff:3,verdict:'accurate',fam:'Overextending Productive Ideas (accurate counterpart): “same chromosome” is not the same as “linked”',
+/* 18 */{id:18,title:'Mendel’s seven traits',lo:3,fmt:'Text',diff:5,verdict:'accurate',fam:'Overextending Productive Ideas (accurate counterpart): “same chromosome” is not the same as “linked”',
 prompt:'Could Mendel have studied two genes on the same chromosome and still seen independent assortment?',
 claims:[
 ['a',`Garden peas have seven pairs of chromosomes, and Mendel reported seven traits, which has led some to suggest that his choice of traits was not a coincidence.`],
@@ -866,7 +869,7 @@ keys:[`Separates “on the same chromosome” from “linked in practice.”`,`U
 transfer:{q:`Two genes on the same human chromosome give recombinant gametes almost as often as parental ones. What does that suggest about their positions?`,a:`They are far apart on the chromosome, so crossovers between them are frequent and they behave almost as if they assort independently.`}},
 related:[17,19]},
 
-/* 19 */{id:19,title:'Four kinds of gametes',lo:3,fmt:'Chart',diff:2,verdict:'flawed',fam:'Errors with Chance and Quantity · Presence taken as proportion',
+/* 19 */{id:19,title:'Four kinds of gametes',lo:3,fmt:'Chart',diff:4,verdict:'flawed',fam:'Errors with Chance and Quantity · Presence taken as proportion',
 prompt:'An AaBb plant (from AABB × aabb) produced gametes in the proportions shown. Are genes A and B assorting independently?',
 fig:()=>{
   let s='';
@@ -890,7 +893,7 @@ keys:[`Identifies sentence 3 as the error.`,`Compares the observed shares with t
 transfer:{q:`Another AaBb plant gives AB 26%, Ab 24%, aB 25%, ab 25%. What does that suggest?`,a:`The shares are close to 1/4 each, consistent with independent assortment: the genes are on different chromosomes or far apart on the same one.`}},
 related:[14,18]},
 
-/* 20 */{id:20,title:'Agouti, black and albino mice',lo:4,fmt:'Punnett square',diff:1,verdict:'accurate',fam:'Merged concepts (accurate counterpart): epistasis changes the genotype-to-phenotype map, not segregation',
+/* 20 */{id:20,title:'Agouti, black and albino mice',lo:4,fmt:'Punnett square',diff:3,verdict:'accurate',fam:'Merged concepts (accurate counterpart): epistasis changes the genotype-to-phenotype map, not segregation',
 prompt:'Draw the Punnett square for AaCc × AaCc mice and give the coat-color ratio.',
 fig:()=>{
   const gam=['AC','Ac','aC','ac'];
@@ -914,7 +917,7 @@ keys:[`Counts the classes correctly from the square.`,`Explains why the A genoty
 transfer:{q:`What fraction of the albino mice in this cross carry at least one A allele?`,a:`3/4. Of the 4 albino boxes, 3 are A_cc (AAcc, Aacc, Aacc) and 1 is aacc.`}},
 related:[21,25]},
 
-/* 21 */{id:21,title:'What “epistatic” means',lo:4,fmt:'Text',diff:2,verdict:'flawed',fam:'Misreading Scientific Terms · Merged concepts (epistasis vs dominance)',
+/* 21 */{id:21,title:'What “epistatic” means',lo:4,fmt:'Text',diff:3,verdict:'flawed',fam:'Misreading Scientific Terms · Merged concepts (epistasis vs dominance)',
 prompt:'In mice, gene C is epistatic to gene A. What does that mean?',
 claims:[
 ['a',`In mice, the A gene determines whether the coat is agouti or solid colored, and the C gene determines whether pigment is made at all.`],
@@ -930,7 +933,7 @@ keys:[`Identifies sentence 4 as the error.`,`Distinguishes alleles of one gene f
 transfer:{q:`In summer squash, W is epistatic to Y. Is W an allele of the Y gene?`,a:`No. W and Y are separate genes. A dominant W allele masks the Y gene, so W_ plants are white whatever their Y genotype.`}},
 related:[20,5]},
 
-/* 22 */{id:22,title:'A 12 : 3 : 1 squash cross',lo:4,fmt:'Chart',diff:3,verdict:'flawed',fam:'Overextending Productive Ideas · Exception taken as refutation',
+/* 22 */{id:22,title:'A 12 : 3 : 1 squash cross',lo:4,fmt:'Chart',diff:5,verdict:'flawed',fam:'Overextending Productive Ideas · Exception taken as refutation',
 prompt:'Two WwYy summer squash plants were crossed. Interpret the fruit-color results.',
 fig:()=>{
   let s='';
@@ -955,7 +958,7 @@ keys:[`Identifies sentence 4 and the note as the error.`,`Shows 12 = 9 + 3 (W_Y_
 transfer:{q:`A cross gives 9 purple : 7 white flowers. How many genes are likely involved, and do they assort independently?`,a:`Two, assorting independently: 9 + 7 = 16, so it is a 9 : 3 : 3 : 1 in which the 3 + 3 + 1 classes all look white.`}},
 related:[23,14]},
 
-/* 23 */{id:23,title:'Triangular or ovoid seeds',lo:4,fmt:'Table',diff:2,verdict:'accurate',fam:'Overextending Productive Ideas (accurate counterpart): two phenotypes, two genes',
+/* 23 */{id:23,title:'Triangular or ovoid seeds',lo:4,fmt:'Table',diff:4,verdict:'accurate',fam:'Overextending Productive Ideas (accurate counterpart): two phenotypes, two genes',
 prompt:'Make a table of the genotype classes from AaBb × AaBb in shepherd’s purse and their seed shapes.',
 figHTML:()=>`<table class="dtable"><thead><tr><th>Genotype class</th><th>Share of offspring</th><th>Seed shape</th></tr></thead><tbody>
 <tr class="hit" data-c="a" tabindex="0" role="button"><td>${g('A_B_')}</td><td class="num">9/16</td><td>Triangular</td></tr>
@@ -976,7 +979,7 @@ keys:[`Checks each row’s share and phenotype.`,`Explains why 15 : 1 cannot com
 transfer:{q:`A triangular-seeded shepherd’s purse plant of unknown genotype is crossed with an aabb plant and gives 3 triangular : 1 ovoid. What is its genotype?`,a:`AaBb. Its four gamete types (AB, Ab, aB, ab) each meet ab; only ab + ab gives aabb (ovoid), so 1/4 of the offspring are ovoid.`}},
 related:[22,20]},
 
-/* 24 */{id:24,title:'Hidden alleles in an albino mouse',lo:4,fmt:'Text',diff:1,verdict:'flawed',fam:'Persistent Intuitive Theories · Prior theory merged with instruction (hidden means gone)',
+/* 24 */{id:24,title:'Hidden alleles in an albino mouse',lo:4,fmt:'Text',diff:3,verdict:'flawed',fam:'Persistent Intuitive Theories · Prior theory merged with instruction (hidden means gone)',
 prompt:'An albino mouse has genotype AAcc. What happens to its agouti alleles?',
 claims:[
 ['a',`An ${g('AAcc')} mouse carries two agouti alleles, but they have no visible effect because the ${g('cc')} genotype blocks pigment.`],
@@ -992,7 +995,7 @@ keys:[`Identifies sentence 2 as the error.`,`States that masking affects express
 transfer:{q:`A white summer squash plant is WWyy. Can it pass the y allele to its offspring?`,a:`Yes. Every gamete carries W and y; the y allele is masked by W in this plant but is transmitted normally.`}},
 related:[25,1]},
 
-/* 25 */{id:25,title:'An albino and a black mouse',lo:4,fmt:'Diagram',diff:3,verdict:'accurate',fam:'Persistent Intuitive Theories (accurate counterpart): masked alleles are transmitted',
+/* 25 */{id:25,title:'An albino and a black mouse',lo:4,fmt:'Diagram',diff:4,verdict:'accurate',fam:'Persistent Intuitive Theories (accurate counterpart): masked alleles are transmitted',
 prompt:'Predict the offspring of an albino AAcc mouse crossed with a black aaCC mouse.',
 fig:()=>{
   let s='';
@@ -1029,6 +1032,92 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
 const st=id=>store.items[id]||(store.items[id]={marks:[],verdict:null,reason:'',fix:'',submitted:false,rev:'',self:[]});
 const byId=id=>ITEMS.find(i=>i.id===id);
 
+/* ---------- adaptive practice: probit Rasch model (engine source: web/adaptive.js) ---------- */
+/*<adaptive-engine>*/
+const CLA = (function () {
+  const SQRT2 = Math.SQRT2;
+  // erfc with relative error < 1.2e-7 (Numerical Recipes erfcc)
+  function erfc(x) {
+    const z = Math.abs(x), t = 1 / (1 + 0.5 * z);
+    const r = t * Math.exp(-z * z - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 +
+      t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 +
+      t * (-0.82215223 + t * 0.17087277)))))))));
+    return x >= 0 ? r : 2 - r;
+  }
+  const Phi = z => 0.5 * erfc(-z / SQRT2);                 // standard normal CDF
+  const phi = z => Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI);
+  // inverse mills ratio phi(z)/Phi(z), stable for very negative z
+  const mills = z => (z < -8 ? -z + 1 / -z : phi(z) / Math.max(Phi(z), 1e-300));
+  // inverse normal CDF (Acklam), for converting a target success rate to an offset
+  function PhiInv(p) {
+    const a = [-39.69683028665376, 220.9460984245205, -275.9285104469687, 138.357751867269, -30.66479806614716, 2.506628277459239],
+      b = [-54.47609879822406, 161.5858368580409, -155.6989798598866, 66.80131188771972, -13.28068155288572],
+      c = [-0.007784894002430293, -0.3223964580411365, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783],
+      d = [0.007784695709041462, 0.3224671290700398, 2.445134137142996, 3.754408661907416];
+    const lo = 0.02425, tail = q => (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) /
+      ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
+    if (p < lo) return tail(Math.sqrt(-2 * Math.log(p)));
+    if (p > 1 - lo) return -tail(Math.sqrt(-2 * Math.log(1 - p)));
+    const q = p - 0.5, r = q * q;
+    return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q /
+      (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+  }
+  const LEVEL_STEP = 0.75;                                  // b distance between adjacent levels
+  const priorB = level => (level >= 1 && level <= 5 ? (level - 3) * LEVEL_STEP : 0);
+
+  /* MAP ability estimate: maximise  sum_k log Phi(s_k (theta - b_k)) - theta^2 / (2 sd^2)
+     (the teammate's loss for a single student), by Newton's method.
+     responses: [{b, y}] with y = 1 (correct) or 0. Returns {theta, se, n}. */
+  function estimateTheta(responses, priorSd) {
+    const v = (priorSd || 1) ** 2;
+    let theta = 0, H = -1 / v;
+    for (let it = 0; it < 30; it++) {
+      let g = -theta / v; H = -1 / v;
+      for (const r of responses) {
+        const s = r.y ? 1 : -1, z = s * (theta - r.b), l = mills(z);
+        g += s * l;
+        H -= l * (z + l);
+      }
+      const step = g / H;
+      theta -= Math.max(-2, Math.min(2, step));
+      if (Math.abs(step) < 1e-6) break;
+    }
+    return { theta, se: 1 / Math.sqrt(-H), n: responses.length };
+  }
+
+  /* Sample the next item. candidates: [{id, b}]. Returns {id, b, p, weights}.
+     opts.target: desired success probability (default 0.7); opts.spread: width of the
+     difficulty window in logit-like units (default 0.6); opts.rng: () => [0,1). */
+  function pickNext(candidates, theta, opts) {
+    if (!candidates.length) return null;
+    const o = Object.assign({ target: 0.7, spread: 0.6, rng: Math.random }, opts || {});
+    const aim = theta - PhiInv(o.target);
+    const w = candidates.map(c => Math.exp(-((c.b - aim) ** 2) / (2 * o.spread ** 2)) + 1e-9);
+    const total = w.reduce((x, y) => x + y, 0);
+    let u = o.rng() * total, k = 0;
+    while (k < w.length - 1 && (u -= w[k]) > 0) k++;
+    const c = candidates[k];
+    return { id: c.id, b: c.b, p: Phi(theta - c.b), aim, weights: w.map(x => x / total) };
+  }
+
+  return { Phi, phi, PhiInv, priorB, estimateTheta, pickNext };
+})();
+if (typeof globalThis !== 'undefined') globalThis.CLAdaptive = CLA;
+/*</adaptive-engine>*/
+/* Item difficulty b: calibrated value from tools/calibrate.py (IRT_B) if present, else the item's 1–5 level (b = (level - 3) * 0.75). */
+const itemB=it=>(typeof IRT_B!=='undefined'&&IRT_B[it.id]!=null)?IRT_B[it.id]:CLA.priorB(it.diff);
+const scored=it=>{const gr=grade(it);return gr&&gr.cls==='ok'?1:0;}; /* correct = right verdict and, if flawed, error located */
+function ability(){return CLA.estimateTheta(ITEMS.filter(i=>st(i.id).submitted).map(i=>({b:itemB(i),y:scored(i)})));}
+function adaptivePick(skip){const open=ITEMS.filter(x=>!st(x.id).submitted&&x.id!==skip);if(!open.length)return null;
+  const ab=ability(),r=CLA.pickNext(open.map(i=>({id:i.id,b:itemB(i)})),ab.theta);r.ability=ab;return r;}
+const adaptiveOn=()=>store.mode!=='order';
+function exportCSV(){
+  if(!store.anon){store.anon='s-'+Math.random().toString(36).slice(2,10);save();}
+  const rows=[['student','item','correct','verdict_correct','located','difficulty','section']];
+  ITEMS.forEach(it=>{const gr=grade(it);if(!gr)return;rows.push([store.anon,it.id,gr.cls==='ok'?1:0,gr.vOk?1:0,gr.loc===null?'':(gr.loc?1:0),it.diff,SECTION]);});
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.join(',')).join('\n')+'\n'],{type:'text/csv'}));
+  a.download=`${KEY}-${store.anon}.csv`;document.body.appendChild(a);a.click();a.remove();}
+
 function grade(it){
   const s=st(it.id); if(!s.submitted) return null;
   const vOk=s.verdict===it.verdict;
@@ -1055,14 +1144,14 @@ function renderMetrics(){
   ITEMS.forEach(it=>{const gr=grade(it);if(!gr)return;
     if(it.verdict==='flawed'){fd++;if(gr.vOk)fdet++;if(gr.loc)floc++;}else{ad++;if(gr.vOk)aacc++;}});
   const done=fd+ad;
-  $('#metrics').innerHTML=`<span class="metric"><em>done</em> ${done}/${ITEMS.length}</span><span class="metric"><em>errors caught</em> ${fdet}/${fd}</span><span class="metric"><em>located</em> ${floc}/${fd}</span><span class="metric"><em>accurate accepted</em> ${aacc}/${ad}</span>`;
+  $('#metrics').innerHTML=`<span class="metric"><em>done</em> ${done}/${ITEMS.length}</span><span class="metric"><em>errors caught</em> ${fdet}/${fd}</span><span class="metric"><em>located</em> ${floc}/${fd}</span><span class="metric"><em>accurate accepted</em> ${aacc}/${ad}</span>${done?`<span class="metric" title="Estimated ability (probit Rasch model). 0 is average; item difficulties use the same scale."><em>level</em> ${ability().theta.toFixed(1)}</span>`:''}`;
 }
 
 /* ---------- render: item ---------- */
 function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function renderItem(){
   const it=byId(store.cur), s=st(it.id), reveal=store.key||s.submitted, gr=grade(it);
-  const diff='●'.repeat(it.diff)+'○'.repeat(3-it.diff);
+  const diff='●'.repeat(it.diff)+'○'.repeat(5-it.diff);
   let fig='';
   if(it.fig) fig=`<div class="figwrap">${it.cap?`<p class="figcap">${it.cap()}</p>`:''}${it.fig()}</div>`;
   if(it.figHTML) fig=`<div class="figwrap">${it.figHTML()}</div>`;
@@ -1136,10 +1225,11 @@ function suggest(it,gr){
   if(!good){
     const r=(it.related||[]).map(byId).find(x=>!st(x.id).submitted)||open.find(x=>x.fam===it.fam);
     if(r) return {id:r.id,why:`Same misconception, different form: try “${r.title}.”`};
-  }else{
+  }else if(!adaptiveOn()){
     const harder=open.filter(x=>x.diff>it.diff).sort((a,b)=>a.diff-b.diff||a.id-b.id)[0];
     if(harder) return {id:harder.id,why:`Nicely done. Next, a harder item: “${harder.title}.”`};
   }
+  if(adaptiveOn()){const nx=adaptivePick(it.id);if(nx)return {id:nx.id,why:`${good?'Nicely done. ':''}Next at your level (predicted success ${Math.round(nx.p*100)}%): “${byId(nx.id).title}.”`};}
   const n=open.sort((a,b)=>((a.id-it.id+ITEMS.length)%ITEMS.length)-((b.id-it.id+ITEMS.length)%ITEMS.length))[0];
   return {id:n.id,why:`Next unanswered item: “${n.title}.”`};
 }
@@ -1170,12 +1260,16 @@ function renderBlueprint(){
   $('#matrix').innerHTML=m;
   let k=`<table class="ktable"><thead><tr><th>#</th><th>Item</th><th>Objective</th><th>Format</th><th>Diff.</th><th>Misconception family</th><th>Verdict</th><th>Error target</th></tr></thead><tbody>`;
   ITEMS.forEach(it=>{
-    k+=`<tr><td class="mono"><a href="#q${it.id}" data-go="${it.id}">${String(it.id).padStart(2,'0')}</a></td><td>${it.title}</td><td class="mono">LO${it.lo}</td><td>${it.fmt}</td><td class="mono">${'●'.repeat(it.diff)}${'○'.repeat(3-it.diff)}</td><td>${it.fam}</td>`
+    k+=`<tr><td class="mono"><a href="#q${it.id}" data-go="${it.id}">${String(it.id).padStart(2,'0')}</a></td><td>${it.title}</td><td class="mono">LO${it.lo}</td><td>${it.fmt}</td><td class="mono">${'●'.repeat(it.diff)}${'○'.repeat(5-it.diff)}</td><td>${it.fam}</td>`
      +(store.key?`<td><span class="tag ${it.verdict==='accurate'?'acc':'fl'}">${it.verdict==='accurate'?'accurate':'error'}</span></td><td>${it.errors.length?[...new Set(it.errors.map(e=>partName(it,e)))].join(', '):'n/a'}</td>`:`<td class="hiddenv">hidden</td><td class="hiddenv">hidden</td>`)+`</tr>`;});
   $('#ktable').innerHTML=k+'</tbody></table>';
 }
 
-function renderAll(){renderNav();renderMetrics();renderItem();renderBlueprint();
+function renderAdapt(){const el=$('#adapt');if(!el)return;const ab=ability();
+  el.innerHTML=`<button type="button" class="btn primary" id="adaptBtn">Next item for my level →</button>
+  <p class="adapt-note">${ab.n?`Estimated level <b>${ab.theta.toFixed(1)}</b> ± ${ab.se.toFixed(1)} from ${ab.n} answer${ab.n>1?'s':''}.`:'Answer a few items and the picks adapt to you.'} Picks aim at about 70% predicted success, so they get harder as you improve.</p>
+  <label class="adapt-mode"><input type="checkbox" id="modeChk" ${adaptiveOn()?'checked':''}> Adaptive suggestions after feedback</label>`;}
+function renderAll(){renderNav();renderMetrics();renderItem();renderBlueprint();renderAdapt();
   const kb=$('#keyBtn');kb.setAttribute('aria-pressed',store.key);kb.textContent=store.key?'Answer key on':'Answer key';}
 
 /* ---------- events ---------- */
@@ -1197,6 +1291,9 @@ document.addEventListener('click',e=>{
   if(v){const s=st(store.cur);s.verdict=v.getAttribute('data-v');save();
     const r=$(`#reason-${store.cur}`),f=$(`#fix-${store.cur}`);if(r)s.reason=r.value;if(f)s.fix=f.value;renderItem();return;}
   if(e.target.id==='submitBtn'){const s=st(store.cur);s.submitted=true;save();renderAll();return;}
+  if(e.target.id==='adaptBtn'){const nx=adaptivePick(null);if(nx)go(nx.id);return;}
+  if(e.target.id==='exportBtn'){exportCSV();return;}
+  if(e.target.id==='modeChk'){store.mode=e.target.checked?'adaptive':'order';save();renderAll();return;}
   if(e.target.id==='keyBtn'){store.key=!store.key;save();renderAll();return;}
   if(e.target.id==='resetBtn'){const b=e.target;
     if(b.classList.contains('arm')){store.items={};save();b.classList.remove('arm');b.textContent='Clear my answers';renderAll();}

@@ -13,6 +13,7 @@ advance, and must connect a visible detail to the principle that makes it right 
 | Justifications use Claim–Evidence–Reasoning | **CER** structures scientific explanation and gives a rubric for feedback (McNeill & Krajcik, 2008). |
 | ~40 % of items are fully accurate and must be defended | Measures **correct acceptance** as well as error detection, and prevents reflexive rejection. |
 | Missed misconceptions return in another format | Tests **transfer**, not recall of one picture. |
+| Next items are chosen for the student's level, estimated with a probit Rasch model | Practice stays at a productive difficulty: hard enough to stretch, easy enough to succeed (Rasch, 1960; Wilson et al., 2019). See `adaptive-practice.md`. |
 | Every claim is checked against the textbook; unverifiable items are withheld | **Scientific accuracy** is the safeguard for AI-generated learning material. |
 
 ## Where the errors come from: nine misconception families
@@ -60,10 +61,12 @@ The full rules and the schema are in [`../generator/GENERATE.md`](../generator/G
 - Coley, J. D., & Tanner, K. D. (2012). Common origins of diverse misconceptions: Cognitive principles and the development of biology thinking. *CBE—Life Sciences Education, 11*(3), 209–215.
 - Garvin-Doxas, K., & Klymkowsky, M. W. (2008). Understanding randomness and its impact on student learning. *CBE—Life Sciences Education, 7*(2), 227–233.
 - Kindfield, A. C. H. (1991). Confusing chromosome number and structure: A common student error. *Journal of Biological Education, 25*(3), 193–200.
+- Lord, F. M. (1980). *Applications of item response theory to practical testing problems.* Erlbaum.
 - McNeill, K. L., & Krajcik, J. (2008). Scientific explanations: Characterizing and evaluating the effects of teachers' instructional practices on student learning. *Journal of Research in Science Teaching, 45*(1), 53–78. https://doi.org/10.1002/tea.20201
 - Meir, E., Perry, J., Stal, D., Maruca, S., & Klopfer, E. (2005). How effective are simulated molecular-level experiments for teaching diffusion and osmosis? *Cell Biology Education, 4*(3), 235–248.
 - Odom, A. L. (1995). Secondary and college biology students' misconceptions about diffusion and osmosis. *The American Biology Teacher, 57*(7), 409–415.
 - Perkins, D. N., & Grotzer, T. A. (2005). Dimensions of causal understanding: The role of complex causal models in students' understanding of science. *Studies in Science Education, 41*(1), 117–166.
+- Rasch, G. (1960). *Probabilistic models for some intelligence and attainment tests.* Danish Institute for Educational Research.
 - Rector, M. A., Nehm, R. H., & Pearl, D. (2013). Learning the language of evolution: Lexical ambiguity and word meaning in student explanations. *Research in Science Education, 43*(3), 1107–1133.
 - Smith, J. P., diSessa, A. A., & Roschelle, J. (1993). Misconceptions reconceived: A constructivist analysis of knowledge in transition. *Journal of the Learning Sciences, 3*(2), 115–163.
 - Smith, M. K., & Knight, J. K. (2012). Using the Genetics Concept Assessment to document persistent conceptual difficulties in undergraduate genetics courses. *Genetics, 191*(1), 21–32.
@@ -71,3 +74,4 @@ The full rules and the schema are in [`../generator/GENERATE.md`](../generator/G
 - Tversky, A., & Kahneman, D. (1974). Judgment under uncertainty: Heuristics and biases. *Science, 185*(4157), 1124–1131.
 - Vosniadou, S., & Brewer, W. F. (1992). Mental models of the earth: A study of conceptual change in childhood. *Cognitive Psychology, 24*(4), 535–585.
 - Wilensky, U., & Resnick, M. (1999). Thinking in levels: A dynamic systems approach to making sense of the world. *Journal of Science Education and Technology, 8*(1), 3–19.
+- Wilson, R. C., Shenhav, A., Straccia, M., & Cohen, J. D. (2019). The eighty five percent rule for optimal learning. *Nature Communications, 10*, 4646.

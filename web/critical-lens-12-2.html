@@ -87,6 +87,7 @@ i.g sup{font-size:.68em;line-height:0}
 .legend span{display:flex;align-items:center;gap:6px}
 .legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
 .railnote{margin-top:14px;font-size:12px;color:var(--muted);line-height:1.45}
+.adapt{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.adapt .btn{width:100%}.adapt-note{font-size:12px;color:var(--muted);margin:8px 0 6px;line-height:1.45}.adapt-mode{font-size:12px;color:var(--ink-2);display:flex;gap:6px;align-items:center}#exportBtn{margin-right:6px}
 .reset{margin-top:12px;font-size:12px;padding:5px 9px;border-radius:6px;border:1px solid var(--line-strong);background:var(--surface);cursor:pointer}
 .reset.arm{border-color:var(--flag);color:var(--flag)}
 
@@ -251,6 +252,8 @@ details.transfer .a{margin:0;color:var(--ink-2);font-size:14px;border-top:1px da
         <span><i style="background:var(--flag)"></i>Missed or false alarm</span>
       </div>
       <p class="railnote">Progress is saved in this browser only.</p>
+      <div class="adapt" id="adapt"></div>
+      <button class="reset" id="exportBtn" type="button">Download my answers (CSV)</button>
       <button class="reset" id="resetBtn" type="button">Clear my answers</button>
     </aside>
     <main class="item" id="item"></main>
@@ -269,7 +272,7 @@ details.transfer .a{margin:0;color:var(--ink-2);font-size:14px;border-top:1px da
           <li>Errors are plausible: each matches a documented student misconception (blending, dominance as frequency, gambler’s fallacy, ignoring hemizygosity, applying 3:1 everywhere).</li>
           <li>Every item is checked against §12.2 text, and its feedback cites the subsection that settles it.</li>
           <li>Scoring separates error detection, correct acceptance and localization, matching the proposal’s three outcome measures.</li>
-          <li>Each item names related items and a transfer probe, so the same misconception can be retested in a different form. Difficulty 1–3 supports adaptive sampling.</li>
+          <li>Each item names related items and a transfer probe, so the same misconception can be retested in a different form. Each item has a difficulty level from 1 to 5, set with a written rubric by two independent raters; adaptive practice uses it to pick items at the student’s level.</li>
         </ul>
       </div>
     </div>
@@ -373,7 +376,7 @@ function punnett(c){
 
 /* ---------- items ---------- */
 const ITEMS=[
-/* 1 */{id:1,title:'Same look, different genes',lo:1,fmt:'Text',diff:1,verdict:'accurate',fam:'Recessive allele persists unseen',
+/* 1 */{id:1,title:'Same look, different genes',lo:1,fmt:'Text',diff:3,verdict:'accurate',fam:'Recessive allele persists unseen',
 prompt:'Explain how Mendel’s pod-color cross shows that genotype and phenotype are different things.',
 claims:[
 ['a',`Mendel crossed a true-breeding yellow-pod plant with a true-breeding green-pod plant, so each parent was homozygous for pod color.`],
@@ -389,7 +392,7 @@ keys:[`Uses the reappearance of green in the F2 as evidence that the allele was 
 transfer:{q:`True-breeding black guinea pigs are crossed with true-breeding white ones and all offspring are black. Is each black offspring genotypically identical to its black parent?`,a:`No. The black parent is BB and the offspring are Bb. They look the same, but crossing two offspring would bring white back in about 1/4 of the next generation.`}},
 related:[12,13,18,33,34,46,54,61,74]},
 
-/* 2 */{id:2,title:'What “dominant” means',lo:1,fmt:'Text',diff:2,verdict:'flawed',fam:'Dominance read as frequency or strength',
+/* 2 */{id:2,title:'What “dominant” means',lo:1,fmt:'Text',diff:3,verdict:'flawed',fam:'Dominance read as frequency or strength',
 prompt:'What does it mean for an allele to be dominant? Use human examples.',
 claims:[
 ['a',`A dominant allele determines the phenotype of a heterozygote; the trait of a recessive allele shows only in homozygous recessive individuals.`],
@@ -405,7 +408,7 @@ keys:[`Pinpoints the causal leap from “expressed in heterozygotes” to “bec
 transfer:{q:`Polydactyly (extra fingers) can be caused by a dominant allele, yet most people have five fingers. Does that contradict dominance?`,a:`No. The dominant allele is simply rare. Dominance tells you what a heterozygote looks like, not how many people carry the allele.`}},
 related:[12,19,31,36,52]},
 
-/* 3 */{id:3,title:'A homologous pair, labeled',lo:1,fmt:'Diagram',diff:2,verdict:'flawed',fam:'Homolog structure and allele position',
+/* 3 */{id:3,title:'A homologous pair, labeled',lo:1,fmt:'Diagram',diff:4,verdict:'flawed',fam:'Homolog structure and allele position',
 prompt:'Draw and explain a homologous chromosome pair in a pea plant, showing three genes.',
 fig:()=>{
   let s='';
@@ -434,7 +437,7 @@ keys:[`Identifies the swapped loci on homolog 2 as the error.`,`States that homo
 transfer:{q:`In which human cells could a “pair” of chromosomes legitimately differ in length and gene content?`,a:`Male cells, for the X and Y. They are the one non-homologous pair: the Y is much shorter and carries far fewer genes, sharing only a small region with the X.`}},
 related:[17,24,32]},
 
-/* 4 */{id:4,title:'The F1 self-cross',lo:2,fmt:'Punnett square',diff:1,verdict:'accurate',fam:'Counting heterozygote routes',
+/* 4 */{id:4,title:'The F1 self-cross',lo:2,fmt:'Punnett square',diff:3,verdict:'accurate',fam:'Counting heterozygote routes',
 prompt:'Use a Punnett square to predict the offspring of a Yy × Yy self-cross for seed color.',
 fig:()=>{
   const Y=(x,y)=>pea(x,y,17,'pea-y'), G=(x,y)=>pea(x,y,17,'pea-g');
@@ -459,7 +462,7 @@ keys:[`Explains why both heterozygous boxes count (two equally likely routes).`,
 transfer:{q:`In a Yy × Yy cross, what fraction of the yellow offspring are heterozygous?`,a:`2/3. Of the three yellow boxes, two are Yy and one is YY.`}},
 related:[5,6,25,26,35,38,65]},
 
-/* 5 */{id:5,title:'Three violet seedlings in a row',lo:2,fmt:'Punnett square',diff:2,verdict:'flawed',fam:'Ratios treated as guarantees',
+/* 5 */{id:5,title:'Three violet seedlings in a row',lo:2,fmt:'Punnett square',diff:4,verdict:'flawed',fam:'Ratios treated as guarantees',
 prompt:'A gardener crossed two Vv pea plants and has grown three seedlings so far, all violet. Predict the fourth.',
 fig:()=>{
   const V=(x,y)=>flower(x,y,15,'fl-violet'), W=(x,y)=>flower(x,y,15,'fl-white');
@@ -486,7 +489,7 @@ keys:[`Identifies the prediction for seedling 4 as the error.`,`Explains indepen
 transfer:{q:`A Vv × Vv pair has produced five violet offspring in a row. What is the probability the sixth is white?`,a:`Still 1/4. Each fertilization is independent.`}},
 related:[4,9,37,64]},
 
-/* 6 */{id:6,title:'Mendel’s F3 check',lo:2,fmt:'Diagram',diff:2,verdict:'accurate',fam:'Proportions within a phenotype class',
+/* 6 */{id:6,title:'Mendel’s F3 check',lo:2,fmt:'Diagram',diff:4,verdict:'accurate',fam:'Proportions within a phenotype class',
 prompt:'Summarize what Mendel found when he self-crossed his F2 plants, and why.',
 fig:()=>{
   let s='';
@@ -511,7 +514,7 @@ keys:[`Explains why it is 1/3 and 2/3 rather than 1/4 and 1/2.`,`Links breeding 
 transfer:{q:`You pick one yellow F2 seed at random and self it. What is the probability it produces at least some green offspring?`,a:`2/3, the probability that a yellow F2 plant is Yy.`}},
 related:[4,10,27,33,38,74]},
 
-/* 7 */{id:7,title:'Reading a test cross',lo:3,fmt:'Diagram',diff:1,verdict:'accurate',fam:'Test-cross logic',
+/* 7 */{id:7,title:'Reading a test cross',lo:3,fmt:'Diagram',diff:2,verdict:'accurate',fam:'Test-cross logic',
 prompt:'Show how a test cross reveals whether a round-seeded pea plant is RR or Rr.',
 fig:()=>{
   let s='';
@@ -535,7 +538,7 @@ keys:[`Explains why the partner must be homozygous recessive.`,`Matches each out
 transfer:{q:`A test cross of a tall pea plant (T dominant) gives 48 tall and 52 short offspring. What was the tall parent’s genotype?`,a:`Tt. A roughly 1 : 1 ratio means the unknown made T and t gametes in equal numbers.`}},
 related:[8,9,11,12,28,39,41,45,58]},
 
-/* 8 */{id:8,title:'Choosing a test-cross partner',lo:3,fmt:'Text',diff:1,verdict:'flawed',fam:'Test-cross logic',
+/* 8 */{id:8,title:'Choosing a test-cross partner',lo:3,fmt:'Text',diff:3,verdict:'flawed',fam:'Test-cross logic',
 prompt:'A breeder has a violet-flowered pea plant. How can they find out whether it is VV or Vv?',
 claims:[
 ['a',`Violet (${g('V')}) is dominant to white (${g('v')}), so a violet plant could be ${g('VV')} or ${g('Vv')}; its phenotype alone can’t tell you which.`],
@@ -551,7 +554,7 @@ keys:[`Identifies VV as the wrong partner, not just “a mistake in the cross.�
 transfer:{q:`Why doesn’t a cross with a Vv partner work as cleanly as one with vv?`,a:`A Vv partner can contribute V, which masks the unknown’s alleles in half the offspring. White offspring would appear even if the unknown were Vv × Vv (1/4) and none would appear if it were VV, so the result is harder to read and needs more offspring. Only vv shows the unknown’s gametes directly.`}},
 related:[7,9,28,39]},
 
-/* 9 */{id:9,title:'Three round offspring',lo:3,fmt:'Chart',diff:3,verdict:'flawed',fam:'Ratios treated as guarantees',
+/* 9 */{id:9,title:'Three round offspring',lo:3,fmt:'Chart',diff:4,verdict:'flawed',fam:'Ratios treated as guarantees',
 prompt:'A round pea plant was test-crossed with rr and gave three offspring, all round. What is its genotype?',
 fig:()=>{
   const vals=[1,2,3,4,5,6,7,8].map(n=>({n,v:Math.pow(.5,n)}));
@@ -582,7 +585,7 @@ keys:[`Calculates (1/2)³ = 1/8 for an Rr parent.`,`Explains that the conclusion
 transfer:{q:`How many all-round test-cross offspring would you need before the chance that an Rr parent could produce them falls below 1%?`,a:`7, since (1/2)⁷ = 1/128 ≈ 0.8%. Six gives 1/64 ≈ 1.6%.`}},
 related:[5,7,8,40]},
 
-/* 10 */{id:10,title:'An alkaptonuria pedigree',lo:3,fmt:'Pedigree',diff:3,verdict:'accurate',fam:'Pedigree inference',
+/* 10 */{id:10,title:'An alkaptonuria pedigree',lo:3,fmt:'Pedigree',diff:4,verdict:'accurate',fam:'Pedigree inference',
 prompt:'Assign genotypes to this pedigree for alkaptonuria, an autosomal recessive disorder (A = unaffected allele, a = disease allele).',
 fig:()=>{
   let s='';
@@ -612,7 +615,7 @@ keys:[`Uses offspring to infer parental genotypes.`,`Justifies A? for unaffected
 transfer:{q:`If II-1 has a child with an affected (aa) partner, what is the probability their first child is affected?`,a:`1/3. II-1 is Aa with probability 2/3, and an Aa × aa child is affected with probability 1/2: 2/3 × 1/2 = 1/3.`}},
 related:[6,11,42,43,44,72]},
 
-/* 11 */{id:11,title:'A pedigree with one label off',lo:3,fmt:'Pedigree',diff:2,verdict:'flawed',fam:'Pedigree inference',
+/* 11 */{id:11,title:'A pedigree with one label off',lo:3,fmt:'Pedigree',diff:4,verdict:'flawed',fam:'Pedigree inference',
 prompt:'Assign genotypes to this pedigree for an autosomal recessive disorder (A = unaffected allele, a = disease allele).',
 fig:()=>{
   let s='';
@@ -642,7 +645,7 @@ keys:[`Identifies II-2’s label as wrong.`,`Uses the aa parent (I-1), the aa ch
 transfer:{q:`An affected parent (aa) and an unaffected parent have an unaffected child. What is the child’s genotype, and how sure can you be?`,a:`Aa, with certainty. The child must have received a from the affected parent and must have an A to be unaffected.`}},
 related:[7,10,43]},
 
-/* 12 */{id:12,title:'What a carrier passes on',lo:1,fmt:'Text',diff:2,verdict:'flawed',fam:'Segregation is equal',
+/* 12 */{id:12,title:'What a carrier passes on',lo:1,fmt:'Text',diff:4,verdict:'flawed',fam:'Segregation is equal',
 prompt:'Explain what happens to a recessive allele in a heterozygous carrier.',
 claims:[
 ['a',`In a heterozygote for a gene with complete dominance, the recessive allele makes no contribution to the phenotype. Such heterozygotes are often called carriers.`],
@@ -658,7 +661,7 @@ keys:[`Says a heterozygote makes 1/2 dominant and 1/2 recessive gametes.`,`Deriv
 transfer:{q:`A Vv plant produces 1,000 pollen grains. About how many carry v? Would the number change if v were the dominant allele?`,a:`About 500, either way. Which allele is dominant has no effect on segregation.`}},
 related:[1,2,7,14,34,42,50]},
 
-/* 13 */{id:13,title:'Pink snapdragons',lo:4,fmt:'Diagram',diff:1,verdict:'accurate',fam:'Intermediate ≠ blending',
+/* 13 */{id:13,title:'Pink snapdragons',lo:4,fmt:'Diagram',diff:2,verdict:'accurate',fam:'Intermediate ≠ blending',
 prompt:'Explain the snapdragon flower-color cross and what it shows about inheritance.',
 fig:()=>{
   let s='';
@@ -683,7 +686,7 @@ keys:[`Uses F2 reappearance of red and white to rule out blending.`,`Explains wh
 transfer:{q:`Cross a pink snapdragon with a red one. Predict the offspring.`,a:`1 CRCR red : 1 CRCW pink.`}},
 related:[1,14,15,16,29,37,47]},
 
-/* 14 */{id:14,title:'Pink × white',lo:4,fmt:'Chart',diff:3,verdict:'flawed',fam:'Intermediate ≠ blending',
+/* 14 */{id:14,title:'Pink × white',lo:4,fmt:'Chart',diff:4,verdict:'flawed',fam:'Intermediate ≠ blending',
 prompt:'Predict the offspring of a pink snapdragon crossed with a white one.',
 fig:()=>{
   let s=T(20,26,'Tutor’s predicted offspring of pink × white','tt','start');
@@ -709,7 +712,7 @@ keys:[`Rejects “dilution” of alleles.`,`Gives the correct 1 pink : 1 white p
 transfer:{q:`After five generations of crossing pink × white and keeping only pink offspring, can pure red still be recovered? How?`,a:`Yes. Every pink plant still carries an unchanged CR. Self-crossing two pink plants gives 1/4 red (CRCR).`}},
 related:[12,13,29,47,56]},
 
-/* 15 */{id:15,title:'MN blood groups',lo:4,fmt:'Diagram',diff:2,verdict:'flawed',fam:'Codominance vs incomplete dominance',
+/* 15 */{id:15,title:'MN blood groups',lo:4,fmt:'Diagram',diff:3,verdict:'flawed',fam:'Codominance vs incomplete dominance',
 prompt:'Draw red blood cells for the three MN genotypes and explain codominance.',
 fig:()=>{
   let s='';
@@ -731,7 +734,7 @@ keys:[`Identifies the hybrid antigen in the heterozygote cell as the error.`,`St
 transfer:{q:`A child has type MN blood. Could both parents be type M?`,a:`No. Two LMLM parents can pass on only LM. At least one parent must carry LN.`}},
 related:[13,16,48,50,57]},
 
-/* 16 */{id:16,title:'Three ways a heterozygote can look',lo:4,fmt:'Table',diff:2,verdict:'accurate',fam:'Codominance vs incomplete dominance',
+/* 16 */{id:16,title:'Three ways a heterozygote can look',lo:4,fmt:'Table',diff:4,verdict:'accurate',fam:'Codominance vs incomplete dominance',
 prompt:'Make a table comparing complete dominance, incomplete dominance and codominance for a heterozygote × heterozygote cross.',
 figHTML:()=>`<table class="dtable"><thead><tr><th>Pattern</th><th>Heterozygote phenotype</th><th>Example</th><th>Genotypic ratio</th><th>Phenotypic ratio</th></tr></thead><tbody>
 <tr class="hit" data-c="a" tabindex="0" role="button"><td><b>Complete dominance</b></td><td>Same as homozygous dominant</td><td>${g('Yy')}: yellow seeds</td><td class="num">1 : 2 : 1</td><td class="num">3 : 1</td></tr>
@@ -750,7 +753,7 @@ keys:[`Defends the constant 1 : 2 : 1 genotypic ratio.`,`Explains why the phenot
 transfer:{q:`A heterozygote cross gives a 1 : 2 : 1 phenotypic ratio. Which patterns could explain it, and what observation tells them apart?`,a:`Incomplete dominance or codominance. Look at the heterozygote: an intermediate phenotype means incomplete dominance; both parental traits fully present means codominance.`}},
 related:[13,15,25,48,49]},
 
-/* 17 */{id:17,title:'Rabbit coat-color alleles',lo:4,fmt:'Diagram',diff:2,verdict:'flawed',fam:'Diploid individual, many population alleles',
+/* 17 */{id:17,title:'Rabbit coat-color alleles',lo:4,fmt:'Diagram',diff:4,verdict:'flawed',fam:'Diploid individual, many population alleles',
 prompt:'Diagram the rabbit coat-color allelic series and give an example of a carrier rabbit.',
 fig:()=>{
   let s='';
@@ -776,7 +779,7 @@ keys:[`Identifies Rabbit D’s three-allele genotype as the error.`,`Explains di
 transfer:{q:`How many different genotypes are possible in a rabbit population with these four alleles?`,a:`10: four homozygotes plus six heterozygotes. Each rabbit has just one of these genotypes.`}},
 related:[3,18,32,51,52,58,68]},
 
-/* 18 */{id:18,title:'The Himalayan rabbit’s dark ears',lo:4,fmt:'Diagram',diff:3,verdict:'flawed',fam:'Environment changes phenotype, not genotype',
+/* 18 */{id:18,title:'The Himalayan rabbit’s dark ears',lo:4,fmt:'Diagram',diff:4,verdict:'flawed',fam:'Environment changes phenotype, not genotype',
 prompt:'Explain why Himalayan rabbits have dark ears, nose, feet and tail but white bodies.',
 fig:()=>{
   let s='';
@@ -802,7 +805,7 @@ keys:[`Identifies the genotype-change claim (sentence or ear label) as the error
 transfer:{q:`A patch on a Himalayan rabbit’s warm flank is shaved and kept cool with an ice pack while the fur regrows. What color is the new fur, and has the genotype changed?`,a:`Dark. The product works in the cooled skin. The genotype is still chch.`}},
 related:[1,17,70]},
 
-/* 19 */{id:19,title:'Legs where antennae should be',lo:4,fmt:'Diagram',diff:2,verdict:'flawed',fam:'Dominance read as frequency or strength',
+/* 19 */{id:19,title:'Legs where antennae should be',lo:4,fmt:'Diagram',diff:4,verdict:'flawed',fam:'Dominance read as frequency or strength',
 prompt:'Explain the Antennapedia mutation in Drosophila and its pattern of inheritance.',
 fig:()=>{
   const head=(cx)=>`<circle cx="${cx}" cy="128" r="48" class="obj" ${F('fly')}/><ellipse cx="${cx-38}" cy="130" rx="17" ry="27" class="obj" ${F('eye-red')}/><ellipse cx="${cx+38}" cy="130" rx="17" ry="27" class="obj" ${F('eye-red')}/>`;
@@ -829,7 +832,7 @@ keys:[`Identifies the homozygosity claim and its premise as the error.`,`Explain
 transfer:{q:`A fly heterozygous for a new mutation shows the mutant phenotype. Its wild-type sibling doesn’t. Is the mutation dominant or recessive?`,a:`Dominant, since one copy is enough to change the phenotype. One possible mechanism is the product being made where it normally isn’t, as in Antennapedia.`}},
 related:[2,20,69]},
 
-/* 20 */{id:20,title:'One allele is enough',lo:4,fmt:'Text',diff:3,verdict:'accurate',fam:'Hemizygous and haploid expression',
+/* 20 */{id:20,title:'One allele is enough',lo:4,fmt:'Text',diff:4,verdict:'accurate',fam:'Hemizygous and haploid expression',
 prompt:'Explain how drug resistance alleles of the malaria parasite’s dhps gene relate to multiple alleles and dominance.',
 claims:[
 ['a',`${g('Plasmodium falciparum')} is haploid during the stage that infects humans, so each parasite carries only one allele of the ${g('dhps')} gene.`],
@@ -844,7 +847,7 @@ keys:[`Defends “one allele is enough” using haploidy.`,`Links varying resist
 transfer:{q:`A diploid human and a haploid parasite each have one copy of an allele that acts recessively in diploids. Which shows the trait?`,a:`The haploid parasite, which has no second allele to mask it. The heterozygous human doesn’t.`}},
 related:[19,24,77]},
 
-/* 21 */{id:21,title:'White-eyed mother, red-eyed father',lo:4,fmt:'Punnett square',diff:2,verdict:'accurate',fam:'Hemizygous and haploid expression',
+/* 21 */{id:21,title:'White-eyed mother, red-eyed father',lo:4,fmt:'Punnett square',diff:3,verdict:'accurate',fam:'Hemizygous and haploid expression',
 prompt:'Use a Punnett square for a white-eyed female fruit fly crossed with a red-eyed male.',
 fig:()=>{
   const R=(x,y)=>eye(x,y,'eye-red'), Wh=(x,y)=>eye(x,y,'eye-white');
@@ -868,7 +871,7 @@ keys:[`Explains that sons get their X from their mother.`,`Uses hemizygosity to 
 transfer:{q:`What is the result of the reciprocal cross: an XWXW female with an XwY male?`,a:`All offspring are red-eyed: daughters XWXw (carriers) and sons XWY.`}},
 related:[22,23,24,30,53,59,66,67]},
 
-/* 22 */{id:22,title:'Carrier female × white-eyed male',lo:4,fmt:'Punnett + chart',diff:2,verdict:'flawed',fam:'Hemizygous and haploid expression',
+/* 22 */{id:22,title:'Carrier female × white-eyed male',lo:4,fmt:'Punnett + chart',diff:4,verdict:'flawed',fam:'Hemizygous and haploid expression',
 prompt:'Predict the offspring of a red-eyed female that is heterozygous (carrier) and a white-eyed male.',
 fig:()=>{
   const R=(x,y)=>eye(x,y,'eye-red'), Wh=(x,y)=>eye(x,y,'eye-white');
@@ -900,7 +903,7 @@ keys:[`Identifies the female bars (and sentence 2) as the error.`,`Uses the XwXw
 transfer:{q:`A white-eyed female (XwXw) is crossed with a red-eyed male. Can any daughter be white-eyed?`,a:`No. Every daughter gets XW from her father and is a red-eyed carrier. The father is what makes the difference from this item.`}},
 related:[21,23]},
 
-/* 23 */{id:23,title:'Hemophilia risk for a carrier’s children',lo:4,fmt:'Probability tree',diff:3,verdict:'flawed',fam:'Hemizygous and haploid expression',
+/* 23 */{id:23,title:'Hemophilia risk for a carrier’s children',lo:4,fmt:'Probability tree',diff:5,verdict:'flawed',fam:'Hemizygous and haploid expression',
 prompt:'A carrier mother and an unaffected father want to know the chance that each child will have hemophilia. Draw a probability tree.',
 cap:()=>`Cross: carrier mother ${g('X{H}X{h}')} × unaffected father ${g('X{H}Y')}`,
 fig:()=>{
@@ -933,7 +936,7 @@ keys:[`Identifies the father node (or the affected-daughter leaf) as the error.`
 transfer:{q:`A man with hemophilia (XhY) and a non-carrier woman have children. What is the chance a son is affected? That a daughter is a carrier?`,a:`Son: 0, since he gets the father’s Y and an XH from his mother. Daughter: 1, since every daughter gets the father’s Xh.`}},
 related:[21,22,30,53,54,71]},
 
-/* 24 */{id:24,title:'When females are hemizygous',lo:4,fmt:'Text',diff:3,verdict:'accurate',fam:'Hemizygous and haploid expression',
+/* 24 */{id:24,title:'When females are hemizygous',lo:4,fmt:'Text',diff:4,verdict:'accurate',fam:'Hemizygous and haploid expression',
 prompt:'Does sex-linked inheritance always affect males more than females? Explain.',
 claims:[
 ['a',`No. In birds, the female has two different sex chromosomes and the male has a matching pair.`],
@@ -948,7 +951,7 @@ keys:[`Defends the bird claim by naming hemizygosity as the cause.`,`Explains wh
 transfer:{q:`In a bird species, a recessive sex-linked trait appears in a hen, but neither of her parents shows it. Which parent passed her the allele?`,a:`Her father. The male has two copies and can be a hidden carrier, while the mother is hemizygous and would have shown the trait herself.`}},
 related:[3,20,21]},
 
-/* 25 */{id:25,title:'Curly wings',lo:4,fmt:'Chart',diff:3,verdict:'flawed',fam:'Lethal alleles change observed ratios',
+/* 25 */{id:25,title:'Curly wings',lo:4,fmt:'Chart',diff:5,verdict:'flawed',fam:'Lethal alleles change observed ratios',
 prompt:'Two Curly-winged fruit flies (Cy/+) are crossed. What do you expect among the adult offspring?',
 fig:()=>{
   let s='';
@@ -978,7 +981,7 @@ principle:`Remove genotypes that don’t survive before computing observed ratio
 keys:[`Identifies the 3 : 1 bars and sentence 3 as the error.`,`Removes Cy/Cy from the survivors.`,`Gives 2 : 1.`],
 transfer:{q:`What ratio of Curly to wild-type adults do you expect from Cy/+ × +/+?`,a:`1 : 1. No Cy/Cy offspring can form, so nothing is lost to lethality.`}},
 related:[4,16,31,55,60,76]},
-/* 26 — adapted from tonylexfi item 12.2-punnett-01 */{id:26,title:'Reading the F2 square',lo:2,fmt:'Punnett square',diff:1,verdict:'flawed',fam:'Genotype vs phenotype ratios',
+/* 26 — adapted from tonylexfi item 12.2-punnett-01 */{id:26,title:'Reading the F2 square',lo:2,fmt:'Punnett square',diff:3,verdict:'flawed',fam:'Genotype vs phenotype ratios',
 prompt:'Use a Punnett square to predict the F2 of Mendel’s seed-color cross, Yy × Yy.',
 fig:()=>{
   const Y=(x,y)=>pea(x,y,17,'pea-y'), G=(x,y)=>pea(x,y,17,'pea-g');
@@ -1001,7 +1004,7 @@ keys:[`Marks sentence 2, not the square.`,`Separates genotypic ratio (1:2:1) fro
 transfer:{q:`In a cross where the heterozygote looks different from both homozygotes, would 1:2:1 be the phenotypic ratio?`,a:`Yes. With incomplete dominance (pink snapdragons), each genotype has its own phenotype, so the phenotypic ratio equals the genotypic ratio, 1 : 2 : 1.`}},
 related:[4,27,36,37]},
 
-/* 27 — adapted from tbontb599 item 8 */{id:27,title:'Which yellow plant is a carrier?',lo:2,fmt:'Text',diff:3,verdict:'flawed',fam:'Proportions within a phenotype class',
+/* 27 — adapted from tbontb599 item 8 */{id:27,title:'Which yellow plant is a carrier?',lo:2,fmt:'Text',diff:5,verdict:'flawed',fam:'Proportions within a phenotype class',
 prompt:'A yellow-seeded plant from a Yy × Yy cross is picked at random. What is the chance it carries the green allele?',
 claims:[
 ['a',`From a ${g('Yy')} × ${g('Yy')} cross, offspring are expected to be 1/4 ${g('YY')}, 1/2 ${g('Yy')} and 1/4 ${g('yy')}.`],
@@ -1017,7 +1020,7 @@ keys:[`Notes that knowing the phenotype removes the yy box.`,`Recounts among the
 transfer:{q:`Two unaffected parents who are both carriers of a recessive disease have an unaffected child. What is the chance that child is a carrier?`,a:`2/3. Among the three unaffected genotypes (AA, Aa, Aa), two are carriers.`}},
 related:[6,26,60]},
 
-/* 28 — adapted from tbontb599 item 7 */{id:28,title:'Yellow × green',lo:3,fmt:'Text',diff:1,verdict:'flawed',fam:'Test-cross logic',
+/* 28 — adapted from tbontb599 item 7 */{id:28,title:'Yellow × green',lo:3,fmt:'Text',diff:3,verdict:'flawed',fam:'Test-cross logic',
 prompt:'What offspring do you expect if a Yy pea plant is crossed with a yy plant?',
 claims:[
 ['a',`The ${g('Yy')} parent makes ${g('Y')} and ${g('y')} gametes in equal numbers; the ${g('yy')} parent makes only ${g('y')} gametes.`],
@@ -1033,7 +1036,7 @@ keys:[`Marks sentence 2.`,`Derives 1 : 1 from the gametes in sentence 1.`,`Links
 transfer:{q:`What ratio would YY × yy give?`,a:`All offspring are Yy and yellow; no green appears.`}},
 related:[7,8,41]},
 
-/* 29 — adapted from tbontb599 item 15 */{id:29,title:'Pink × pink',lo:4,fmt:'Text',diff:2,verdict:'flawed',fam:'Intermediate ≠ blending',
+/* 29 — adapted from tbontb599 item 15 */{id:29,title:'Pink × pink',lo:4,fmt:'Text',diff:3,verdict:'flawed',fam:'Intermediate ≠ blending',
 prompt:'Two pink snapdragons are crossed. What flower colors appear in the offspring, and in what ratio?',
 claims:[
 ['a',`Pink snapdragons are heterozygous, ${g('C{R}C{W}')}, because neither allele fully masks the other.`],
@@ -1049,7 +1052,7 @@ keys:[`Marks sentence 3.`,`Gives 1 red : 2 pink : 1 white.`,`Explains why the he
 transfer:{q:`Two MN blood-group heterozygotes have children. What blood-group ratio is expected?`,a:`1 M : 2 MN : 1 N. With codominance, too, the heterozygote has its own phenotype.`}},
 related:[13,14,56]},
 
-/* 30 — adapted from tbontb599 item 21 */{id:30,title:'A father with hemophilia',lo:4,fmt:'Text',diff:2,verdict:'flawed',fam:'Hemizygous and haploid expression',
+/* 30 — adapted from tbontb599 item 21 */{id:30,title:'A father with hemophilia',lo:4,fmt:'Text',diff:3,verdict:'flawed',fam:'Hemizygous and haploid expression',
 prompt:'A man with hemophilia (XʰY) and a woman who is not a carrier (Xᴴ Xᴴ) have children. Which children could be affected?',
 claims:[
 ['a',`Hemophilia is X-linked recessive, so a male with one ${g('X{h}')} allele has the disease.`],
@@ -1065,7 +1068,7 @@ keys:[`Marks sentence 2.`,`States that fathers pass Y to sons and X to daughters
 transfer:{q:`One of those carrier daughters has a son with an unaffected man. What is the chance the son has hemophilia?`,a:`1/2. The son gets one of his mother’s two X chromosomes, and one carries Xʰ.`}},
 related:[21,23,59]},
 
-/* 31 — adapted from tbontb599 item 25 (made accurate) */{id:31,title:'A lethal allele that is passed on',lo:4,fmt:'Text',diff:3,verdict:'accurate',fam:'Dominance read as frequency or strength',
+/* 31 — adapted from tbontb599 item 25 (made accurate) */{id:31,title:'A lethal allele that is passed on',lo:4,fmt:'Text',diff:4,verdict:'accurate',fam:'Dominance read as frequency or strength',
 prompt:'If a dominant allele is lethal, how can it still be passed from parent to child?',
 claims:[
 ['a',`An individual with even one copy of a dominant lethal allele is affected, so there are no unaffected carriers.`],
@@ -1096,7 +1099,7 @@ keys:[`Defends “homozygous = two identical alleles,” not one allele.`,`Separ
 transfer:{q:`A fruit-fly population carries five different alleles of an eye-color gene. What is the largest number of these alleles found in one fly’s body cells, and in one of its sperm?`,a:`Two in a body cell, since the fly is diploid, and one in a sperm, since gametes are haploid. The other alleles exist only in other flies.`}},
 related:[3,17]},
 
-/* 33 — elevated from tbontb599 #2 */{id:33,title:'What a phenotype tells you',lo:1,fmt:'Table',diff:2,verdict:'flawed',fam:'Dominant phenotype read as homozygous',
+/* 33 — elevated from tbontb599 #2 */{id:33,title:'What a phenotype tells you',lo:1,fmt:'Table',diff:4,verdict:'flawed',fam:'Dominant phenotype read as homozygous',
 prompt:'Make a table showing what a pea plant’s phenotype tells you about its genotype, and whether the plant breeds true.',
 figHTML:()=>`<table class="dtable"><thead><tr><th>Trait</th><th>Phenotype</th><th>Possible genotype(s)</th><th>Breeds true when self-crossed?</th></tr></thead><tbody>
 <tr class="hit" data-c="r1" tabindex="0" role="button"><td>Flower color</td><td>Violet</td><td class="num">${g('VV')} or ${g('Vv')}</td><td>Only if ${g('VV')}</td></tr>
@@ -1118,7 +1121,7 @@ keys:[`Marks the yellow-seed row, not the claims.`,`Points out that yellow, like
 transfer:{q:`A breeder takes 30 round-seeded plants from an Rr × Rr cross and self-crosses each one. About how many will produce some wrinkled seeds?`,a:`About 20. Two-thirds of the round offspring are Rr and will segregate; only the RR third breeds true.`}},
 related:[1,6,45,46]},
 
-/* 34 — elevated from tbontb599 #3 */{id:34,title:'Where the green seeds went',lo:1,fmt:'Diagram',diff:1,verdict:'flawed',fam:'Recessive allele persists unseen',
+/* 34 — elevated from tbontb599 #3 */{id:34,title:'Where the green seeds went',lo:1,fmt:'Diagram',diff:4,verdict:'flawed',fam:'Recessive allele persists unseen',
 prompt:'Draw Mendel’s seed-color cross from the true-breeding parents to the F2, and explain where the green F2 seeds come from.',
 fig:()=>{
   let s='';
@@ -1144,7 +1147,7 @@ keys:[`Marks sentence 2 and the F1 labels.`,`Explains that each F1 plant receive
 transfer:{q:`True-breeding round (RR) and wrinkled (rr) plants are crossed. You self-cross one F1 plant chosen at random and grow many of its seeds. Will any be wrinkled?`,a:`Yes, about one-quarter. Every F1 plant is Rr, so whichever one you pick segregates about 3 round : 1 wrinkled.`}},
 related:[1,12,35]},
 
-/* 35 — elevated from tbontb599 #4 */{id:35,title:'Violet × white, true-breeding',lo:2,fmt:'Punnett square',diff:1,verdict:'accurate',fam:'Parental gametes vs offspring genotypes',
+/* 35 — elevated from tbontb599 #4 */{id:35,title:'Violet × white, true-breeding',lo:2,fmt:'Punnett square',diff:3,verdict:'accurate',fam:'Parental gametes vs offspring genotypes',
 prompt:'Use a Punnett square for a cross between a true-breeding violet-flowered pea plant and a true-breeding white-flowered one.',
 fig:()=>{
   const V=(x,y)=>flower(x,y,15,'fl-violet');
@@ -1167,7 +1170,7 @@ keys:[`Defends the “monohybrid” label using its definition.`,`Explains the i
 transfer:{q:`A true-breeding round-seeded plant (RR) is crossed with a true-breeding wrinkled one (rr). What fraction of the F1 is heterozygous? What fraction of the F2, from selfing the F1?`,a:`All of the F1 (Rr), and half of the F2 (1 RR : 2 Rr : 1 rr).`}},
 related:[4,34]},
 
-/* 36 — elevated from tbontb599 #5 */{id:36,title:'Counting alleles in the F2',lo:2,fmt:'Chart',diff:3,verdict:'flawed',fam:'Dominance read as frequency or strength',
+/* 36 — elevated from tbontb599 #5 */{id:36,title:'Counting alleles in the F2',lo:2,fmt:'Chart',diff:5,verdict:'flawed',fam:'Dominance read as frequency or strength',
 prompt:'For an Rr × Rr seed-shape cross, chart the expected genotypes, phenotypes and alleles among 400 offspring.',
 fig:()=>{
   const x0=80,x1=620,y0=50,y1=250,max=800,H=y1-y0;
@@ -1219,7 +1222,7 @@ keys:[`Marks sentence 1 and the pale-violet boxes.`,`States that Vv and VV peas 
 transfer:{q:`Two plants of another species, both heterozygous for a flower-color gene, give offspring in a 1 deep : 2 pale : 1 white ratio. What does that say about this gene, compared with pea flower color?`,a:`Neither allele is completely dominant here (incomplete dominance), so the heterozygote has its own phenotype. In peas, Vv looks the same as VV.`}},
 related:[26,13,5]},
 
-/* 38 — elevated from tbontb599 #6 */{id:38,title:'One box too many?',lo:2,fmt:'Punnett square',diff:2,verdict:'flawed',fam:'Counting heterozygote routes',
+/* 38 — elevated from tbontb599 #6 */{id:38,title:'One box too many?',lo:2,fmt:'Punnett square',diff:4,verdict:'flawed',fam:'Counting heterozygote routes',
 prompt:'Set up a Punnett square for Yy × Yy and give the genotype and phenotype ratios.',
 fig:()=>{
   const Y=(x,y)=>pea(x,y,17,'pea-y'), G=(x,y)=>pea(x,y,17,'pea-g');
@@ -1244,7 +1247,7 @@ keys:[`Marks sentence 4 and the crossed-out box.`,`Explains that Y-egg + y-polle
 transfer:{q:`Two parents are both heterozygous (Aa) for cystic fibrosis. What is the chance their child is a heterozygous carrier, and why isn’t it 1/3?`,a:`1/2. Aa arises from an A egg with an a sperm or an a egg with an A sperm, two of the four equally likely combinations.`}},
 related:[4,6]},
 
-/* 39 — elevated from tbontb599 #9 (sibling of 7 and 8: table, compares partners) */{id:39,title:'Comparing test-cross partners',lo:3,fmt:'Table',diff:3,verdict:'accurate',fam:'Test-cross logic',
+/* 39 — elevated from tbontb599 #9 (sibling of 7 and 8: table, compares partners) */{id:39,title:'Comparing test-cross partners',lo:3,fmt:'Table',diff:4,verdict:'accurate',fam:'Test-cross logic',
 prompt:'A breeder wants to know whether a violet-flowered pea plant is VV or Vv. Compare possible crossing partners in a table.',
 figHTML:()=>`<table class="dtable"><thead><tr><th>Partner</th><th>If the unknown is ${g('VV')}</th><th>If the unknown is ${g('Vv')}</th><th>Tells them apart?</th></tr></thead><tbody>
 <tr class="hit" data-c="t1" tabindex="0" role="button"><td><b>White</b> (${g('vv')})</td><td>all violet</td><td>about 1/2 white</td><td>Yes (standard test cross)</td></tr>
@@ -1265,7 +1268,7 @@ keys:[`Defends the Vv row: white can appear (1/4), but all-violet results are we
 transfer:{q:`If the unknown is Vv, how likely are 4 violet offspring in a row with a Vv partner? With a vv partner?`,a:`(3/4)⁴ ≈ 0.32 with a Vv partner, against (1/2)⁴ = 1/16 ≈ 0.06 with vv. The white partner exposes a heterozygote much sooner.`}},
 related:[8,7]},
 
-/* 40 — elevated from tbontb599 #10 (sibling of 9: the opposite error) */{id:40,title:'Eleven violet, one white',lo:3,fmt:'Chart',diff:3,verdict:'flawed',fam:'Ratios treated as guarantees',
+/* 40 — elevated from tbontb599 #10 (sibling of 9: the opposite error) */{id:40,title:'Eleven violet, one white',lo:3,fmt:'Chart',diff:4,verdict:'flawed',fam:'Ratios treated as guarantees',
 prompt:'A violet pea plant was test-crossed with a white (vv) plant and gave 11 violet and 1 white offspring. Is the violet parent VV or Vv?',
 fig:()=>{
   const x0=80,x1=370,y0=50,y1=250,max=12,H=y1-y0;
@@ -1292,7 +1295,7 @@ keys:[`Marks sentence 3 and the tutor’s annotation.`,`Traces the white plant�
 transfer:{q:`A round pea plant test-crossed with rr gives 9 round and 1 wrinkled offspring. Could the round parent be RR?`,a:`No. The wrinkled offspring is rr, so it got an r from the round parent, which is Rr. The 9 : 1 split is chance variation in a small sample.`}},
 related:[9,45]},
 
-/* 41 — elevated from tbontb599 #11 (sibling of 28: Punnett, accurate) */{id:41,title:'Yellow × green, square and counts',lo:3,fmt:'Punnett square',diff:1,verdict:'accurate',fam:'Test-cross logic',
+/* 41 — elevated from tbontb599 #11 (sibling of 28: Punnett, accurate) */{id:41,title:'Yellow × green, square and counts',lo:3,fmt:'Punnett square',diff:3,verdict:'accurate',fam:'Test-cross logic',
 prompt:'Draw the Punnett square for Yy × yy, then compare it with a real count of 8 seeds: 5 yellow and 3 green.',
 fig:()=>{
   const Y=(x,y)=>pea(x,y,17,'pea-y'), G=(x,y)=>pea(x,y,17,'pea-g');
@@ -1316,7 +1319,7 @@ keys:[`Defends sentence 3: the cross produces no YY, so each genotype maps to on
 transfer:{q:`An Rr × rr cross gives 3 round and 5 wrinkled seeds out of eight. Does this suggest the round parent was not Rr?`,a:`No. The wrinkled seeds show the round parent carries r, and 3 : 5 is an ordinary chance deviation from 4 : 4 in eight seeds.`}},
 related:[28,7]},
 
-/* 42 — elevated from tbontb599 #12 */{id:42,title:'Unaffected parents, affected child',lo:3,fmt:'Text',diff:1,verdict:'flawed',fam:'Recessive allele persists unseen',
+/* 42 — elevated from tbontb599 #12 */{id:42,title:'Unaffected parents, affected child',lo:3,fmt:'Text',diff:2,verdict:'flawed',fam:'Recessive allele persists unseen',
 prompt:'Can two parents who do not have cystic fibrosis have a child who does?',
 claims:[
 ['a',`Cystic fibrosis is inherited as a recessive trait, so a child with the disorder is homozygous recessive.`],
@@ -1332,7 +1335,7 @@ keys:[`Marks sentence 2.`,`Names heterozygous parents as the route to an affecte
 transfer:{q:`Two unaffected parents have a child with phenylketonuria, a recessive disorder. What is the chance their next child also has it?`,a:`1/4. The affected child shows that both parents are heterozygous, and each child is an independent fertilization.`}},
 related:[10,12,43,44]},
 
-/* 43 — elevated from tbontb599 #13 (sibling of 10: new family, different doubts) */{id:43,title:'An affected mother’s family',lo:3,fmt:'Pedigree',diff:2,verdict:'accurate',fam:'Pedigree inference',
+/* 43 — elevated from tbontb599 #13 (sibling of 10: new family, different doubts) */{id:43,title:'An affected mother’s family',lo:3,fmt:'Pedigree',diff:4,verdict:'accurate',fam:'Pedigree inference',
 prompt:'Assign genotypes in this pedigree for alkaptonuria, an autosomal recessive disorder (A = unaffected allele, a = disease allele).',
 fig:()=>{
   let s='';
@@ -1361,7 +1364,7 @@ keys:[`Defends Aa for generation III using the aa mother.`,`Defends A? for II-3:
 transfer:{q:`If II-3 were Aa, what is the chance that two children of II-2 and II-3 would both be unaffected?`,a:`(1/2)² = 1/4. That is too likely to rule out Aa, which is why II-3 stays A?.`}},
 related:[10,11,42,44]},
 
-/* 44 — elevated from tonylexfi 12.2-pedigree-08 */{id:44,title:'A condition that skips the parents',lo:3,fmt:'Pedigree',diff:3,verdict:'flawed',fam:'Pedigree inference',
+/* 44 — elevated from tonylexfi 12.2-pedigree-08 */{id:44,title:'A condition that skips the parents',lo:3,fmt:'Pedigree',diff:4,verdict:'flawed',fam:'Pedigree inference',
 prompt:'A rare condition appears in one son of an unaffected couple. Analyze the pedigree and assign genotypes using the alleles A and a.',
 fig:()=>{
   let s='';
@@ -1388,7 +1391,7 @@ keys:[`Marks sentence 2 and the tutor’s labels.`,`Uses sentence 3: aa parents 
 transfer:{q:`In another family, an affected mother and an unaffected father have one affected and two unaffected children. Can you tell from this alone whether the condition is dominant or recessive?`,a:`No. Both fit: a dominant allele from the mother (Aa × aa) or a recessive one (aa mother × Aa father). More of the family is needed; an affected child of two unaffected parents would point to recessive.`}},
 related:[43,10,42]},
 
-/* 45 — elevated from tonylexfi 12.2-testcross-03 (made flawed) */{id:45,title:'A test-cross flowchart',lo:3,fmt:'Diagram',diff:2,verdict:'flawed',fam:'Test-cross logic',
+/* 45 — elevated from tonylexfi 12.2-testcross-03 (made flawed) */{id:45,title:'A test-cross flowchart',lo:3,fmt:'Diagram',diff:4,verdict:'flawed',fam:'Test-cross logic',
 prompt:'A student has a yellow-seeded pea plant and doesn’t know whether it is YY or Yy. Make a decision flowchart for finding out.',
 fig:()=>{
   const nd=(x,y,w,h,l1,l2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" class="box"/>`+T(x+w/2,y+(l2?24:h/2+5),l1,'tt')+(l2?T(x+w/2,y+44,l2,'tm'):'');
@@ -1417,7 +1420,7 @@ keys:[`Marks sentence 4 and the outcome-A conclusion box.`,`States that all offs
 transfer:{q:`A breeder test-crosses a violet plant with a white (vv) plant and gets only violet offspring, then self-crosses one of those offspring. What should she expect?`,a:`About 3 violet : 1 white. Every test-cross offspring is Vv, carrying the tester’s v.`}},
 related:[7,40,33]},
 
-/* 46 — elevated from tonylexfi 12.2-genopheno-10 (sibling of 1 and 33: human trait) */{id:46,title:'Two siblings with a widow’s peak',lo:1,fmt:'Text',diff:1,verdict:'accurate',fam:'Dominant phenotype read as homozygous',
+/* 46 — elevated from tonylexfi 12.2-genopheno-10 (sibling of 1 and 33: human trait) */{id:46,title:'Two siblings with a widow’s peak',lo:1,fmt:'Text',diff:3,verdict:'accurate',fam:'Dominant phenotype read as homozygous',
 prompt:'My sister and I both have a widow’s peak. Do we have the same genotype for it?',
 claims:[
 ['a',`Widow’s peak is inherited as a dominant trait, so one copy of the allele is enough to produce it.`],
@@ -1433,7 +1436,7 @@ keys:[`Defends sentence 2 using dominance.`,`Defends sentence 3 with two heteroz
 transfer:{q:`Two violet-flowered pea plants produce some white-flowered offspring. What are the parents’ genotypes, and are their violet offspring all genotypically alike?`,a:`Both parents are Vv. Their violet offspring are not all alike: about 1/3 are VV and 2/3 are Vv.`}},
 related:[33,1]},
 
-/* 47 — elevated from tbontb599 #14 */{id:47,title:'Pink × red',lo:4,fmt:'Punnett square',diff:1,verdict:'accurate',fam:'Intermediate ≠ blending',
+/* 47 — elevated from tbontb599 #14 */{id:47,title:'Pink × red',lo:4,fmt:'Punnett square',diff:3,verdict:'accurate',fam:'Intermediate ≠ blending',
 prompt:'A pink snapdragon is crossed with a red one. Use a Punnett square to predict the offspring.',
 fig:()=>{
   const Rd=(x,y)=>flower(x,y,17,'fl-red'), Pk=(x,y)=>flower(x,y,17,'fl-pink');
@@ -1456,7 +1459,7 @@ keys:[`Derives the 1 : 1 ratio from the two gamete types of the pink parent.`,`D
 transfer:{q:`In a plant where flower color shows incomplete dominance, a cream-flowered heterozygote is crossed with a yellow homozygote. A student predicts “all offspring a slightly paler yellow.” What do you predict instead?`,a:`Half yellow (homozygous, identical to the yellow parent) and half cream (heterozygous). No new paler shade appears, because each offspring receives one whole allele from each parent.`}},
 related:[13,56,14]},
 
-/* 48 — elevated from tbontb599 #16 */{id:48,title:'Drawing the pink heterozygote',lo:4,fmt:'Diagram',diff:2,verdict:'flawed',fam:'Codominance vs incomplete dominance',
+/* 48 — elevated from tbontb599 #16 */{id:48,title:'Drawing the pink heterozygote',lo:4,fmt:'Diagram',diff:3,verdict:'flawed',fam:'Codominance vs incomplete dominance',
 prompt:'Draw the flower of a heterozygous snapdragon from a red × white cross and explain what it shows.',
 fig:()=>{
   const sect=(x,y,r)=>{let s='';for(let k=0;k<5;k++){const a=(k*72-90)*Math.PI/180;s+=`<circle cx="${(x+Math.cos(a)*r*.55).toFixed(1)}" cy="${(y+Math.sin(a)*r*.55).toFixed(1)}" r="${(r*.5).toFixed(1)}" class="obj" ${F(k%2?'fl-white':'fl-red')}/>`;}return s+`<circle cx="${x}" cy="${y}" r="${(r*.26).toFixed(1)}" ${F('fl-center')}/>`;};
@@ -1480,7 +1483,7 @@ keys:[`Marks the heterozygote drawing and sentence 3.`,`States that the snapdrag
 transfer:{q:`A heterozygous cow has a coat with a mixture of red hairs and white hairs, while its homozygous parents are all red or all white. Is this incomplete dominance or codominance?`,a:`Codominance: both parental traits are expressed together in the heterozygote. Incomplete dominance would give a single in-between hair color.`}},
 related:[15,16,57]},
 
-/* 49 — elevated from tbontb599 #17 */{id:49,title:'An MN family pedigree',lo:4,fmt:'Pedigree',diff:3,verdict:'accurate',fam:'Codominance vs incomplete dominance',
+/* 49 — elevated from tbontb599 #17 */{id:49,title:'An MN family pedigree',lo:4,fmt:'Pedigree',diff:4,verdict:'accurate',fam:'Codominance vs incomplete dominance',
 prompt:'Draw a three-generation pedigree for MN blood type and explain what codominance lets you conclude about each person’s genotype.',
 fig:()=>{
   let s='';
@@ -1507,7 +1510,7 @@ keys:[`Defends the one-to-one match of blood type and genotype using codominance
 transfer:{q:`In a pedigree for pea seed color (yellow dominant), why must some yellow individuals be written as “Y?”, while in the MN pedigree no one needs a question mark?`,a:`Yellow seeds come from YY or Yy, so the phenotype doesn’t reveal the genotype. In the MN system each genotype has its own blood type, so nothing is hidden.`}},
 related:[16,50,57]},
 
-/* 50 — elevated from tbontb599 #18 */{id:50,title:'Two MN parents',lo:4,fmt:'Text',diff:2,verdict:'flawed',fam:'Intermediate ≠ blending',
+/* 50 — elevated from tbontb599 #18 */{id:50,title:'Two MN parents',lo:4,fmt:'Text',diff:3,verdict:'flawed',fam:'Intermediate ≠ blending',
 prompt:'Two people with type MN blood have children. What blood types can the children have?',
 claims:[
 ['a',`The ${g('L{M}')} and ${g('L{N}')} alleles each code for an antigen carried on the surface of red blood cells.`],
@@ -1523,7 +1526,7 @@ keys:[`Marks sentence 2.`,`States that each gamete receives one allele, LM or LN
 transfer:{q:`Two pink snapdragons (CRCW) are crossed. Does the fact that both alleles affect the pink color mean every seed will grow into a pink plant?`,a:`No. Each gamete carries CR or CW, so the offspring are 1 red : 2 pink : 1 white.`}},
 related:[15,49,12]},
 
-/* 51 — elevated from tbontb599 #19 */{id:51,title:'A brown × Himalayan litter',lo:4,fmt:'Punnett square',diff:2,verdict:'accurate',fam:'Diploid individual, many population alleles',
+/* 51 — elevated from tbontb599 #19 */{id:51,title:'A brown × Himalayan litter',lo:4,fmt:'Punnett square',diff:4,verdict:'accurate',fam:'Diploid individual, many population alleles',
 prompt:'A brown rabbit that is heterozygous for albino (C⁺c) is mated with a Himalayan rabbit that is also heterozygous for albino (cʰc). Predict the litter.',
 fig:()=>{
   const Br=(x,y)=>rabbit(x-1,y+8,.55,'fur-brown','fur-brown'), Hi=(x,y)=>rabbit(x-1,y+8,.55,'fur-white','fur-dark'), Al=(x,y)=>rabbit(x-1,y+8,.55,'fur-white','fur-white','fl-red');
@@ -1547,7 +1550,7 @@ keys:[`Checks the four boxes against the dominance hierarchy (C⁺ over all, cʰ
 transfer:{q:`Human ABO blood type also has three alleles in the population. Can one couple have children with four different blood types?`,a:`Yes, but only if together they carry enough different alleles: an IAi parent and an IBi parent can have AB, A, B and O children. Each child still has only two alleles, one from each parent.`}},
 related:[17,58,52]},
 
-/* 52 — elevated from tbontb599 #20 */{id:52,title:'Alleles in a rabbit colony',lo:4,fmt:'Chart',diff:2,verdict:'accurate',fam:'Diploid individual, many population alleles',
+/* 52 — elevated from tbontb599 #20 */{id:52,title:'Alleles in a rabbit colony',lo:4,fmt:'Chart',diff:4,verdict:'accurate',fam:'Diploid individual, many population alleles',
 prompt:'A breeder genotyped all 20 rabbits in a colony at the coat-color gene. Chart the alleles and explain what the counts show.',
 fig:()=>{
   let s=T(20,26,'Allele copies in a breeding colony of 20 rabbits','tt','start');
@@ -1571,7 +1574,7 @@ keys:[`Checks the 40-copy total against 2 alleles × 20 rabbits.`,`Separates all
 transfer:{q:`Huntington’s disease is caused by a dominant allele. Does that mean most people carry it?`,a:`No. The allele is rare in human populations even though it is dominant; dominance describes how it acts in a heterozygote, not how common it is.`}},
 related:[17,51,2]},
 
-/* 53 — elevated from tbontb599 #22 */{id:53,title:'Color blindness in one family',lo:4,fmt:'Pedigree',diff:3,verdict:'accurate',fam:'Hemizygous and haploid expression',
+/* 53 — elevated from tbontb599 #22 */{id:53,title:'Color blindness in one family',lo:4,fmt:'Pedigree',diff:5,verdict:'accurate',fam:'Hemizygous and haploid expression',
 prompt:'Here is a family with red-green color blindness (X-linked recessive). The couple is expecting another child. What are the chances it will be affected?',
 fig:()=>{
   let s='';
@@ -1603,7 +1606,7 @@ keys:[`Defends 1/4 as P(son) × P(son receives Xb) = 1/2 × 1/2, and 1/2 as the 
 transfer:{q:`A couple has three children; a sibling of the mother tells them that each child has a 1/2 chance of hemophilia because the mother is a carrier. What correction would you make?`,a:`The 1/2 applies only to sons. Daughters of an unaffected father get his normal X and are not affected, so for a child of unknown sex the chance of hemophilia is 1/4.`}},
 related:[23,54,21]},
 
-/* 54 — elevated from tbontb599 #23 */{id:54,title:'What a hemophilia carrier shows',lo:4,fmt:'Text',diff:2,verdict:'flawed',fam:'Recessive allele persists unseen',
+/* 54 — elevated from tbontb599 #23 */{id:54,title:'What a hemophilia carrier shows',lo:4,fmt:'Text',diff:4,verdict:'flawed',fam:'Recessive allele persists unseen',
 prompt:'A woman is a carrier of hemophilia A. Does she have the disorder?',
 claims:[
 ['a',`Hemophilia A is X-linked recessive: a male with one mutant allele (${g('X{h}Y')}) has the disorder, while a female needs two mutant copies.`],
@@ -1619,7 +1622,7 @@ keys:[`Marks sentence 4.`,`States that carriers are usually unaffected.`,`Explai
 transfer:{q:`A woman is a carrier for red-green color blindness. What would you expect when her color vision is tested?`,a:`Most likely normal color vision. She is heterozygous for a recessive allele; an occasional carrier may show a slight effect because of X inactivation.`}},
 related:[23,53,1]},
 
-/* 55 — elevated from tbontb599 #24 */{id:55,title:'Who survives a lethal cross',lo:4,fmt:'Table',diff:1,verdict:'accurate',fam:'Lethal alleles change observed ratios',
+/* 55 — elevated from tbontb599 #24 */{id:55,title:'Who survives a lethal cross',lo:4,fmt:'Table',diff:5,verdict:'accurate',fam:'Lethal alleles change observed ratios',
 prompt:'Two carriers (Aa) of a recessive allele that kills homozygous embryos before birth have offspring. Tabulate what happens.',
 figHTML:()=>`<table class="dtable"><thead><tr><th>Genotype</th><th>Share at fertilization</th><th>Develops to birth?</th><th>Share of live offspring</th></tr></thead><tbody>
 <tr class="hit" data-c="a" tabindex="0" role="button"><td>${g('AA')}</td><td class="num">1/4</td><td>yes, unaffected</td><td class="num">1/3</td></tr>
@@ -1639,7 +1642,7 @@ keys:[`Checks each row: 1/4, 1/2, 1/4 at fertilization; 1/3, 2/3, 0 among the li
 transfer:{q:`In Drosophila, two Curly (Cy/+) flies are crossed and Cy/Cy embryos die. What fraction of the adult offspring are Curly?`,a:`2/3. Survivors are 2 Cy/+ (Curly) : 1 +/+ (wild type).`}},
 related:[25,60,31]},
 
-/* 56 — elevated from tonylexfi 12.2-incomplete-04 */{id:56,title:'Charting pink × pink',lo:4,fmt:'Chart',diff:1,verdict:'flawed',fam:'Intermediate ≠ blending',
+/* 56 — elevated from tonylexfi 12.2-incomplete-04 */{id:56,title:'Charting pink × pink',lo:4,fmt:'Chart',diff:4,verdict:'flawed',fam:'Intermediate ≠ blending',
 prompt:'Chart the expected offspring of a pink × pink snapdragon cross for 400 seedlings, and explain.',
 fig:()=>{
   let s=T(20,26,'Tutor’s predicted offspring of pink × pink (400 seedlings)','tt','start');
@@ -1663,7 +1666,7 @@ keys:[`Marks the chart, not the sentences.`,`Uses sentence 3 to show that 100 re
 transfer:{q:`Two MN-blood-type parents have four children. A relative says they should all be type MN. What blood types are possible, and in what expected ratio?`,a:`M, MN and N, expected in a 1 : 2 : 1 ratio. Each parent passes on LM or LN.`}},
 related:[29,14,47]},
 
-/* 57 — elevated from tonylexfi 12.2-codominance-05 */{id:57,title:'MN × MN, cell by cell',lo:4,fmt:'Punnett square',diff:3,verdict:'flawed',fam:'Codominance vs incomplete dominance',
+/* 57 — elevated from tonylexfi 12.2-codominance-05 */{id:57,title:'MN × MN, cell by cell',lo:4,fmt:'Punnett square',diff:4,verdict:'flawed',fam:'Codominance vs incomplete dominance',
 prompt:'Use a Punnett square to predict the children of two people with type MN blood, and draw a red blood cell in each box.',
 fig:()=>{
   const C=k=>(x,y)=>{let o=`<circle cx="${x}" cy="${y}" r="21" class="obj" ${F('rbc')}/><circle cx="${x}" cy="${y}" r="10" ${F('rbc-in')}/>`;
@@ -1696,7 +1699,7 @@ keys:[`Marks the heterozygote cells, not the ratios.`,`States that LMLN cells ca
 transfer:{q:`A flower species shows codominance for petal color: one allele gives red pigment, the other yellow. Sketch in words the petals of a heterozygote.`,a:`Both red and yellow pigment are present unchanged, for example as red and yellow regions or flecks, rather than a single orange in-between color.`}},
 related:[15,49,48]},
 
-/* 58 — elevated from tonylexfi 12.2-multiallele-06 */{id:58,title:'Mating a brown rabbit with an albino',lo:4,fmt:'Text',diff:3,verdict:'flawed',fam:'Diploid individual, many population alleles',
+/* 58 — elevated from tonylexfi 12.2-multiallele-06 */{id:58,title:'Mating a brown rabbit with an albino',lo:4,fmt:'Text',diff:4,verdict:'flawed',fam:'Diploid individual, many population alleles',
 prompt:'How could a breeder find out which hidden coat-color alleles a brown rabbit carries?',
 claims:[
 ['a',`The rabbit ${g('c')} gene has four alleles in rabbit populations: ${g('C{+}')} (brown, wild type), ${g('c{ch}')} (chinchilla), ${g('c{h}')} (Himalayan) and ${g('c')} (albino).`],
@@ -1712,7 +1715,7 @@ keys:[`Marks sentence 2.`,`States that a brown rabbit carries C⁺ plus only one
 transfer:{q:`Human ABO has three alleles. Can a single type-A parent pass on all three alleles to different children?`,a:`No. A type-A parent is IAIA or IAi, so it can pass on at most two different alleles (IA and i), never IB.`}},
 related:[17,51,7]},
 
-/* 59 — elevated from tonylexfi 12.2-xlinked-07 */{id:59,title:'Tracing X chromosomes to the offspring',lo:4,fmt:'Diagram',diff:1,verdict:'flawed',fam:'Hemizygous and haploid expression',
+/* 59 — elevated from tonylexfi 12.2-xlinked-07 */{id:59,title:'Tracing X chromosomes to the offspring',lo:4,fmt:'Diagram',diff:4,verdict:'flawed',fam:'Hemizygous and haploid expression',
 prompt:'Trace the sex chromosomes from a white-eyed female fruit fly and a red-eyed male to their daughters and sons.',
 fig:()=>{
   const chr=(x,y,h,lab,fill)=>`<rect x="${x-11}" y="${y}" width="22" height="${h}" rx="10" class="obj" ${F(fill)}/>`+gs(x,y+h+20,lab,{size:15});
@@ -1738,7 +1741,7 @@ keys:[`Marks the son panel and sentence 4.`,`States that sons receive Y from the
 transfer:{q:`In birds, females have two different sex chromosomes and males a matching pair. Which parent’s sex-linked allele does a hen get?`,a:`Her father’s. In birds the female is the hemizygous sex, so a hen’s single sex-linked allele comes from the male parent, the reverse of the fruit-fly pattern.`}},
 related:[21,30]},
 
-/* 60 — elevated from tonylexfi 12.2-lethal-09 */{id:60,title:'Carriers among the survivors',lo:4,fmt:'Chart',diff:3,verdict:'flawed',fam:'Lethal alleles change observed ratios',
+/* 60 — elevated from tonylexfi 12.2-lethal-09 */{id:60,title:'Carriers among the survivors',lo:4,fmt:'Chart',diff:5,verdict:'flawed',fam:'Lethal alleles change observed ratios',
 prompt:'Two Aa carriers of a recessive lethal allele (aa embryos die before birth) have offspring. What share of the surviving offspring are carriers?',
 fig:()=>{
   let s=T(20,26,'Tutor’s chart: share of surviving offspring by genotype','tt','start');
@@ -1762,7 +1765,7 @@ keys:[`Marks the bars and sentence 2.`,`Notices that the survivor shares sum to 
 transfer:{q:`Of the plants in a field, 25% died from frost. Among the dead, none were of variety X, which made up 50% of the original planting. What share of the surviving plants is variety X?`,a:`50% ÷ 75% = 2/3. The number of X plants is unchanged, but the surviving group is smaller.`}},
 related:[25,55,27]},
 
-/* 61 — new */{id:61,title:'“Expressed” and “latent” factors',lo:1,fmt:'Text',diff:1,verdict:'accurate',fam:'Misreading Scientific Terms · Everyday meaning',
+/* 61 — new */{id:61,title:'“Expressed” and “latent” factors',lo:1,fmt:'Text',diff:3,verdict:'accurate',fam:'Misreading Scientific Terms · Everyday meaning',
 prompt:'Mendel called dominant and recessive alleles “expressed” and “latent” unit factors. What did he mean, in modern terms?',
 claims:[
 ['a',`Mendel’s “unit factors” are what we now call genes, and the versions he tracked are alleles carried on a pair of homologous chromosomes.`],
@@ -1777,7 +1780,7 @@ keys:[`Maps expressed/latent onto dominant/recessive alleles.`,`Rejects the ever
 transfer:{q:`A black guinea pig is heterozygous for coat color (black dominant to white). What fraction of her eggs carry the “latent” white factor, and is it any weaker than the black one?`,a:`Half of her eggs carry it, and it is not weaker: an offspring that receives a white allele from each parent is fully white.`}},
 related:[1,62]},
 
-/* 62 — new */{id:62,title:'What the letters stand for',lo:1,fmt:'Table',diff:2,verdict:'flawed',fam:'Misreading Models and Diagrams · Convention misread',
+/* 62 — new */{id:62,title:'What the letters stand for',lo:1,fmt:'Table',diff:3,verdict:'flawed',fam:'Misreading Models and Diagrams · Convention misread',
 prompt:'Make a key explaining how gene symbols such as V and v are written for Mendel’s pea traits.',
 figHTML:()=>`<table class="dtable"><thead><tr><th>Convention</th><th>What it means</th><th>Example: pea flower color</th></tr></thead><tbody>
 <tr class="hit" data-c="a" tabindex="0" role="button"><td><b>Choice of letter</b></td><td>The gene is abbreviated with the first letter of the dominant trait</td><td>${g('V')} for violet, because violet is dominant to white</td></tr>
@@ -1797,7 +1800,7 @@ keys:[`Identifies the lowercase row as the error.`,`States that lowercase marks 
 transfer:{q:`A white-eyed fruit fly is written ${g('X{w}Y')}. Does the lowercase w mean this fly lacks the eye-color gene?`,a:`No. It carries the eye-color gene on its X chromosome, in the recessive white form; the lowercase letter names the allele, not an absence.`}},
 related:[61,63,65]},
 
-/* 63 — new */{id:63,title:'Families from Table 12.4',lo:1,fmt:'Table',diff:2,verdict:'accurate',fam:'Persistent Intuitive Theories · Prior theory merged with instruction',
+/* 63 — new */{id:63,title:'Families from Table 12.4',lo:1,fmt:'Table',diff:3,verdict:'accurate',fam:'Persistent Intuitive Theories · Prior theory merged with instruction',
 prompt:'Using Table 12.4’s dominant and recessive human traits, what children could each of these couples have?',
 figHTML:()=>`<table class="dtable"><thead><tr><th>Trait (pattern in Table 12.4)</th><th>Parents</th><th>Children possible</th><th>Reasoning</th></tr></thead><tbody>
 <tr class="hit" data-c="a" tabindex="0" role="button"><td><b>Widow’s peak</b> (dominant)</td><td>Both have a widow’s peak</td><td>With or without a widow’s peak</td><td>If both parents are heterozygous, each child has a 1/4 chance of inheriting two recessive alleles</td></tr>
@@ -1817,7 +1820,7 @@ keys:[`Defends the widow’s-peak row: two heterozygous parents can have a reces
 transfer:{q:`Two people with woolly hair (dominant in Table 12.4) have a child without woolly hair. What are the parents’ genotypes?`,a:`Both must be heterozygous: the child received a recessive allele from each of them.`}},
 related:[62,75]},
 
-/* 64 — new */{id:64,title:'Eight plants versus four hundred',lo:2,fmt:'Chart',diff:2,verdict:'accurate',fam:'Errors with Chance and Quantity · Small samples',
+/* 64 — new */{id:64,title:'Eight plants versus four hundred',lo:2,fmt:'Chart',diff:3,verdict:'accurate',fam:'Errors with Chance and Quantity · Small samples',
 prompt:'I crossed two Vv pea plants and grew 8 offspring: 5 violet, 3 white. Our class pooled 400 offspring from the same cross. Is the 3 : 1 prediction wrong?',
 fig:()=>{
   const x0=90,x1=610,y0=30,y1=230,H=y1-y0;
@@ -1844,7 +1847,7 @@ keys:[`Defends the 8-plant result as compatible with 3 : 1.`,`Explains why large
 transfer:{q:`A coin lands heads 7 times in 10 flips, then 5,040 times in 10,000 flips. Which result tells you more about whether it is fair?`,a:`The 10,000 flips. The small run can deviate a lot by chance; the large run is close to 1/2, so the coin looks fair.`}},
 related:[73,5]},
 
-/* 65 — new */{id:65,title:'What a heterozygote’s gametes carry',lo:2,fmt:'Diagram',diff:1,verdict:'flawed',fam:'Confusing Levels of Organization · Whole’s property given to a part',
+/* 65 — new */{id:65,title:'What a heterozygote’s gametes carry',lo:2,fmt:'Diagram',diff:3,verdict:'flawed',fam:'Confusing Levels of Organization · Whole’s property given to a part',
 prompt:'Draw how a round-seeded Rr pea plant makes gametes, and explain what the gametes carry.',
 fig:()=>{
   const ar=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1),h=8;return `<path class="ln" d="M${x1},${y1} L${x2},${y2}"/><path d="M${x2},${y2} L${(x2-h*Math.cos(a-0.45)).toFixed(1)},${(y2-h*Math.sin(a-0.45)).toFixed(1)} L${(x2-h*Math.cos(a+0.45)).toFixed(1)},${(y2-h*Math.sin(a+0.45)).toFixed(1)} Z" style="fill:var(--ink-2)"/>`;};
@@ -1873,7 +1876,7 @@ keys:[`Identifies the gamete row of the figure as the error.`,`States that gamet
 transfer:{q:`A female fruit fly is ${g('X{W}X{w}')}. What eye-color alleles do her eggs carry?`,a:`Each egg carries one X: half carry ${g('X{W}')} and half carry ${g('X{w}')}. No egg is “heterozygous”.`}},
 related:[62,4]},
 
-/* 66 — new */{id:66,title:'Reciprocal crosses, two genes',lo:4,fmt:'Punnett square',diff:3,verdict:'accurate',fam:'Overextending Productive Ideas · Rule beyond its conditions',
+/* 66 — new */{id:66,title:'Reciprocal crosses, two genes',lo:4,fmt:'Punnett square',diff:4,verdict:'accurate',fam:'Overextending Productive Ideas · Rule beyond its conditions',
 prompt:'Do reciprocal crosses give the same offspring? Compare pea seed color with fruit-fly eye color.',
 fig:()=>{
   const R=(x,y)=>eye(x,y,'eye-red'), W=(x,y)=>eye(x,y,'eye-white');
@@ -1898,7 +1901,7 @@ keys:[`Defends Cross B by tracing the sons’ X to the mother.`,`States that mat
 transfer:{q:`A trait gives different results depending on which sex carries it in a reciprocal cross. What does that suggest about the gene?`,a:`That it lies on a sex chromosome, so sons and daughters inherit it differently from each parent.`}},
 related:[21,67,78]},
 
-/* 67 — new */{id:67,title:'Mendel’s reciprocal result, extended',lo:2,fmt:'Text',diff:3,verdict:'flawed',fam:'Overextending Productive Ideas · Rule beyond its conditions',
+/* 67 — new */{id:67,title:'Mendel’s reciprocal result, extended',lo:2,fmt:'Text',diff:4,verdict:'flawed',fam:'Overextending Productive Ideas · Rule beyond its conditions',
 prompt:'Mendel found that reciprocal crosses gave the same results. Does that hold for fruit-fly eye color?',
 claims:[
 ['a',`Mendel’s result carries over to Drosophila eye color: in both reciprocal crosses the same two alleles come together, so both should give all red-eyed offspring, with the red allele masking white in every fly.`],
@@ -1940,7 +1943,7 @@ keys:[`Identifies sentence 3 (and the tutor’s label) as the error.`,`Quotes th
 transfer:{q:`A rabbit breeder’s colony is mostly Himalayan rabbits. Which coat-color allele is the wild type for the colony?`,a:`Still ${g('C{+}')} (brown). The wild type is defined by wild populations, not by the colony’s makeup.`}},
 related:[69,17]},
 
-/* 69 — new */{id:69,title:'Two routes to a dominant phenotype',lo:4,fmt:'Diagram',diff:3,verdict:'accurate',fam:'Simplified Causal Reasoning · Single cause',
+/* 69 — new */{id:69,title:'Two routes to a dominant phenotype',lo:4,fmt:'Diagram',diff:4,verdict:'accurate',fam:'Simplified Causal Reasoning · Single cause',
 prompt:'Why is an allele dominant? Compare the wild-type rabbit coat-color allele with the Antennapedia mutation.',
 fig:()=>{
   const y1=210,u=55;
@@ -1996,7 +1999,7 @@ keys:[`Identifies sentence 1 and the kit drawing as the error.`,`States that the
 transfer:{q:`Pea plants grown in poor soil come out stunted. If their seeds are planted in rich soil, will the new plants be stunted too?`,a:`Not because of the poor soil. The seeds carry the parents’ alleles, unchanged; the new plants’ size depends on those alleles and their own growing conditions.`}},
 related:[18,69,77]},
 
-/* 71 — new */{id:71,title:'A color-blind daughter',lo:4,fmt:'Pedigree',diff:2,verdict:'flawed',fam:'Confusing Levels of Organization · Tendency taken as rule',
+/* 71 — new */{id:71,title:'A color-blind daughter',lo:4,fmt:'Pedigree',diff:5,verdict:'flawed',fam:'Confusing Levels of Organization · Tendency taken as rule',
 prompt:'Assign genotypes in this family for red-green color blindness, an X-linked recessive trait (B = normal vision, b = color blindness).',
 fig:()=>{
   let s='';
@@ -2025,7 +2028,7 @@ keys:[`Identifies sentence 4 (and the III-1 label) as the error.`,`Traces III-1�
 transfer:{q:`A woman has hemophilia (${g('X{h}X{h}')}). What must be true of her father, and of any sons she has?`,a:`Her father had hemophilia (${g('X{h}Y')}), since he gave her his only X. All her sons will be affected, since each gets one of her ${g('X{h}')} chromosomes.`}},
 related:[78,23]},
 
-/* 72 — new */{id:72,title:'The next child in an alkaptonuria family',lo:3,fmt:'Pedigree',diff:3,verdict:'flawed',fam:'Errors with Chance and Quantity · Ignoring conditioning (base rates)',
+/* 72 — new */{id:72,title:'The next child in an alkaptonuria family',lo:3,fmt:'Pedigree',diff:5,verdict:'flawed',fam:'Errors with Chance and Quantity · Ignoring conditioning (base rates)',
 prompt:'In this alkaptonuria pedigree (A = unaffected allele, a = disease allele), what is the chance that the next child of II-3 and II-4 is affected?',
 fig:()=>{
   let s='';
@@ -2055,7 +2058,7 @@ keys:[`Identifies sentence 4 (and the 1/6 box) as the error.`,`Explains that III
 transfer:{q:`A woman whose brother has cystic fibrosis (parents unaffected) marries a known carrier. What is the risk for their first child? If that child has cystic fibrosis, what is the risk for the second?`,a:`First child: 2/3 × 1/4 = 1/6. After an affected child she is known to be a carrier, so the second child’s risk is 1/4.`}},
 related:[10,73]},
 
-/* 73 — new */{id:73,title:'Two seeds from a test cross',lo:3,fmt:'Probability tree',diff:2,verdict:'accurate',fam:'Errors with Chance and Quantity · Ratios as guarantees',
+/* 73 — new */{id:73,title:'Two seeds from a test cross',lo:3,fmt:'Probability tree',diff:4,verdict:'accurate',fam:'Errors with Chance and Quantity · Ratios as guarantees',
 prompt:'A round Rr pea plant is test-crossed with a wrinkled rr plant, and two seeds are grown. What outcomes are possible, and how likely is each?',
 fig:()=>{
   const Rd=(x,y)=>pea(x,y,11,'pea-g'), Wr=(x,y)=>pea(x,y,11,'pea-g',true);
@@ -2082,7 +2085,7 @@ keys:[`Defends the 1/2 figure for an exact 1 : 1 split.`,`Explains why each end 
 transfer:{q:`Two carriers of a recessive disorder (${g('Aa')} × ${g('Aa')}) have two children. What is the probability that neither child is affected?`,a:`3/4 × 3/4 = 9/16, since each child independently has a 3/4 chance of being unaffected.`}},
 related:[64,72]},
 
-/* 74 — new */{id:74,title:'Uniform is not true-breeding',lo:1,fmt:'Diagram',diff:1,verdict:'flawed',fam:'Misreading Scientific Terms · Merged concepts',
+/* 74 — new */{id:74,title:'Uniform is not true-breeding',lo:1,fmt:'Diagram',diff:3,verdict:'flawed',fam:'Misreading Scientific Terms · Merged concepts',
 prompt:'Label the generations in Mendel’s seed-color experiment and say which plants were true-breeding.',
 fig:()=>{
   const Y=(x,y)=>pea(x,y,14,'pea-y'), G=(x,y)=>pea(x,y,14,'pea-g');
@@ -2108,7 +2111,7 @@ keys:[`Identifies sentence 3 as the error.`,`Defines true-breeding by the offspr
 transfer:{q:`A litter of six black puppies all look identical. Can you conclude they are true-breeding for black coat?`,a:`No. They could be heterozygous; only their offspring (for example, from a test cross) show whether they breed true.`}},
 related:[1,6]},
 
-/* 75 — new */{id:75,title:'Symptom-free at thirty',lo:1,fmt:'Text',diff:2,verdict:'flawed',fam:'Misclassifying Processes · Outcome taken as fixed property',
+/* 75 — new */{id:75,title:'Symptom-free at thirty',lo:1,fmt:'Text',diff:4,verdict:'flawed',fam:'Misclassifying Processes · Outcome taken as fixed property',
 prompt:'A 30-year-old has a parent with Huntington’s disease but no symptoms herself. Did she inherit the allele?',
 claims:[
 ['a',`Huntington’s disease is inherited as a dominant trait, so a single copy of the allele is enough to cause the disease.`],
@@ -2124,7 +2127,7 @@ keys:[`Identifies sentence 3 as the error.`,`Separates genotype (fixed at concep
 transfer:{q:`A recessive lethal allele in a fly is needed only at the adult stage, so homozygotes die as adults. Does a healthy larva show that it is not homozygous?`,a:`No. The gene’s effect appears at a later life stage, so a healthy larva could still be homozygous and die later.`}},
 related:[31,63]},
 
-/* 76 — new */{id:76,title:'Why lethal alleles persist',lo:4,fmt:'Table',diff:2,verdict:'flawed',fam:'Simplified Causal Reasoning · Wrong mechanism',
+/* 76 — new */{id:76,title:'Why lethal alleles persist',lo:4,fmt:'Table',diff:5,verdict:'flawed',fam:'Simplified Causal Reasoning · Wrong mechanism',
 prompt:'Compare recessive lethal and dominant lethal alleles in a table, including how each manages to persist.',
 figHTML:()=>`<table class="dtable"><thead><tr><th>Feature</th><th>Recessive lethal</th><th>Dominant lethal</th></tr></thead><tbody>
 <tr class="hit" data-c="a" tabindex="0" role="button"><td><b>Who dies</b></td><td>Homozygous recessive individuals; heterozygotes survive</td><td>Anyone with one copy, including heterozygotes</td></tr>
@@ -2174,7 +2177,7 @@ keys:[`Identifies sentence 1 as the error.`,`Explains that resistant alleles exi
 transfer:{q:`After an antibiotic is used heavily on a farm, most bacteria there are resistant. Did the antibiotic make the bacteria mutate?`,a:`No. Resistant variants were already present or arose by chance; the antibiotic killed the sensitive bacteria, so the resistant ones multiplied.`}},
 related:[20,70]},
 
-/* 78 — new */{id:78,title:'Where a son’s X comes from',lo:4,fmt:'Diagram',diff:1,verdict:'accurate',fam:'Persistent Intuitive Theories · Prior theory merged with instruction',
+/* 78 — new */{id:78,title:'Where a son’s X comes from',lo:4,fmt:'Diagram',diff:4,verdict:'accurate',fam:'Persistent Intuitive Theories · Prior theory merged with instruction',
 prompt:'A white-eyed male fruit fly has a white-eyed father and a red-eyed mother. Did he get white eyes from his father?',
 fig:()=>{
   const ar=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1),h=8;return `<path class="ln" d="M${x1},${y1} L${x2},${y2}"/><path d="M${x2},${y2} L${(x2-h*Math.cos(a-0.45)).toFixed(1)},${(y2-h*Math.sin(a-0.45)).toFixed(1)} L${(x2-h*Math.cos(a+0.45)).toFixed(1)},${(y2-h*Math.sin(a+0.45)).toFixed(1)} Z" style="fill:var(--ink-2)"/>`;};
@@ -2212,6 +2215,92 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
 const st=id=>store.items[id]||(store.items[id]={marks:[],verdict:null,reason:'',fix:'',submitted:false,rev:'',self:[]});
 const byId=id=>ITEMS.find(i=>i.id===id);
 
+/* ---------- adaptive practice: probit Rasch model (engine source: web/adaptive.js) ---------- */
+/*<adaptive-engine>*/
+const CLA = (function () {
+  const SQRT2 = Math.SQRT2;
+  // erfc with relative error < 1.2e-7 (Numerical Recipes erfcc)
+  function erfc(x) {
+    const z = Math.abs(x), t = 1 / (1 + 0.5 * z);
+    const r = t * Math.exp(-z * z - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 +
+      t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 +
+      t * (-0.82215223 + t * 0.17087277)))))))));
+    return x >= 0 ? r : 2 - r;
+  }
+  const Phi = z => 0.5 * erfc(-z / SQRT2);                 // standard normal CDF
+  const phi = z => Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI);
+  // inverse mills ratio phi(z)/Phi(z), stable for very negative z
+  const mills = z => (z < -8 ? -z + 1 / -z : phi(z) / Math.max(Phi(z), 1e-300));
+  // inverse normal CDF (Acklam), for converting a target success rate to an offset
+  function PhiInv(p) {
+    const a = [-39.69683028665376, 220.9460984245205, -275.9285104469687, 138.357751867269, -30.66479806614716, 2.506628277459239],
+      b = [-54.47609879822406, 161.5858368580409, -155.6989798598866, 66.80131188771972, -13.28068155288572],
+      c = [-0.007784894002430293, -0.3223964580411365, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783],
+      d = [0.007784695709041462, 0.3224671290700398, 2.445134137142996, 3.754408661907416];
+    const lo = 0.02425, tail = q => (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) /
+      ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
+    if (p < lo) return tail(Math.sqrt(-2 * Math.log(p)));
+    if (p > 1 - lo) return -tail(Math.sqrt(-2 * Math.log(1 - p)));
+    const q = p - 0.5, r = q * q;
+    return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q /
+      (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+  }
+  const LEVEL_STEP = 0.75;                                  // b distance between adjacent levels
+  const priorB = level => (level >= 1 && level <= 5 ? (level - 3) * LEVEL_STEP : 0);
+
+  /* MAP ability estimate: maximise  sum_k log Phi(s_k (theta - b_k)) - theta^2 / (2 sd^2)
+     (the teammate's loss for a single student), by Newton's method.
+     responses: [{b, y}] with y = 1 (correct) or 0. Returns {theta, se, n}. */
+  function estimateTheta(responses, priorSd) {
+    const v = (priorSd || 1) ** 2;
+    let theta = 0, H = -1 / v;
+    for (let it = 0; it < 30; it++) {
+      let g = -theta / v; H = -1 / v;
+      for (const r of responses) {
+        const s = r.y ? 1 : -1, z = s * (theta - r.b), l = mills(z);
+        g += s * l;
+        H -= l * (z + l);
+      }
+      const step = g / H;
+      theta -= Math.max(-2, Math.min(2, step));
+      if (Math.abs(step) < 1e-6) break;
+    }
+    return { theta, se: 1 / Math.sqrt(-H), n: responses.length };
+  }
+
+  /* Sample the next item. candidates: [{id, b}]. Returns {id, b, p, weights}.
+     opts.target: desired success probability (default 0.7); opts.spread: width of the
+     difficulty window in logit-like units (default 0.6); opts.rng: () => [0,1). */
+  function pickNext(candidates, theta, opts) {
+    if (!candidates.length) return null;
+    const o = Object.assign({ target: 0.7, spread: 0.6, rng: Math.random }, opts || {});
+    const aim = theta - PhiInv(o.target);
+    const w = candidates.map(c => Math.exp(-((c.b - aim) ** 2) / (2 * o.spread ** 2)) + 1e-9);
+    const total = w.reduce((x, y) => x + y, 0);
+    let u = o.rng() * total, k = 0;
+    while (k < w.length - 1 && (u -= w[k]) > 0) k++;
+    const c = candidates[k];
+    return { id: c.id, b: c.b, p: Phi(theta - c.b), aim, weights: w.map(x => x / total) };
+  }
+
+  return { Phi, phi, PhiInv, priorB, estimateTheta, pickNext };
+})();
+if (typeof globalThis !== 'undefined') globalThis.CLAdaptive = CLA;
+/*</adaptive-engine>*/
+/* Item difficulty b: calibrated value from tools/calibrate.py (IRT_B) if present, else the item's 1–5 level (b = (level - 3) * 0.75). */
+const itemB=it=>(typeof IRT_B!=='undefined'&&IRT_B[it.id]!=null)?IRT_B[it.id]:CLA.priorB(it.diff);
+const scored=it=>{const gr=grade(it);return gr&&gr.cls==='ok'?1:0;}; /* correct = right verdict and, if flawed, error located */
+function ability(){return CLA.estimateTheta(ITEMS.filter(i=>st(i.id).submitted).map(i=>({b:itemB(i),y:scored(i)})));}
+function adaptivePick(skip){const open=ITEMS.filter(x=>!st(x.id).submitted&&x.id!==skip);if(!open.length)return null;
+  const ab=ability(),r=CLA.pickNext(open.map(i=>({id:i.id,b:itemB(i)})),ab.theta);r.ability=ab;return r;}
+const adaptiveOn=()=>store.mode!=='order';
+function exportCSV(){
+  if(!store.anon){store.anon='s-'+Math.random().toString(36).slice(2,10);save();}
+  const rows=[['student','item','correct','verdict_correct','located','difficulty','section']];
+  ITEMS.forEach(it=>{const gr=grade(it);if(!gr)return;rows.push([store.anon,it.id,gr.cls==='ok'?1:0,gr.vOk?1:0,gr.loc===null?'':(gr.loc?1:0),it.diff,SECTION]);});
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.join(',')).join('\n')+'\n'],{type:'text/csv'}));
+  a.download=`${KEY}-${store.anon}.csv`;document.body.appendChild(a);a.click();a.remove();}
+
 function grade(it){
   const s=st(it.id); if(!s.submitted) return null;
   const vOk=s.verdict===it.verdict;
@@ -2238,14 +2327,14 @@ function renderMetrics(){
   ITEMS.forEach(it=>{const gr=grade(it);if(!gr)return;
     if(it.verdict==='flawed'){fd++;if(gr.vOk)fdet++;if(gr.loc)floc++;}else{ad++;if(gr.vOk)aacc++;}});
   const done=fd+ad;
-  $('#metrics').innerHTML=`<span class="metric"><em>done</em> ${done}/${ITEMS.length}</span><span class="metric"><em>errors caught</em> ${fdet}/${fd}</span><span class="metric"><em>located</em> ${floc}/${fd}</span><span class="metric"><em>accurate accepted</em> ${aacc}/${ad}</span>`;
+  $('#metrics').innerHTML=`<span class="metric"><em>done</em> ${done}/${ITEMS.length}</span><span class="metric"><em>errors caught</em> ${fdet}/${fd}</span><span class="metric"><em>located</em> ${floc}/${fd}</span><span class="metric"><em>accurate accepted</em> ${aacc}/${ad}</span>${done?`<span class="metric" title="Estimated ability (probit Rasch model). 0 is average; item difficulties use the same scale."><em>level</em> ${ability().theta.toFixed(1)}</span>`:''}`;
 }
 
 /* ---------- render: item ---------- */
 function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function renderItem(){
   const it=byId(store.cur), s=st(it.id), reveal=store.key||s.submitted, gr=grade(it);
-  const diff='●'.repeat(it.diff)+'○'.repeat(3-it.diff);
+  const diff='●'.repeat(it.diff)+'○'.repeat(5-it.diff);
   let fig='';
   if(it.fig) fig=`<div class="figwrap">${it.cap?`<p class="figcap">${it.cap()}</p>`:''}${it.fig()}</div>`;
   if(it.figHTML) fig=`<div class="figwrap">${it.figHTML()}</div>`;
@@ -2319,10 +2408,11 @@ function suggest(it,gr){
   if(!good){
     const r=(it.related||[]).map(byId).find(x=>!st(x.id).submitted)||open.find(x=>x.fam===it.fam);
     if(r) return {id:r.id,why:`Same misconception, different form: try “${r.title}.”`};
-  }else{
+  }else if(!adaptiveOn()){
     const harder=open.filter(x=>x.diff>it.diff).sort((a,b)=>a.diff-b.diff||a.id-b.id)[0];
     if(harder) return {id:harder.id,why:`Nicely done. Next, a harder item: “${harder.title}.”`};
   }
+  if(adaptiveOn()){const nx=adaptivePick(it.id);if(nx)return {id:nx.id,why:`${good?'Nicely done. ':''}Next at your level (predicted success ${Math.round(nx.p*100)}%): “${byId(nx.id).title}.”`};}
   const n=open.sort((a,b)=>((a.id-it.id+ITEMS.length)%ITEMS.length)-((b.id-it.id+ITEMS.length)%ITEMS.length))[0];
   return {id:n.id,why:`Next unanswered item: “${n.title}.”`};
 }
@@ -2353,12 +2443,16 @@ function renderBlueprint(){
   $('#matrix').innerHTML=m;
   let k=`<table class="ktable"><thead><tr><th>#</th><th>Item</th><th>Objective</th><th>Format</th><th>Diff.</th><th>Misconception family</th><th>Verdict</th><th>Error target</th></tr></thead><tbody>`;
   ITEMS.forEach(it=>{
-    k+=`<tr><td class="mono"><a href="#q${it.id}" data-go="${it.id}">${String(it.id).padStart(2,'0')}</a></td><td>${it.title}</td><td class="mono">LO${it.lo}</td><td>${it.fmt}</td><td class="mono">${'●'.repeat(it.diff)}${'○'.repeat(3-it.diff)}</td><td>${it.fam}</td>`
+    k+=`<tr><td class="mono"><a href="#q${it.id}" data-go="${it.id}">${String(it.id).padStart(2,'0')}</a></td><td>${it.title}</td><td class="mono">LO${it.lo}</td><td>${it.fmt}</td><td class="mono">${'●'.repeat(it.diff)}${'○'.repeat(5-it.diff)}</td><td>${it.fam}</td>`
      +(store.key?`<td><span class="tag ${it.verdict==='accurate'?'acc':'fl'}">${it.verdict==='accurate'?'accurate':'error'}</span></td><td>${it.errors.length?[...new Set(it.errors.map(e=>partName(it,e)))].join(', '):'n/a'}</td>`:`<td class="hiddenv">hidden</td><td class="hiddenv">hidden</td>`)+`</tr>`;});
   $('#ktable').innerHTML=k+'</tbody></table>';
 }
 
-function renderAll(){renderNav();renderMetrics();renderItem();renderBlueprint();
+function renderAdapt(){const el=$('#adapt');if(!el)return;const ab=ability();
+  el.innerHTML=`<button type="button" class="btn primary" id="adaptBtn">Next item for my level →</button>
+  <p class="adapt-note">${ab.n?`Estimated level <b>${ab.theta.toFixed(1)}</b> ± ${ab.se.toFixed(1)} from ${ab.n} answer${ab.n>1?'s':''}.`:'Answer a few items and the picks adapt to you.'} Picks aim at about 70% predicted success, so they get harder as you improve.</p>
+  <label class="adapt-mode"><input type="checkbox" id="modeChk" ${adaptiveOn()?'checked':''}> Adaptive suggestions after feedback</label>`;}
+function renderAll(){renderNav();renderMetrics();renderItem();renderBlueprint();renderAdapt();
   const kb=$('#keyBtn');kb.setAttribute('aria-pressed',store.key);kb.textContent=store.key?'Answer key on':'Answer key';}
 
 /* ---------- events ---------- */
@@ -2380,6 +2474,9 @@ document.addEventListener('click',e=>{
   if(v){const s=st(store.cur);s.verdict=v.getAttribute('data-v');save();
     const r=$(`#reason-${store.cur}`),f=$(`#fix-${store.cur}`);if(r)s.reason=r.value;if(f)s.fix=f.value;renderItem();return;}
   if(e.target.id==='submitBtn'){const s=st(store.cur);s.submitted=true;save();renderAll();return;}
+  if(e.target.id==='adaptBtn'){const nx=adaptivePick(null);if(nx)go(nx.id);return;}
+  if(e.target.id==='exportBtn'){exportCSV();return;}
+  if(e.target.id==='modeChk'){store.mode=e.target.checked?'adaptive':'order';save();renderAll();return;}
   if(e.target.id==='keyBtn'){store.key=!store.key;save();renderAll();return;}
   if(e.target.id==='resetBtn'){const b=e.target;
     if(b.classList.contains('arm')){store.items={};save();b.classList.remove('arm');b.textContent='Clear my answers';renderAll();}

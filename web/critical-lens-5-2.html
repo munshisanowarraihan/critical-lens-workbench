@@ -92,6 +92,7 @@ i.g sup{font-size:.68em;line-height:0}
 .legend span{display:flex;align-items:center;gap:6px}
 .legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
 .railnote{margin-top:14px;font-size:12px;color:var(--muted);line-height:1.45}
+.adapt{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.adapt .btn{width:100%}.adapt-note{font-size:12px;color:var(--muted);margin:8px 0 6px;line-height:1.45}.adapt-mode{font-size:12px;color:var(--ink-2);display:flex;gap:6px;align-items:center}#exportBtn{margin-right:6px}
 .reset{margin-top:12px;font-size:12px;padding:5px 9px;border-radius:6px;border:1px solid var(--line-strong);background:var(--surface);cursor:pointer}
 .reset.arm{border-color:var(--flag);color:var(--flag)}
 
@@ -256,6 +257,8 @@ details.transfer .a{margin:0;color:var(--ink-2);font-size:14px;border-top:1px da
         <span><i style="background:var(--flag)"></i>Missed or false alarm</span>
       </div>
       <p class="railnote">Progress is saved in this browser only.</p>
+      <div class="adapt" id="adapt"></div>
+      <button class="reset" id="exportBtn" type="button">Download my answers (CSV)</button>
       <button class="reset" id="resetBtn" type="button">Clear my answers</button>
     </aside>
     <main class="item" id="item"></main>
@@ -274,7 +277,7 @@ details.transfer .a{margin:0;color:var(--ink-2);font-size:14px;border-top:1px da
           <li>Every item is generated from one pattern on the shared Patterns of Student Misconception page and labelled with it. Six of the misconceptions are documented in studies of diffusion and osmosis (Meir et al., 2005; Garvin-Doxas &amp; Klymkowsky, 2008; Odom, 1995).</li>
           <li>Every item is checked against §5.2 text, and its feedback cites the subsection that settles it.</li>
           <li>Scoring separates error detection, correct acceptance and localization, matching the proposal’s three outcome measures.</li>
-          <li>Each item names related items and a transfer probe, so the same misconception can be retested in a different form. Difficulty 1–3 supports adaptive sampling.</li>
+          <li>Each item names related items and a transfer probe, so the same misconception can be retested in a different form. Each item has a difficulty level from 1 to 5, set with a written rubric by two independent raters; adaptive practice uses it to pick items at the student’s level.</li>
         </ul>
       </div>
     </div>
@@ -398,7 +401,7 @@ const ylab=(x,y,t)=>`<text transform="translate(${x},${y}) rotate(-90)" text-anc
 
 /* ---------- items ---------- */
 const ITEMS=[
-/* 1 */{id:1,title:'Why passive transport is free',lo:1,fmt:'Membrane diagram',diff:1,verdict:'accurate',fam:'Overextending Productive Ideas · Rule beyond its conditions',
+/* 1 */{id:1,title:'Why passive transport is free',lo:1,fmt:'Membrane diagram',diff:2,verdict:'accurate',fam:'Overextending Productive Ideas · Rule beyond its conditions',
 prompt:'Explain why passive transport does not cost the cell energy.',
 fig:()=>{let s=AR+`<rect x="40" y="112" width="560" height="34" ${F('head')} opacity="0.55"/>`;
   s+=T(40,30,'outside: high concentration','tm','start')+T(40,206,'inside: low concentration','tm','start');
@@ -422,7 +425,7 @@ keys:[`Identifies the gradient as the energy source.`,`Separates “needs a prot
 transfer:{q:`A carrier protein moves glucose into a cell that has less glucose inside than outside. Does the cell spend ATP on this step?`,a:`No. Glucose moves down its gradient; the carrier only provides a route.`}},
 related:[11,23]},
 
-/* 2 */{id:2,title:'Dye at equilibrium',lo:2,fmt:'Particle diagram',diff:1,verdict:'flawed',fam:'Misclassifying Processes · Dynamic balance taken as stillness',
+/* 2 */{id:2,title:'Dye at equilibrium',lo:2,fmt:'Particle diagram',diff:3,verdict:'flawed',fam:'Misclassifying Processes · Dynamic balance taken as stillness',
 prompt:'A drop of dye was added to side 1 of a chamber divided by a membrane the dye can cross. Describe the chamber after a long time.',
 fig:()=>{let s='';
   s+=T(220,28,'side 1','tm')+T(420,28,'side 2','tm');
@@ -443,7 +446,7 @@ keys:[`Identifies the “at rest” label and sentence 2 as the error.`,`Separat
 transfer:{q:`A red blood cell sits in an isotonic solution. Is water crossing its membrane?`,a:`Yes. Water moves in and out at equal rates, so the cell's volume does not change.`}},
 related:[4,17]},
 
-/* 3 */{id:3,title:'Ammonia in a room',lo:2,fmt:'Particle diagram',diff:2,verdict:'flawed',fam:'Misclassifying Processes · Emergent process taken as directed',
+/* 3 */{id:3,title:'Ammonia in a room',lo:2,fmt:'Particle diagram',diff:3,verdict:'flawed',fam:'Misclassifying Processes · Emergent process taken as directed',
 prompt:'Someone opens a bottle of ammonia in a crowded room. Explain how the smell spreads.',
 fig:()=>{let s=AR+box(20,30,600,200)+dots(340,44,260,176,8,67,'dye',4)+dots(140,96,120,124,10,63,'dye',4);
   s+=HIT('b',30,106,104,120,`<rect x="60" y="165" width="30" height="55" rx="4" class="obj" ${F('cloud')}/><rect x="68" y="150" width="14" height="16" class="obj" ${F('cloud')}/>`+dots(40,116,92,46,14,61,'dye',4)+T(75,190,'bottle','tm'),'Ammonia at the bottle');
@@ -484,7 +487,7 @@ keys:[`Links the curve's flattening to a shrinking gradient.`,`Separates net rat
 transfer:{q:`Would cooling the system change the shape of this curve?`,a:`It would stretch it out: lower temperature slows molecules, so the difference falls more slowly, but it still approaches zero gradually.`}},
 related:[2,24]},
 
-/* 5 */{id:5,title:'A red blood cell in pure water',lo:3,fmt:'Cell diagram',diff:2,verdict:'flawed',fam:'Intuitive Biological Reasoning · Purpose as cause',
+/* 5 */{id:5,title:'A red blood cell in pure water',lo:3,fmt:'Cell diagram',diff:3,verdict:'flawed',fam:'Intuitive Biological Reasoning · Purpose as cause',
 prompt:'Explain what happens to a red blood cell placed in pure water, and why.',
 fig:()=>{let s=AR+`<rect x="30" y="40" width="580" height="160" rx="6" ${F('water')}/>`;
   s+=HIT('a',70,52,500,140,rbcC(130,120,'normal')+arrow(180,120,250,120)+rbcC(320,120,'swollen')+arrow(380,120,450,120)+rbcC(520,120,'burst'),'Cell swelling then bursting');
@@ -526,7 +529,7 @@ keys:[`Defends sentence 2 using the cell wall.`,`Connects water inflow to turgor
 transfer:{q:`A paramecium has no cell wall and lives in fresh water. Why doesn't it burst?`,a:`Its contractile vacuole collects excess water and pumps it out.`}},
 related:[10,22]},
 
-/* 7 */{id:7,title:'Three solutions',lo:3,fmt:'Cell diagram',diff:1,verdict:'flawed',fam:'Intuitive Biological Reasoning · Relation taken as property',
+/* 7 */{id:7,title:'Three solutions',lo:3,fmt:'Cell diagram',diff:3,verdict:'flawed',fam:'Intuitive Biological Reasoning · Relation taken as property',
 prompt:'Draw red blood cells in hypotonic, isotonic and hypertonic solutions and explain each.',
 fig:()=>{let s='';const B=[[30,'hypotonic',4,'shrivel','shrivels','c'],[235,'isotonic',12,'normal','unchanged','a'],[440,'hypertonic',26,'swollen','swells','b']];
   B.forEach(([x,l,n,st,cap,id],i)=>{s+=HIT(id,x-6,24,182,214,T(x+85,40,l,'tt')+`<rect x="${x}" y="50" width="170" height="150" rx="6" ${F('water')}/>`+dots(x,50,170,150,n,7+i*13,'sol',3)+rbcC(x+85,125,st)+T(x+85,224,cap,'tm'),'Cell in '+l+' solution');});
@@ -564,7 +567,7 @@ keys:[`Defends osmosis in a non-living system.`,`Names the membrane's selectivit
 transfer:{q:`Would osmosis occur across a membrane that lets both water and sugar through?`,a:`No net osmosis: sugar would diffuse too, and concentrations would even out on both sides.`}},
 related:[14,9]},
 
-/* 9 */{id:9,title:'A U-tube experiment',lo:2,fmt:'Apparatus diagram',diff:3,verdict:'flawed',fam:'Simplified Causal Reasoning · Single cause',
+/* 9 */{id:9,title:'A U-tube experiment',lo:2,fmt:'Apparatus diagram',diff:5,verdict:'flawed',fam:'Simplified Causal Reasoning · Single cause',
 prompt:'A U-tube holds pure water on the left and a sugar solution on the right, separated by a membrane permeable only to water. Predict the final state.',
 fig:()=>{const x0=150;let s='';
   s+=HIT('e',230,36,70,200,`<rect x="${x0+90}" y="215" width="50" height="15" ${F('water')}/>`,'Left arm');
@@ -590,7 +593,7 @@ keys:[`Identifies the empty left arm and sentence 5 as the error.`,`Names hydros
 transfer:{q:`What plays the role of the rising column in a plant cell taking in water?`,a:`The cell wall: as the cell fills, turgor pressure against the wall resists further water entry.`}},
 related:[18,24]},
 
-/* 10 */{id:10,title:'Why plants wilt',lo:3,fmt:'Cell diagram',diff:2,verdict:'flawed',fam:'Simplified Causal Reasoning · Wrong mechanism',
+/* 10 */{id:10,title:'Why plants wilt',lo:3,fmt:'Cell diagram',diff:3,verdict:'flawed',fam:'Simplified Causal Reasoning · Wrong mechanism',
 prompt:'Explain why an unwatered plant wilts, using a diagram of one of its cells.',
 fig:()=>{let s='';
   s+=HIT('b',20,14,220,30,T(30,34,'hypertonic surroundings','tt','start'),'Solution label');
@@ -611,7 +614,7 @@ keys:[`Identifies the shrunken wall as the error.`,`Describes plasmolysis.`],
 transfer:{q:`Why does a wilted lettuce leaf crisp up in cold water?`,a:`Water enters the cells, the membranes press back against the walls, and turgor pressure returns.`}},
 related:[6,22]},
 
-/* 11 */{id:11,title:'Glucose carriers',lo:1,fmt:'Chart',diff:3,verdict:'flawed',fam:'Overextending Productive Ideas · Rule beyond its conditions',
+/* 11 */{id:11,title:'Glucose carriers',lo:1,fmt:'Chart',diff:5,verdict:'flawed',fam:'Overextending Productive Ideas · Rule beyond its conditions',
 prompt:'Chart how the rate of glucose transport by carrier proteins changes as the glucose gradient increases.',
 fig:()=>{const x0=90,x1=600,y0=40,y1=220;let s=`<line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" class="ln"/><line x1="${x0}" y1="${y0-10}" x2="${x0}" y2="${y1}" class="ln"/>`+ylab(52,130,'glucose transport rate')+T(345,248,'glucose concentration gradient','tm');
   s+=HIT('c',x0,y0-14,x1-x0,y1-y0+14,`<path d="M${x0} ${y1} L${x1-10} ${y0+6}" fill="none" style="stroke:var(--accent)" stroke-width="3"/>`+T(300,92,'rate keeps rising with the gradient','tm','start'),'Rate line');
@@ -630,7 +633,7 @@ keys:[`Identifies the unbounded line and sentence 3 as the error.`,`Explains sat
 transfer:{q:`Why does glucose appear in the urine of a person with very high blood glucose?`,a:`Kidney carriers are saturated, so glucose beyond their capacity is not reabsorbed.`}},
 related:[1,19]},
 
-/* 12 */{id:12,title:'How fast is passive?',lo:1,fmt:'Chart',diff:2,verdict:'accurate',fam:'Misreading Scientific Terms · Everyday meaning',
+/* 12 */{id:12,title:'How fast is passive?',lo:1,fmt:'Chart',diff:3,verdict:'accurate',fam:'Misreading Scientific Terms · Everyday meaning',
 prompt:'Compare how fast channel proteins and carrier proteins move molecules.',
 fig:()=>{let s='';const X=k=>180+70*(k-2);
   s+=`<line x1="${X(2)}" y1="170" x2="${X(8)}" y2="170" class="ln"/>`;
@@ -652,7 +655,7 @@ keys:[`Defends the speed of passive channels.`,`Reads the logarithmic scale corr
 transfer:{q:`On this chart, how many times faster is 10⁷ than 10⁵?`,a:`One hundred times: two steps on a logarithmic scale.`}},
 related:[16,1]},
 
-/* 13 */{id:13,title:'What crosses the bilayer',lo:1,fmt:'Membrane diagram',diff:2,verdict:'flawed',fam:'Misreading Models and Diagrams · Convention misread',
+/* 13 */{id:13,title:'What crosses the bilayer',lo:1,fmt:'Membrane diagram',diff:3,verdict:'flawed',fam:'Misreading Models and Diagrams · Convention misread',
 prompt:'Draw which substances can cross the lipid bilayer directly, and explain why.',
 fig:()=>{let s=AR;const xs=[];for(let x=80;x<=560;x+=24){if(x>300&&x<350)continue;xs.push(x);}
   s+=xs.map(x=>`<circle cx="${x}" cy="110" r="8" ${F('head')}/><line x1="${x-3}" y1="118" x2="${x-3}" y2="134" style="stroke:var(--muted)"/><line x1="${x+3}" y1="118" x2="${x+3}" y2="134" style="stroke:var(--muted)"/><circle cx="${x}" cy="170" r="8" ${F('head')}/><line x1="${x-3}" y1="146" x2="${x-3}" y2="162" style="stroke:var(--muted)"/><line x1="${x+3}" y1="146" x2="${x+3}" y2="162" style="stroke:var(--muted)"/>`).join('');
@@ -676,7 +679,7 @@ keys:[`Identifies the Na⁺ arrow and sentence 2 as the error.`,`Names charge as
 transfer:{q:`Glucose is small. Why does it need a transport protein?`,a:`It is polar, so the hydrophobic core of the bilayer repels it.`}},
 related:[14,25]},
 
-/* 14 */{id:14,title:'Five routes across',lo:1,fmt:'Table',diff:2,verdict:'accurate',fam:'Overextending Productive Ideas · Typical case as definition',
+/* 14 */{id:14,title:'Five routes across',lo:1,fmt:'Table',diff:3,verdict:'accurate',fam:'Overextending Productive Ideas · Typical case as definition',
 prompt:'Make a table of how five substances cross the plasma membrane.',
 figHTML:()=>`<table class="dtable"><thead><tr><th>Substance</th><th>Route across the membrane</th><th>Energy from the cell?</th></tr></thead><tbody>
 <tr class="hit" data-c="a" tabindex="0" role="button"><td><b>Oxygen</b></td><td>Simple diffusion through the lipid bilayer</td><td>None</td></tr>
@@ -697,7 +700,7 @@ keys:[`Defends the protein-assisted rows as passive.`,`States the passive/active
 transfer:{q:`Most cells spend energy to keep sodium out. Is that the same process as sodium entering through a channel?`,a:`No. Pumping sodium out against its gradient is active; sodium flowing in through a channel, down its gradient, is passive.`}},
 related:[8,23]},
 
-/* 15 */{id:15,title:'Diffusion or osmosis?',lo:2,fmt:'Particle diagram',diff:1,verdict:'flawed',fam:'Misreading Scientific Terms · Merged concepts',
+/* 15 */{id:15,title:'Diffusion or osmosis?',lo:2,fmt:'Particle diagram',diff:3,verdict:'flawed',fam:'Misreading Scientific Terms · Merged concepts',
 prompt:'Explain how osmosis differs from diffusion.',
 fig:()=>{let s=AR+box(120,50,400,150)+mem(320,50,200);
   s+=dots(124,54,192,142,6,71,'sol',4)+dots(324,54,192,142,22,73,'sol',4);
@@ -719,7 +722,7 @@ keys:[`Identifies sentence 4 as the error.`,`States that only water crosses in o
 transfer:{q:`A membrane lets both salt and water through. Can osmosis occur across it?`,a:`No net osmosis: salt would diffuse until concentrations matched.`}},
 related:[9,8]},
 
-/* 16 */{id:16,title:'Unequal compartments',lo:2,fmt:'Particle diagram',diff:3,verdict:'flawed',fam:'Misreading Scientific Terms · Everyday meaning',
+/* 16 */{id:16,title:'Unequal compartments',lo:2,fmt:'Particle diagram',diff:4,verdict:'flawed',fam:'Misreading Scientific Terms · Everyday meaning',
 prompt:'A 1-litre and a 3-litre compartment are joined by a membrane the dye can cross. Dye starts in the small one. Draw the equilibrium.',
 fig:()=>{let s='';
   s+=HIT('a',110,30,420,26,T(170,48,'1 L','tt')+T(370,48,'3 L','tt'),'Volume labels');
@@ -741,7 +744,7 @@ keys:[`Identifies the equal counts as the error.`,`Distinguishes amount from con
 transfer:{q:`At equilibrium, which compartment would look darker?`,a:`Neither: equal concentrations give the same colour intensity.`}},
 related:[12,2]},
 
-/* 17 */{id:17,title:'Order from randomness',lo:2,fmt:'Particle diagram',diff:3,verdict:'accurate',fam:'Misclassifying Processes · Emergent process taken as directed',
+/* 17 */{id:17,title:'Order from randomness',lo:2,fmt:'Particle diagram',diff:2,verdict:'accurate',fam:'Misclassifying Processes · Emergent process taken as directed',
 prompt:'Explain how random molecular motion can move materials reliably inside a cell.',
 fig:()=>{let s='';const Rn=rnd(91);let x=160,y=135,p=`M${x} ${y}`;for(let i=0;i<46;i++){const a=Rn()*6.283;x+=14*Math.cos(a);y+=14*Math.sin(a);if(x<40)x=80-x;if(x>280)x=560-x;if(y<56)y=112-y;if(y>212)y=424-y;p+=` L${x.toFixed(1)} ${y.toFixed(1)}`;}
   s+=T(160,34,'one molecule','tt')+T(500,34,'many molecules','tt');
@@ -763,7 +766,7 @@ keys:[`Defends reliability from large numbers.`,`Keeps individual motion random.
 transfer:{q:`Why can't a very large spherical cell rely on diffusion alone?`,a:`Diffusion is slow over long distances, so nutrients would not reach the centre fast enough.`}},
 related:[3,19]},
 
-/* 18 */{id:18,title:'Oxygen into a cell',lo:1,fmt:'Cell diagram',diff:2,verdict:'flawed',fam:'Simplified Causal Reasoning · Single cause',
+/* 18 */{id:18,title:'Oxygen into a cell',lo:1,fmt:'Cell diagram',diff:3,verdict:'flawed',fam:'Simplified Causal Reasoning · Single cause',
 prompt:'Explain what sets how fast oxygen diffuses into a cell.',
 fig:()=>{let s=AR+`<rect x="40" y="40" width="560" height="50" rx="25" ${F('rbc-in')}/>`+T(56,70,'blood','tm','start')+dots(120,44,470,42,14,111,'mol',4);
   s+=`<rect x="80" y="128" width="480" height="96" rx="14" class="obj" ${F('cyto')}/>`+T(96,214,'cell','tm','start');
@@ -785,7 +788,7 @@ keys:[`Identifies sentence 2 as the error.`,`Names at least two other factors.`]
 transfer:{q:`Name two changes to a membrane that would speed oxygen uptake without changing the gradient.`,a:`A larger surface area or a thinner membrane.`}},
 related:[24,9]},
 
-/* 19 */{id:19,title:'Big cell, small cell',lo:2,fmt:'Cell diagram',diff:2,verdict:'accurate',fam:'Overextending Productive Ideas · More is more',
+/* 19 */{id:19,title:'Big cell, small cell',lo:2,fmt:'Cell diagram',diff:3,verdict:'accurate',fam:'Overextending Productive Ideas · More is more',
 prompt:'Explain why most cells are small, using a diagram.',
 fig:()=>{let s=AR;
   s+=HIT('a',110,90,130,110,`<circle cx="170" cy="145" r="34" class="obj" ${F('cyto')}/>`+arrow(204,145,178,145),'Small cell');
@@ -805,7 +808,7 @@ keys:[`Defends sentence 3 with distance.`,`Links distance to cell size.`],
 transfer:{q:`How does a flattened cell solve the distance problem?`,a:`Every part of its interior stays close to the membrane.`}},
 related:[17,11]},
 
-/* 20 */{id:20,title:'Water balance in the sea',lo:3,fmt:'Table',diff:2,verdict:'flawed',fam:'Confusing Levels of Organization · Tendency taken as rule',
+/* 20 */{id:20,title:'Water balance in the sea',lo:3,fmt:'Table',diff:4,verdict:'flawed',fam:'Confusing Levels of Organization · Tendency taken as rule',
 prompt:'Make a table comparing how aquatic animals handle osmosis.',
 figHTML:()=>`<table class="dtable"><thead><tr><th>Animal</th><th>Surroundings vs. its cells</th><th>Water tends to</th><th>Response</th></tr></thead><tbody>
 <tr class="hit" data-c="a" tabindex="0" role="button"><td><b>Freshwater fish</b></td><td>Hypotonic</td><td>Enter</td><td>Takes in salt through the gills; excretes dilute urine</td></tr>
@@ -827,7 +830,7 @@ keys:[`Identifies the invertebrate row and sentence 4 as the error.`,`States tha
 transfer:{q:`Would a marine invertebrate that is isotonic with seawater survive in fresh water?`,a:`Probably not without osmoregulation: fresh water is hypotonic to it, so water would flood its cells.`}},
 related:[21,7]},
 
-/* 21 */{id:21,title:'Dehydration',lo:1,fmt:'Cell diagram',diff:2,verdict:'flawed',fam:'Confusing Levels of Organization · Whole’s property given to a part',
+/* 21 */{id:21,title:'Dehydration',lo:1,fmt:'Cell diagram',diff:3,verdict:'flawed',fam:'Confusing Levels of Organization · Whole’s property given to a part',
 prompt:'Explain how dehydration affects the body.',
 fig:()=>{let s=`<line x1="156" y1="120" x2="336" y2="138" class="lnd"/>`;
   s+=HIT('c',60,30,150,226,`<circle cx="130" cy="60" r="20" ${F('head')}/><rect x="104" y="84" width="52" height="90" rx="14" ${F('head')}/><rect x="108" y="176" width="18" height="50" rx="8" ${F('head')}/><rect x="134" y="176" width="18" height="50" rx="8" ${F('head')}/>`+T(130,248,'body fluids: water lost','tm'),'The body');
@@ -848,7 +851,7 @@ keys:[`Identifies sentence 1 as the error.`,`Traces the effect down to diffusion
 transfer:{q:`Why do red blood cells in a strongly hypertonic solution stop working well even before they die?`,a:`They crenate, which makes the cytosol denser and interferes with diffusion inside the cell.`}},
 related:[20,24]},
 
-/* 22 */{id:22,title:'Healthy imbalance',lo:3,fmt:'Cell diagram',diff:3,verdict:'accurate',fam:'Intuitive Biological Reasoning · A fixed true form',
+/* 22 */{id:22,title:'Healthy imbalance',lo:3,fmt:'Cell diagram',diff:4,verdict:'accurate',fam:'Intuitive Biological Reasoning · A fixed true form',
 prompt:'Explain the normal water balance of a well-watered plant cell.',
 fig:()=>{let s=AR;
   s+=HIT('a',190,40,260,180,plantC(220,60,200,140,'turgid'),'Plant cell');
@@ -870,7 +873,7 @@ keys:[`Defends the lasting imbalance as healthy.`,`Links it to turgor and suppor
 transfer:{q:`What happens to this cell if the soil dries out?`,a:`Its surroundings become hypertonic, water leaves, the membrane pulls away from the wall, and the plant wilts.`}},
 related:[5,10]},
 
-/* 23 */{id:23,title:'Gradients and active transport',lo:1,fmt:'Membrane diagram',diff:1,verdict:'flawed',fam:'Overextending Productive Ideas · Exception taken as refutation',
+/* 23 */{id:23,title:'Gradients and active transport',lo:1,fmt:'Membrane diagram',diff:3,verdict:'flawed',fam:'Overextending Productive Ideas · Exception taken as refutation',
 prompt:'Do substances always move down their concentration gradients? Explain.',
 fig:()=>{let s=AR+`<rect x="40" y="112" width="560" height="34" ${F('head')} opacity="0.55"/>`;
   s+=T(40,30,'outside: Na⁺ high, K⁺ low','tm','start')+T(40,206,'inside: K⁺ high, Na⁺ low','tm','start')+`<circle cx="520" cy="26" r="4" ${F('sol')}/>`+T(528,30,'Na⁺','tm','start')+`<circle cx="572" cy="26" r="4" ${F('mol')}/>`+T(580,30,'K⁺','tm','start');
@@ -893,7 +896,7 @@ keys:[`Identifies sentence 3 as the error.`,`Explains why energy is needed again
 transfer:{q:`If a cell's ATP ran out, what would happen to its sodium–potassium imbalance?`,a:`It would run down, as both ions moved passively down their gradients.`}},
 related:[1,14]},
 
-/* 24 */{id:24,title:'What sets the diffusion rate',lo:2,fmt:'Table',diff:1,verdict:'accurate',fam:'Simplified Causal Reasoning · Single cause',
+/* 24 */{id:24,title:'What sets the diffusion rate',lo:2,fmt:'Table',diff:2,verdict:'accurate',fam:'Simplified Causal Reasoning · Single cause',
 prompt:'Make a table of the factors that affect the rate of diffusion.',
 figHTML:()=>`<table class="dtable"><thead><tr><th>Factor</th><th>Effect on diffusion rate</th></tr></thead><tbody>
 <tr class="hit" data-c="r1" tabindex="0" role="button"><td><b>Steeper concentration gradient</b></td><td>Faster</td></tr>
@@ -951,6 +954,92 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
 const st=id=>store.items[id]||(store.items[id]={marks:[],verdict:null,reason:'',fix:'',submitted:false,rev:'',self:[]});
 const byId=id=>ITEMS.find(i=>i.id===id);
 
+/* ---------- adaptive practice: probit Rasch model (engine source: web/adaptive.js) ---------- */
+/*<adaptive-engine>*/
+const CLA = (function () {
+  const SQRT2 = Math.SQRT2;
+  // erfc with relative error < 1.2e-7 (Numerical Recipes erfcc)
+  function erfc(x) {
+    const z = Math.abs(x), t = 1 / (1 + 0.5 * z);
+    const r = t * Math.exp(-z * z - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 +
+      t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 +
+      t * (-0.82215223 + t * 0.17087277)))))))));
+    return x >= 0 ? r : 2 - r;
+  }
+  const Phi = z => 0.5 * erfc(-z / SQRT2);                 // standard normal CDF
+  const phi = z => Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI);
+  // inverse mills ratio phi(z)/Phi(z), stable for very negative z
+  const mills = z => (z < -8 ? -z + 1 / -z : phi(z) / Math.max(Phi(z), 1e-300));
+  // inverse normal CDF (Acklam), for converting a target success rate to an offset
+  function PhiInv(p) {
+    const a = [-39.69683028665376, 220.9460984245205, -275.9285104469687, 138.357751867269, -30.66479806614716, 2.506628277459239],
+      b = [-54.47609879822406, 161.5858368580409, -155.6989798598866, 66.80131188771972, -13.28068155288572],
+      c = [-0.007784894002430293, -0.3223964580411365, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783],
+      d = [0.007784695709041462, 0.3224671290700398, 2.445134137142996, 3.754408661907416];
+    const lo = 0.02425, tail = q => (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) /
+      ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
+    if (p < lo) return tail(Math.sqrt(-2 * Math.log(p)));
+    if (p > 1 - lo) return -tail(Math.sqrt(-2 * Math.log(1 - p)));
+    const q = p - 0.5, r = q * q;
+    return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q /
+      (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+  }
+  const LEVEL_STEP = 0.75;                                  // b distance between adjacent levels
+  const priorB = level => (level >= 1 && level <= 5 ? (level - 3) * LEVEL_STEP : 0);
+
+  /* MAP ability estimate: maximise  sum_k log Phi(s_k (theta - b_k)) - theta^2 / (2 sd^2)
+     (the teammate's loss for a single student), by Newton's method.
+     responses: [{b, y}] with y = 1 (correct) or 0. Returns {theta, se, n}. */
+  function estimateTheta(responses, priorSd) {
+    const v = (priorSd || 1) ** 2;
+    let theta = 0, H = -1 / v;
+    for (let it = 0; it < 30; it++) {
+      let g = -theta / v; H = -1 / v;
+      for (const r of responses) {
+        const s = r.y ? 1 : -1, z = s * (theta - r.b), l = mills(z);
+        g += s * l;
+        H -= l * (z + l);
+      }
+      const step = g / H;
+      theta -= Math.max(-2, Math.min(2, step));
+      if (Math.abs(step) < 1e-6) break;
+    }
+    return { theta, se: 1 / Math.sqrt(-H), n: responses.length };
+  }
+
+  /* Sample the next item. candidates: [{id, b}]. Returns {id, b, p, weights}.
+     opts.target: desired success probability (default 0.7); opts.spread: width of the
+     difficulty window in logit-like units (default 0.6); opts.rng: () => [0,1). */
+  function pickNext(candidates, theta, opts) {
+    if (!candidates.length) return null;
+    const o = Object.assign({ target: 0.7, spread: 0.6, rng: Math.random }, opts || {});
+    const aim = theta - PhiInv(o.target);
+    const w = candidates.map(c => Math.exp(-((c.b - aim) ** 2) / (2 * o.spread ** 2)) + 1e-9);
+    const total = w.reduce((x, y) => x + y, 0);
+    let u = o.rng() * total, k = 0;
+    while (k < w.length - 1 && (u -= w[k]) > 0) k++;
+    const c = candidates[k];
+    return { id: c.id, b: c.b, p: Phi(theta - c.b), aim, weights: w.map(x => x / total) };
+  }
+
+  return { Phi, phi, PhiInv, priorB, estimateTheta, pickNext };
+})();
+if (typeof globalThis !== 'undefined') globalThis.CLAdaptive = CLA;
+/*</adaptive-engine>*/
+/* Item difficulty b: calibrated value from tools/calibrate.py (IRT_B) if present, else the item's 1–5 level (b = (level - 3) * 0.75). */
+const itemB=it=>(typeof IRT_B!=='undefined'&&IRT_B[it.id]!=null)?IRT_B[it.id]:CLA.priorB(it.diff);
+const scored=it=>{const gr=grade(it);return gr&&gr.cls==='ok'?1:0;}; /* correct = right verdict and, if flawed, error located */
+function ability(){return CLA.estimateTheta(ITEMS.filter(i=>st(i.id).submitted).map(i=>({b:itemB(i),y:scored(i)})));}
+function adaptivePick(skip){const open=ITEMS.filter(x=>!st(x.id).submitted&&x.id!==skip);if(!open.length)return null;
+  const ab=ability(),r=CLA.pickNext(open.map(i=>({id:i.id,b:itemB(i)})),ab.theta);r.ability=ab;return r;}
+const adaptiveOn=()=>store.mode!=='order';
+function exportCSV(){
+  if(!store.anon){store.anon='s-'+Math.random().toString(36).slice(2,10);save();}
+  const rows=[['student','item','correct','verdict_correct','located','difficulty','section']];
+  ITEMS.forEach(it=>{const gr=grade(it);if(!gr)return;rows.push([store.anon,it.id,gr.cls==='ok'?1:0,gr.vOk?1:0,gr.loc===null?'':(gr.loc?1:0),it.diff,SECTION]);});
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.join(',')).join('\n')+'\n'],{type:'text/csv'}));
+  a.download=`${KEY}-${store.anon}.csv`;document.body.appendChild(a);a.click();a.remove();}
+
 function grade(it){
   const s=st(it.id); if(!s.submitted) return null;
   const vOk=s.verdict===it.verdict;
@@ -977,14 +1066,14 @@ function renderMetrics(){
   ITEMS.forEach(it=>{const gr=grade(it);if(!gr)return;
     if(it.verdict==='flawed'){fd++;if(gr.vOk)fdet++;if(gr.loc)floc++;}else{ad++;if(gr.vOk)aacc++;}});
   const done=fd+ad;
-  $('#metrics').innerHTML=`<span class="metric"><em>done</em> ${done}/${ITEMS.length}</span><span class="metric"><em>errors caught</em> ${fdet}/${fd}</span><span class="metric"><em>located</em> ${floc}/${fd}</span><span class="metric"><em>accurate accepted</em> ${aacc}/${ad}</span>`;
+  $('#metrics').innerHTML=`<span class="metric"><em>done</em> ${done}/${ITEMS.length}</span><span class="metric"><em>errors caught</em> ${fdet}/${fd}</span><span class="metric"><em>located</em> ${floc}/${fd}</span><span class="metric"><em>accurate accepted</em> ${aacc}/${ad}</span>${done?`<span class="metric" title="Estimated ability (probit Rasch model). 0 is average; item difficulties use the same scale."><em>level</em> ${ability().theta.toFixed(1)}</span>`:''}`;
 }
 
 /* ---------- render: item ---------- */
 function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function renderItem(){
   const it=byId(store.cur), s=st(it.id), reveal=store.key||s.submitted, gr=grade(it);
-  const diff='●'.repeat(it.diff)+'○'.repeat(3-it.diff);
+  const diff='●'.repeat(it.diff)+'○'.repeat(5-it.diff);
   let fig='';
   if(it.fig) fig=`<div class="figwrap">${it.cap?`<p class="figcap">${it.cap()}</p>`:''}${it.fig()}</div>`;
   if(it.figHTML) fig=`<div class="figwrap">${it.figHTML()}</div>`;
@@ -1058,10 +1147,11 @@ function suggest(it,gr){
   if(!good){
     const r=(it.related||[]).map(byId).find(x=>!st(x.id).submitted)||open.find(x=>x.fam===it.fam);
     if(r) return {id:r.id,why:`Same misconception, different form: try “${r.title}.”`};
-  }else{
+  }else if(!adaptiveOn()){
     const harder=open.filter(x=>x.diff>it.diff).sort((a,b)=>a.diff-b.diff||a.id-b.id)[0];
     if(harder) return {id:harder.id,why:`Nicely done. Next, a harder item: “${harder.title}.”`};
   }
+  if(adaptiveOn()){const nx=adaptivePick(it.id);if(nx)return {id:nx.id,why:`${good?'Nicely done. ':''}Next at your level (predicted success ${Math.round(nx.p*100)}%): “${byId(nx.id).title}.”`};}
   const n=open.sort((a,b)=>((a.id-it.id+ITEMS.length)%ITEMS.length)-((b.id-it.id+ITEMS.length)%ITEMS.length))[0];
   return {id:n.id,why:`Next unanswered item: “${n.title}.”`};
 }
@@ -1092,12 +1182,16 @@ function renderBlueprint(){
   $('#matrix').innerHTML=m;
   let k=`<table class="ktable"><thead><tr><th>#</th><th>Item</th><th>Objective</th><th>Format</th><th>Diff.</th><th>Pattern</th><th>Verdict</th><th>Error target</th></tr></thead><tbody>`;
   ITEMS.forEach(it=>{
-    k+=`<tr><td class="mono"><a href="#q${it.id}" data-go="${it.id}">${String(it.id).padStart(2,'0')}</a></td><td>${it.title}</td><td class="mono">LO${it.lo}</td><td>${it.fmt}</td><td class="mono">${'●'.repeat(it.diff)}${'○'.repeat(3-it.diff)}</td><td>${it.fam}</td>`
+    k+=`<tr><td class="mono"><a href="#q${it.id}" data-go="${it.id}">${String(it.id).padStart(2,'0')}</a></td><td>${it.title}</td><td class="mono">LO${it.lo}</td><td>${it.fmt}</td><td class="mono">${'●'.repeat(it.diff)}${'○'.repeat(5-it.diff)}</td><td>${it.fam}</td>`
      +(store.key?`<td><span class="tag ${it.verdict==='accurate'?'acc':'fl'}">${it.verdict==='accurate'?'accurate':'error'}</span></td><td>${it.errors.length?[...new Set(it.errors.map(e=>partName(it,e)))].join(', '):'n/a'}</td>`:`<td class="hiddenv">hidden</td><td class="hiddenv">hidden</td>`)+`</tr>`;});
   $('#ktable').innerHTML=k+'</tbody></table>';
 }
 
-function renderAll(){renderNav();renderMetrics();renderItem();renderBlueprint();
+function renderAdapt(){const el=$('#adapt');if(!el)return;const ab=ability();
+  el.innerHTML=`<button type="button" class="btn primary" id="adaptBtn">Next item for my level →</button>
+  <p class="adapt-note">${ab.n?`Estimated level <b>${ab.theta.toFixed(1)}</b> ± ${ab.se.toFixed(1)} from ${ab.n} answer${ab.n>1?'s':''}.`:'Answer a few items and the picks adapt to you.'} Picks aim at about 70% predicted success, so they get harder as you improve.</p>
+  <label class="adapt-mode"><input type="checkbox" id="modeChk" ${adaptiveOn()?'checked':''}> Adaptive suggestions after feedback</label>`;}
+function renderAll(){renderNav();renderMetrics();renderItem();renderBlueprint();renderAdapt();
   const kb=$('#keyBtn');kb.setAttribute('aria-pressed',store.key);kb.textContent=store.key?'Answer key on':'Answer key';}
 
 /* ---------- events ---------- */
@@ -1119,6 +1213,9 @@ document.addEventListener('click',e=>{
   if(v){const s=st(store.cur);s.verdict=v.getAttribute('data-v');save();
     const r=$(`#reason-${store.cur}`),f=$(`#fix-${store.cur}`);if(r)s.reason=r.value;if(f)s.fix=f.value;renderItem();return;}
   if(e.target.id==='submitBtn'){const s=st(store.cur);s.submitted=true;save();renderAll();return;}
+  if(e.target.id==='adaptBtn'){const nx=adaptivePick(null);if(nx)go(nx.id);return;}
+  if(e.target.id==='exportBtn'){exportCSV();return;}
+  if(e.target.id==='modeChk'){store.mode=e.target.checked?'adaptive':'order';save();renderAll();return;}
   if(e.target.id==='keyBtn'){store.key=!store.key;save();renderAll();return;}
   if(e.target.id==='resetBtn'){const b=e.target;
     if(b.classList.contains('arm')){store.items={};save();b.classList.remove('arm');b.textContent='Clear my answers';renderAll();}

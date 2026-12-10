@@ -19,6 +19,7 @@ Team Critical Lens · ELEC631 AI for Education · Rice University · content fro
 | **3 ready-to-use item banks** | §12.2 Characteristics and Traits (**78 items**) · §5.2 Passive Transport (25) · §12.3 Laws of Inheritance (25) |
 | **A method for any chapter** | A step-by-step playbook, [`generator/GENERATE.md`](generator/GENERATE.md), that a person or an AI agent can follow to build a bank for a new section. §12.3 was built by an agent from the playbook alone, as a test. |
 | **A research-based misconception taxonomy** | Nine families of student misconception from the learning-sciences literature, so every planted error is one students actually make ([`docs/research-basis.md`](docs/research-basis.md)) |
+| **Questions that adapt** | Each question has a difficulty level (1–5). The workbench estimates the student's level from their answers and picks the next question at that level, so questions get harder as they improve ([`docs/adaptive-practice.md`](docs/adaptive-practice.md)) |
 | **A validator** | Checks a bank for schema errors and for the design rules (balance, plausibility, figure coverage, error placement) |
 
 Everything is static HTML. There's no server, account, build step or install.
@@ -33,10 +34,10 @@ Everything is static HTML. There's no server, account, build step or install.
    subsection), the principle, what a strong answer includes, and a **transfer question** in a new
    context. Students then get one chance to revise.
 
+**Questions adapt.** After each answer, the workbench updates its estimate of the student's level and suggests a next question they should get right about 70 % of the time, so questions get harder as they improve. If they miss one, it first suggests a related question on the same misconception.
+
 The workbench tracks **errors caught**, **errors located**, and **accurate items accepted**. The last
-one matters: about 40 % of items are fully accurate, so rejecting everything doesn't pay. When a
-student misses an item, they are pointed to a **related item** on the same misconception in a
-different format.
+one matters: about 40 % of items are fully accurate, so rejecting everything doesn't pay.
 
 ## Quick start
 
@@ -57,6 +58,8 @@ different format.
 - Progress is saved in each student's own browser.
 - The **Answer key** button reveals verdicts and the bank's blueprint (learning objective × format),
   for instructors.
+- Optional: students can **Download my answers (CSV)** (anonymous), and
+  `python3 tools/calibrate.py` turns a class's answers into measured question difficulties.
 
 ## Build a bank for your own chapter
 
@@ -113,6 +116,9 @@ It reports a blueprint and checks:
 
 All three banks currently pass with **0 errors and 0 warnings**.
 
+To run every check at once (validator, adaptive engine tests, simulations), use
+`python3 tools/check.py`.
+
 ## Repository layout
 
 ```
@@ -123,8 +129,15 @@ tools/validate.py        validator CLI (Python 3; uses Node or macOS JavaScriptC
 tools/validate.mjs       validator CLI for Node, with --json export
 tools/validate-core.js   the checks, shared by the CLIs and the in-browser ?validate=1
 tools/add_items.py       append a batch of new items to a bank
+tools/calibrate.py       optional: fit question difficulties from class answers
+tools/simulate_adaptive.py  watch simulated students take a bank adaptively
+tools/sync_engine.py     copy web/adaptive.js into every bank page (pages stay single-file)
+tools/check.py           run every check
+web/adaptive.js          adaptive engine source: ability estimate + next-item sampler
 docs/research-basis.md   why it works; the nine families; references
 docs/how-the-12-2-bank-was-built.md   provenance of the 78 items; facts flagged for review
+docs/adaptive-practice.md   how the questions adapt
+docs/difficulty-ratings.md  how the 1–5 difficulty levels were set; rater agreement
 ```
 
 ## Why it works
@@ -134,6 +147,8 @@ docs/how-the-12-2-bank-was-built.md   provenance of the 78 items; facts flagged 
   than reading or selecting (Chi & Wylie, 2014).
 - **Claim–Evidence–Reasoning:** structures both the student's justification and the feedback
   (McNeill & Krajcik, 2008).
+- **Adaptive difficulty:** a Rasch model (Rasch, 1960) puts students and questions on one scale,
+  so each student practises at a productive difficulty ([`docs/adaptive-practice.md`](docs/adaptive-practice.md)).
 - **Misconception research:** every error is drawn from nine documented families of student
   misconception (Chi, 2005; Coley & Tanner, 2012; Smith, diSessa & Roschelle, 1993; and others).
 
@@ -145,7 +160,11 @@ Details and the full reference list are in [`docs/research-basis.md`](docs/resea
   use, have a subject expert confirm the facts listed in
   [`docs/how-the-12-2-bank-was-built.md`](docs/how-the-12-2-bank-was-built.md), which are derived
   rather than stated in the text.
-- Results stay in each student's browser. There is no class dashboard in this version.
+- Results stay in each student's browser. There is no class dashboard in this version. Students
+  share results by downloading their answers as a CSV, which is also the input to calibration.
+- Difficulty levels are rubric-based estimates, and few questions are rated easy (13 of 128 at
+  levels 1–2), so the weakest students can't yet get questions as easy as they need. More easy
+  questions, or calibration with class data, fixes this.
 - Free-text justifications aren't graded automatically. The feedback gives students the criteria
   ("keys") to compare their answer against.
 
@@ -153,7 +172,8 @@ Details and the full reference list are in [`docs/research-basis.md`](docs/resea
 
 Team Critical Lens. The §12.2 bank merges drafts by three team members (see
 [`docs/how-the-12-2-bank-was-built.md`](docs/how-the-12-2-bank-was-built.md)); thanks to the authors
-of `tbontb599/critical-lens-12-2` and `tonylexfi/critical-lens`.
+of `tbontb599/critical-lens-12-2` and `tonylexfi/critical-lens`. The adaptive model and its
+estimation method come from `devanshan/raschmodelgradientdescent`.
 
 Code: MIT. Content: CC BY 4.0, adapted from [OpenStax *Biology 2e*](https://openstax.org/details/books/biology-2e)
 (CC BY 4.0). Items paraphrase the textbook; they don't reproduce it. See [`LICENSE`](LICENSE).

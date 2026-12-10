@@ -20,7 +20,7 @@ ITEMS.forEach((it, idx) => {
   else if (it.id !== idx + 1) W(id, `id gap: expected ${idx + 1} (renumber 1..N before publishing; the pager assumes it)`);
   prev = it.id;
   if (!['accurate', 'flawed'].includes(it.verdict)) E(id, `verdict must be accurate|flawed`);
-  if (![1, 2, 3].includes(it.diff)) E(id, 'diff must be 1, 2 or 3');
+  if (![1, 2, 3, 4, 5].includes(it.diff)) E(id, 'diff must be an integer level 1–5 (see the rubric in GENERATE.md)');
   if (LO && Object.keys(LO).length && !LO[it.lo]) E(id, `lo ${it.lo} not in LO table`);
   const claimIds = (it.claims || []).map(c => c[0]);
   const marks = new Set([...claimIds, ...Object.keys(it.parts || {})]);
@@ -55,6 +55,8 @@ if (pct < 0.35 || pct > 0.5) warns.push(`bank: ${acc}/${n} accurate (${Math.roun
 const withFig = ITEMS.filter(i => i.fig || i.figHTML).length, fmts = new Set(ITEMS.map(i => i.fmt)).size;
 if (withFig / n < 0.6) warns.push(`bank: ${withFig}/${n} items have a figure — target ≥ 60%`);
 if (fmts < 4) warns.push(`bank: only ${fmts} formats — target ≥ 4`);
+const levels = new Set(ITEMS.map(i => i.diff)).size;
+if (n >= 15 && levels < 4) warns.push(`bank: only ${levels} difficulty levels used — rate items on the full 1–5 rubric`);
 const flawedErrIdx = ITEMS.filter(i => i.verdict === 'flawed').map(i => (i.claims || []).findIndex(c => (i.errors || []).includes(c[0])));
 const topIdx = Math.max(0, ...[-1,0,1,2,3,4,5].map(k => flawedErrIdx.filter(x => x === k).length));
 if (flawedErrIdx.length >= 6 && topIdx / flawedErrIdx.length > 0.4) warns.push('bank: over 40% of flawed items put the error in the same sentence position — vary it');

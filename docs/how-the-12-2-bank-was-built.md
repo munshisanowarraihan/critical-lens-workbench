@@ -44,7 +44,7 @@ to accurate (31).
 | Items | 78 (30 accurate, 48 flawed; 38 % accurate) |
 | Learning objectives | LO1 Genotype & phenotype 14 · LO2 Monohybrid Punnett 11 · LO3 Test cross & pedigree 15 · LO4 Non-Mendelian patterns 38 |
 | Formats | Text 20 · Diagram 19 · Punnett square 12 · Chart 9 · Pedigree 8 · Table 7 · Probability tree 2 · Punnett + chart 1 |
-| Difficulty | 1: 21 · 2: 32 · 3: 25 |
+| Difficulty (levels 1–5, two raters; see [`difficulty-ratings.md`](difficulty-ratings.md)) | 1: 1 · 2: 5 · 3: 24 · 4: 38 · 5: 10 |
 | Topics | dominance and recessiveness, homologs and alleles, genotype vs phenotype, Punnett ratios and probability, test crosses, pedigrees (alkaptonuria, cystic fibrosis), human disorders (Table 12.4), incomplete dominance, codominance (MN), multiple alleles and wild type (rabbit coat color, *Antennapedia*, *Plasmodium* drug resistance), environment and phenotype (Himalayan rabbit), X-linked traits (fruit-fly eye color, hemophilia, color blindness), reciprocal crosses, hemizygosity, recessive and dominant lethal alleles |
 
 ## Facts to double-check before classroom use

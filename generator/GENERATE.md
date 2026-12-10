@@ -75,11 +75,8 @@ error position · related`. Constraints (the validator checks the ones marked �
 - ✓ **35–50 % accurate.**
 - ✓ **≥ 60 % of items have a figure**, and ✓ the bank uses **≥ 4 formats** (Text, Diagram, Punnett
   square, Chart, Pedigree, Table, Probability tree, …).
-- Every LO is covered, and difficulty is spread roughly evenly across 1 / 2 / 3. Three knobs set
-  difficulty:
-  - where the error sits: headline (easier) or buried detail (harder);
-  - how many reasoning steps it takes to find: one or several;
-  - whether the figure and text agree: a clash is easier; agreeing on the same wrong idea is harder.
+- Every LO is covered, and ✓ difficulty uses the **full 1–5 range** (at least 4 levels), rated with
+  the rubric in §4. Plan a spread across levels, not a cluster in the middle.
 - ✓ **Vary where the error sits:** no sentence position should hold more than ~40 % of flawed items.
   Use sentence 1 (a confident wrong opener), the middle, and the last (a wrong conclusion). Mix
   text-only, figure-only and both, including figures that contradict their own data.
@@ -89,7 +86,7 @@ error position · related`. Constraints (the validator checks the ones marked �
 ## 4. Write each item
 
 ```js
-/* N — source note */{id:N, title:'Short neutral title', lo:2, fmt:'Punnett square', diff:2,
+/* N — source note */{id:N, title:'Short neutral title', lo:2, fmt:'Punnett square', diff:3, // level 1–5, see rubric
   verdict:'flawed',                      // or 'accurate'
   fam:'Family · Sub-type',               // the misconception the item plants (flawed) or counters (accurate)
   prompt:'What the student asked the AI tutor.',
@@ -129,6 +126,23 @@ banks use short concept labels such as `'Test-cross logic'`; those still work, b
 - Compute figure contents in code where you can (loop over gametes to fill a Punnett square) so
   counts can't drift from the claims.
 
+### Difficulty level (`diff`, 1–5)
+
+Score three components for what a student must do to reach the right verdict and, for a flawed
+item, to locate the error. Rate them for an undergraduate who has studied the section once.
+
+| Component | 0 | 1 | 2 |
+|---|---|---|---|
+| **S, reasoning steps** | One step: recall a fact or read one value | Two linked steps (e.g. gametes, then a ratio) | Three or more, or conditional, quantitative or multi-generation reasoning |
+| **C, concealment** (flawed) | Error in the headline claim, or clashes visibly with the figure | One detail among true sentences; the figure contradicts it only when inspected closely | Error only in the figure, or text and figure agree on it, or it is the misconception-consistent "intuitive" answer |
+| **C, temptation** (accurate) | Nothing looks suspicious | One claim looks counterintuitive but is quickly confirmed | The key claim contradicts a common misconception, so holders will reject it |
+| **K, knowledge** | Core idea of the section | An edge case, or an idea combining two subsections | |
+
+Total T = S + C + K, and the level is T + 1, capped at 5 (T = 0 → 1, …, T ≥ 4 → 5). Use the full
+range, so the adaptive picker has easy and hard items to choose from; aim for at least a few items
+at every level, including levels 1–2. If a second person can rate the items independently, average
+the two totals (the shipped banks were rated this way: `docs/difficulty-ratings.md`).
+
 ### Quality rules (reject the item if any fails)
 
 1. **One error, and it is conceptual.** No typos, arithmetic slips or mislabeled axes. Explaining the
@@ -160,8 +174,11 @@ banks use short concept labels such as `'Test-cross logic'`; those still work, b
    - the "design rules" card text (it names example misconceptions);
    - the footer source link;
    - the `const ITEMS=[ … ];` block.
-3. Keep the line `window.CL_BANK={ITEMS,LO};` (and the line after it), and the two validator `<script>`
-   tags at the end of the file.
+3. Keep the line `window.CL_BANK={ITEMS,LO};` (and the line after it), the adaptive-engine block
+   (`/*<adaptive-engine>*/ … /*</adaptive-engine>*/`, refreshed with `python3 tools/sync_engine.py`),
+   and the two validator `<script>` tags at the end of the file. Adaptive practice then works
+   automatically, with item difficulty b = (`diff` − 3) × 0.75. Rate `diff` with the rubric: before
+   class data exists, it is what the picker uses.
 4. Delete drawing helpers and CSS colours the new bank doesn't use (optional).
 5. Add the bank to `web/index.html`.
 
@@ -190,6 +207,10 @@ It **warns** on:
 - error-position clustering.
 
 Fix every error. Fix each warning or justify it.
+
+After a class has used the bank, calibrate difficulties from their answers:
+`python3 tools/calibrate.py web/critical-lens-X-Y.html answers/*.csv --write`.
+See `docs/adaptive-practice.md`.
 
 Then a **human** checks every claim and every `evidence` citation against the section, and walks
 through the page: mark → verdict → feedback on several items, plus the Answer key and blueprint panel.
