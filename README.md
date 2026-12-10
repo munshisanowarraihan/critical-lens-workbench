@@ -8,6 +8,8 @@ material is sound and say why.
 
 Team Critical Lens · ELEC631 AI for Education · Rice University · content from OpenStax *Biology 2e*
 
+**▶ Try it online: https://munshisanowarraihan.github.io/critical-lens-workbench/** (no download needed)
+
 ![The Critical Lens workbench: item navigator, an AI tutor's chart, and the critique steps](docs/img/workbench.jpg)
 
 ---
@@ -41,7 +43,7 @@ one matters: about 40 % of items are fully accurate, so rejecting everything doe
 
 ## Quick start
 
-**Try it:** open `web/index.html` in any browser (double-click it), or open a bank directly:
+**Try it:** use the [live site](https://munshisanowarraihan.github.io/critical-lens-workbench/), or download the repo and open `web/index.html` in any browser (double-click it). The pages:
 
 | Page | Contents |
 |---|---|

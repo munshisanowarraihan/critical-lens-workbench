@@ -10,7 +10,7 @@
 <ul>
 <li><a href="critical-lens-12-2.html">§12.2 Characteristics and Traits</a> — 78 items (30 accurate, 48 flawed), the reference bank</li>
 <li><a href="critical-lens-5-2.html">§5.2 Passive Transport</a> — 25 items (10 accurate, 15 flawed)</li>
-<li><a href="critical-lens-12-3.html">§12.3 Laws of Inheritance</a> — 25 items (12 accurate, 13 flawed), built by an AI agent from the generator playbook alone</li>
+<li><a href="critical-lens-12-3.html">§12.3 Laws of Inheritance</a> — 25 items (12 accurate, 13 flawed), built by an AI agent following the generator playbook</li>
 </ul>
 <h2>How the misconceptions were chosen</h2>
 <ul>
@@ -19,7 +19,7 @@
 <li><a href="laws-of-inheritance-misconceptions.html">Laws of inheritance misconception map</a> — the families applied to §12.3</li>
 </ul>
 <h2>Adaptive practice</h2>
-<p>Every bank estimates each student's level from their answers (probit Rasch model) and suggests the next item at that level, so items get harder as they improve. Class answers can be downloaded as CSV and used to calibrate item difficulties with <code>tools/calibrate.py</code>.</p>
+<p>Every bank estimates each student's level from their answers (a one-parameter item response model) and suggests the next item at that level, so items get harder as they improve. Class answers can be downloaded as CSV and used to calibrate item difficulties with <code>tools/calibrate.py</code>.</p>
 <h2>Make a bank for your own chapter</h2>
 <p>Follow the playbook in <code>generator/GENERATE.md</code> (written so an AI agent can run it end to end), then check the result with <code>python3 tools/validate.py</code>. See the README.</p>
 <p class="m">Add <code>?validate=1</code> to a bank's URL to run the item validator. Content based on <a href="https://openstax.org/details/books/biology-2e">OpenStax Biology 2e</a> (CC BY 4.0).</p>
