@@ -13,7 +13,7 @@ Checks:
      (engine on a balanced synthetic bank; each real bank, plus a note on easy-item coverage)
 Needs only Python 3 plus Node.js or macOS JavaScriptCore.
 """
-import glob, os, subprocess, sys, tempfile
+import glob, os, shutil, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -45,6 +45,17 @@ def main(quick):
         warns = [l.strip() for l in out.splitlines() if l.strip().startswith("⚠")]
         items = next((l.split("items:")[1].split()[0] for l in out.splitlines() if "items:" in l), "?")
         check(f"validate {b}", code == 0 and not warns, f"{items} items, " + ("0 errors, 0 warnings" if code == 0 and not warns else "; ".join(warns[:3]) or "errors"))
+
+    # Exercise the page event handlers with a minimal DOM stub. This checks logic,
+    # not browser layout, accessibility, or actual rendering.
+    node = shutil.which("node")
+    if node:
+        workflow = subprocess.run([node, os.path.join("tools", "check_workflow.cjs")] + rel,
+                                  capture_output=True, text=True, cwd=ROOT)
+        check("student workflow logic (DOM stub)", workflow.returncode == 0,
+              workflow.stderr.strip()[:300] if workflow.returncode else "mark, submit, feedback, revision, key, save")
+    else:
+        print("SKIP  student workflow logic (requires Node.js)")
 
     # 2. engine sync
     code, out = run([os.path.join("tools", "sync_engine.py"), "--check"])

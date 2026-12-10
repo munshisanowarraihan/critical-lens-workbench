@@ -8,6 +8,9 @@ const E = (id, m) => errs.push(`item ${id}: ${m}`);
 const W = (id, m) => warns.push(`item ${id}: ${m}`);
 const ids = new Set();
 let prev = 0;
+for (let i = 0; i < ITEMS.length; i++) {
+  if (!(i in ITEMS)) E(`#${i + 1}`, 'empty item slot in ITEMS array');
+}
 const GIVEAWAY = /\b(always|never|must|proves?|cannot|can't|impossible|guarantee[sd]?|every single)\b/i;
 const strip = s => String(s).replace(/<[^>]+>/g, '');
 

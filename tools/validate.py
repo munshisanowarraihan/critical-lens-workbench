@@ -46,7 +46,7 @@ def main(paths):
         except ValueError as err:
             print("✗", err); failed = True; continue
         js = (
-            "var console={log:function(){}};var document={querySelector:function(){return null}};"
+            ("var console={log:function(){}};" if out == "print" else "") + "var document={querySelector:function(){return null}};"
             "var window={};var localStorage={getItem:function(){return null},setItem:function(){}};\n"
             + core + "\n" + items + "\n"
             + "var __r=validateBank(ITEMS,typeof LO!=='undefined'?LO:{}," + repr(p) + ");"

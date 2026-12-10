@@ -34,7 +34,7 @@ Everything is static HTML. There's no server, account, build step or install.
    subsection), the principle, what a strong answer includes, and a **transfer question** in a new
    context. Students then get one chance to revise.
 
-**Questions adapt.** After each answer, the workbench updates its estimate of the student's level and suggests a next question they should get right about 70 % of the time, so questions get harder as they improve. If they miss one, it first suggests a related question on the same misconception.
+**Questions adapt.** After each answer, the workbench updates its estimate of the student's level and aims for a question with a predicted success rate near 70% and tends to suggest harder questions as the estimate rises. This is a model target, not a measured success rate; limited easy-item coverage can make it unattainable. If students miss one, it first suggests a related question on the same misconception.
 
 The workbench tracks **errors caught**, **errors located**, and **accurate items accepted**. The last
 one matters: about 40 % of items are fully accurate, so rejecting everything doesn't pay.

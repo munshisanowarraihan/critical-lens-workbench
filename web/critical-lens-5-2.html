@@ -531,21 +531,21 @@ related:[10,22]},
 
 /* 7 */{id:7,title:'Three solutions',lo:3,fmt:'Cell diagram',diff:3,verdict:'flawed',fam:'Intuitive Biological Reasoning · Relation taken as property',
 prompt:'Draw red blood cells in hypotonic, isotonic and hypertonic solutions and explain each.',
-fig:()=>{let s='';const B=[[30,'hypotonic',4,'shrivel','shrivels','c'],[235,'isotonic',12,'normal','unchanged','a'],[440,'hypertonic',26,'swollen','swells','b']];
+fig:()=>{let s='';const B=[[30,'hypotonic',4,'swollen','swells','c'],[235,'isotonic',12,'normal','unchanged','a'],[440,'hypertonic',26,'swollen','swells','b']];
   B.forEach(([x,l,n,st,cap,id],i)=>{s+=HIT(id,x-6,24,182,214,T(x+85,40,l,'tt')+`<rect x="${x}" y="50" width="170" height="150" rx="6" ${F('water')}/>`+dots(x,50,170,150,n,7+i*13,'sol',3)+rbcC(x+85,125,st)+T(x+85,224,cap,'tm'),'Cell in '+l+' solution');});
   return SVG(640,250,s,'Red blood cells in three solutions');},
 claims:[
 ['a',`In the isotonic solution the cell keeps its shape, with water moving in and out equally.`],
 ['b',`In the hypertonic solution the cell holds more solute than its surroundings, so water rushes in and it swells.`],
-['c',`In the hypotonic solution water leaves the cell and it shrivels.`],
+['c',`In the hypotonic solution water enters the cell and it swells.`],
 ['d',`A red blood cell that swells too far will burst.`]],
-errors:['b','c'],
-fb:{summary:`The terms are reversed. “Hypertonic” and “hypotonic” describe the solution relative to the cytoplasm, not a property of the cell. In a hypertonic solution water leaves and the cell shrivels; in a hypotonic one water enters and it swells.`,
+errors:['b'],
+fb:{summary:`The hypertonic solution has more solute than the cell, so water leaves and the cell shrivels. The hypotonic example is correct: water enters and the cell swells.`,
 correct:`In a hypertonic solution, the solution has more solute than the cytoplasm, so water leaves and the cell shrivels. In a hypotonic solution, water enters and the cell swells, possibly bursting.`,
 evidence:`“Hypotonic Solutions” and “Hypertonic Solutions” define both terms relative to the cytoplasm, and Figure 5.12 shows the shrivelled and lysed cells.`,
 principle:`Tonicity is a relation between a solution and a cell, read from the solution's side.`,
-keys:[`Identifies the swapped cells and sentences 2–3.`,`States what the prefixes compare.`],
-transfer:{q:`A doctor injects a solution that destroys many red blood cells. Was it hypotonic or hypertonic?`,a:`Hypotonic: water rushed into the cells until they burst.`}},
+keys:[`Identifies the hypertonic cell and sentence 2.`,`States what the prefixes compare.`],
+transfer:{q:`A doctor injects a solution and many red blood cells swell and burst. Was the solution hypotonic or hypertonic to the cells?`,a:`Hypotonic: water moved into the cells until they burst.`}},
 related:[25,20]},
 
 /* 8 */{id:8,title:'Osmosis without a cell',lo:2,fmt:'Apparatus diagram',diff:2,verdict:'accurate',fam:'Overextending Productive Ideas · Typical case as definition',
@@ -1176,7 +1176,7 @@ function updateSubmit(){
 function renderBlueprint(){
   const fmts=[...new Set(ITEMS.map(i=>i.fmt))];
   let m=`<table class="mtx"><thead><tr><th>Objective</th>${fmts.map(f=>`<th>${f}</th>`).join('')}<th>Total</th></tr></thead><tbody>`;
-  [1,2,3].forEach(lo=>{const row=ITEMS.filter(i=>i.lo===lo);
+  Object.keys(LO).map(Number).forEach(lo=>{const row=ITEMS.filter(i=>i.lo===lo);
     m+=`<tr><td>${LOshort[lo]}</td>${fmts.map(f=>{const n=row.filter(i=>i.fmt===f).length;return `<td class="${n?'n':'z'}">${n||'·'}</td>`;}).join('')}<td class="n">${row.length}</td></tr>`;});
   m+=`<tr><td><b>Total</b></td>${fmts.map(f=>`<td class="n">${ITEMS.filter(i=>i.fmt===f).length}</td>`).join('')}<td class="n">${ITEMS.length}</td></tr></tbody></table>`;
   $('#matrix').innerHTML=m;
@@ -1239,4 +1239,17 @@ window.addEventListener('hashchange',()=>{fromHash();renderAll();});
 fromHash();
 renderAll();
 })();
+</script>
+
+<script src="../tools/validate-core.js"></script>
+<script>
+if (new URLSearchParams(location.search).get('validate') === '1' && window.CL_BANK && typeof validateBank === 'function') {
+  const report = validateBank(window.CL_BANK.ITEMS, window.CL_BANK.LO, document.title);
+  const panel = document.createElement('section');
+  panel.setAttribute('aria-label', 'Bank validation report');
+  panel.style.cssText = 'padding:1rem;margin:1rem;border:2px solid currentColor;background:var(--surface);color:var(--ink)';
+  const heading = document.createElement('h2'); heading.textContent = 'Bank validation report';
+  const pre = document.createElement('pre'); pre.style.whiteSpace = 'pre-wrap'; pre.textContent = report.report;
+  panel.appendChild(heading); panel.appendChild(pre); document.body.appendChild(panel);
+}
 </script>

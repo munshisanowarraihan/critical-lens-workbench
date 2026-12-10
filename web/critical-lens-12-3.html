@@ -1318,3 +1318,16 @@ fromHash();
 renderAll();
 })();
 </script>
+
+<script src="../tools/validate-core.js"></script>
+<script>
+if (new URLSearchParams(location.search).get('validate') === '1' && window.CL_BANK && typeof validateBank === 'function') {
+  const report = validateBank(window.CL_BANK.ITEMS, window.CL_BANK.LO, document.title);
+  const panel = document.createElement('section');
+  panel.setAttribute('aria-label', 'Bank validation report');
+  panel.style.cssText = 'padding:1rem;margin:1rem;border:2px solid currentColor;background:var(--surface);color:var(--ink)';
+  const heading = document.createElement('h2'); heading.textContent = 'Bank validation report';
+  const pre = document.createElement('pre'); pre.style.whiteSpace = 'pre-wrap'; pre.textContent = report.report;
+  panel.appendChild(heading); panel.appendChild(pre); document.body.appendChild(panel);
+}
+</script>
