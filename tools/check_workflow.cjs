@@ -1,3 +1,7 @@
+// Student-workflow test, run by tools/check.py when Node.js is installed.
+// Loads each bank page's script with a tiny fake DOM, then plays one flawed item:
+// open it, mark the error, flag it, write a reason, submit; checks that feedback,
+// the revision step, the answer key, saved progress and the ?validate=1 panel appear.
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
 for(const file of process.argv.slice(2)){
  const html=fs.readFileSync(file,'utf8'); const script=html.match(/<script>\s*\(function\(\)\{[\s\S]*?<\/script>/)[0].replace(/^<script>/,'').replace(/<\/script>$/,'');
